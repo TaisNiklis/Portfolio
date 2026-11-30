@@ -1,9 +1,5 @@
 ---
 import { Image } from 'astro:assets';
-import ad from '../assets/cases/ad.png';
-import beauty from '../assets/cases/beauty.png';
-import realestate from '../assets/cases/realestate.png';
-import hr from '../assets/cases/hr.png';
 import ArrowUpRight from './ArrowUpRight.astro';
 import { work } from '../data/site';
 
@@ -15,7 +11,6 @@ interface Props {
 }
 const { as: H = 'h2', more = false } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const images = { ad, beauty, realestate, hr };
 ---
 
 <section id="work" class="section wrap" aria-labelledby="work-title">
@@ -56,7 +51,7 @@ const images = { ad, beauty, realestate, hr };
             </div>
             <div class:list={['visual', `fit-${w.imageFit}`]} style={`--bg:${w.imageBg}`}>
               <Image
-                src={images[w.image]}
+                src={w.cover}
                 alt={`${w.title}: key screens`}
                 widths={[480, 760, 1100, 1456]}
                 sizes="(max-width: 1000px) 92vw, 728px"
@@ -175,7 +170,7 @@ const images = { ad, beauty, realestate, hr };
     /* On narrow screens the box takes the image's own proportions, so nothing is letterboxed */
     .visual {
       order: -1;
-      aspect-ratio: 1428 / 609;
+      aspect-ratio: 4008 / 1686;
     }
     .visual :global(img) {
       object-fit: cover;

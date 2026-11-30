@@ -1,4 +1,8 @@
 // Site copy and lists in one place, so text edits never touch layout code.
+import aiPlatformCover from '../assets/cases/ai-platform-cover.png';
+import providerPlatformCover from '../assets/cases/provider-platform-cover.png';
+import realEstateReferralCover from '../assets/cases/real-estate-referral-cover.png';
+import hrPlatformCover from '../assets/cases/hr-platform-cover.png';
 
 export const person = {
   name: 'Taisiia Silkina',
@@ -20,24 +24,25 @@ export const person = {
 export const introVideo = '';
 
 // Selected work. `slug` = a case page on this site; `href` = the case published elsewhere (Behance).
-// Cards show title, summary, tags and the image; `image` is a file in src/assets/cases, `imageFit` is contain or cover.
+// Cards show title, summary, tags and the cover; `imageBg` is the cover's edge colour, `imageFit` is contain or cover.
 export const work = [
   {
     slug: 'connected-campaign-lifecycle-ai-platform',
     title: 'AI-powered B2B advertising platform',
     summary: 'Users saw separate tools, not a product. I rebuilt the platform around one Project, a guided campaign flow and an AI assistant inside the work.',
-    tags: ['UX lead', 'AI', 'AdTech', 'Web'],
-    image: 'ad',
-    imageBg: '#7c92d1',
+    tags: ['Product design lead', 'AI', 'AdTech', 'Web'],
+    imageBg: '#7c90d0',
     imageFit: 'contain',
-    facts: ['UX lead', 'AI · AdTech', 'Web', '2026'],
+    // Cover from Figma (Case · AI ad platform); cards without one show an interface fragment
+    cover: aiPlatformCover,
+    facts: ['Product design lead', 'AI · AdTech', 'Web', '2026'],
     highlights: [
       'Audit and 9 interviews: 5 users, then 4 department leads',
       'New IA around one Project, with Projects and Tools as two modes',
       'Status model for 12 statuses and 8 roles',
       'Shipped to developers in batches; the client kept working with us',
     ],
-    text: 'An AI ad platform covered the campaign cycle, but users saw separate tools. Reports were split, and the AI assistant was unnoticed. As UX lead, I audited users and rebuilt the product around one Project, a guided flow, and an AI assistant. We shipped in batches before a presentation, and the client continued with us.',
+    text: 'An AI ad platform covered the campaign cycle, but users saw separate tools. Reports were split, and the AI assistant was unnoticed. As product design lead, I audited users and rebuilt the product around one Project, a guided flow, and an AI assistant. We shipped in batches before a presentation, and the client continued with us.',
     metrics: [
       { value: '2× faster', label: 'of the estimated time for the full design scope' },
       { value: '12 × 8', label: 'statuses × roles in one status model' },
@@ -45,14 +50,14 @@ export const work = [
     visual: 'entity',
   },
   {
-    href: person.links.behance,
+    slug: 'one-platform-freelancers-salons-clinics',
     title: 'Redesigning a service platform for beauty and healthcare',
     summary: 'An inconsistent platform for salons and clinics. I audited it and redesigned services, specialists, branches and profiles into one clear system.',
     tags: ['Product designer', 'Beauty', 'Healthcare', 'Web'],
-    image: 'beauty',
-    imageBg: '#e7e6eb',
+    imageBg: '#e6e6ec',
     imageFit: 'contain',
-    facts: ['Product designer', 'Beauty · Healthcare', 'Web platform'],
+    cover: providerPlatformCover,
+    facts: ['Product designer', 'Beauty · Healthcare', 'Web', '2026'],
     highlights: [
       'UX audit of the provider web platform',
       'Redesign of services, specialists, branches and profiles',
@@ -66,14 +71,14 @@ export const work = [
     visual: 'tokens',
   },
   {
-    href: person.links.behance,
+    slug: 'three-roles-one-property-lead',
     title: 'Real Estate Referral Platform',
     summary: 'Leads were passed around by hand. I designed one transparent flow for contributors, managers and agents, with roles, tracking and rewards.',
-    tags: ['Product designer', 'Real estate', 'Referrals', 'Mobile'],
-    image: 'realestate',
-    imageBg: '#cde1f3',
+    tags: ['Product designer', 'Real estate', 'Referrals', 'Mobile & web'],
+    imageBg: '#cee0f3',
     imageFit: 'contain',
-    facts: ['Product designer', 'Real estate · Referrals'],
+    cover: realEstateReferralCover,
+    facts: ['Product designer', 'Real estate · Referrals', 'Mobile & web', '2026'],
     highlights: [
       'One lead flow from contributor to manager to agent',
       'Roles and permissions for 3 user types',
@@ -84,22 +89,26 @@ export const work = [
     visual: 'roles',
   },
   {
-    href: person.links.behance,
+    slug: 'structured-hr-platform-distributed-teams',
     title: 'Complex HR Management Platform',
     summary: 'A rough prototype for distributed teams. I turned it into a structured product for timesheets, payments and documents, on a reusable design system.',
     tags: ['Product designer', 'HR tech', 'Web'],
-    image: 'hr',
-    imageBg: '#dfdffa',
+    imageBg: '#dfdefb',
     imageFit: 'cover',
-    facts: ['Product designer', 'HR · Talent operations'],
+    cover: hrPlatformCover,
+    facts: ['Product designer', 'HR · Talent operations', 'Web', '2026'],
     highlights: [
-      'From a prototype to a structured product',
-      'Timesheets, payments and document flows',
-      'A reusable design system for the team',
+      'Audit of a half-built prototype and its documentation',
+      'One role model for Talent, Manager and Business',
+      'Workspaces, bulk approval and payments confirmed by the business',
+      'A design system with 272 component variants',
     ],
-    text: 'Remote Leverage manages distributed talent operations, supporting timesheets, payments, and document handling. I improved a prototype into a structured product, aligning business needs with user workflows, design, and a reusable system.',
-    metrics: [{ value: '+167%', label: 'conversion' }],
-    visual: 'conversion',
+    text: 'A recruiting company was building an HR platform for remote teams, but its prototype, documentation and business rules disagreed. I audited the product, defined who does what across three roles and many businesses, designed timesheets, payments and documents, and built a design system. The client accepted the final work without a single revision.',
+    metrics: [
+      { value: '0', label: 'revisions to the final design' },
+      { value: '3', label: 'roles in one permission model' },
+    ],
+    visual: 'roles',
   },
 ] as const;
 

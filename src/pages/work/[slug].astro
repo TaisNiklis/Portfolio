@@ -1,9 +1,8 @@
 ---
 import { getCollection, render } from 'astro:content';
+import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import Figure from '../../components/Figure.astro';
-import StatusView from '../../components/StatusView.astro';
-import WorkVisual from '../../components/WorkVisual.astro';
 import ArrowUpRight from '../../components/ArrowUpRight.astro';
 import { work } from '../../data/site';
 
@@ -19,31 +18,31 @@ const d = entry.data;
 const [headline, ...rest] = d.title.split(': ');
 const subtitle = rest.join(': ');
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const facts = [
+const meta = [
   ['My role', d.role],
   ['Team', d.team],
   ['Timeline', d.timeline],
   ['Platform', d.platform],
   ['Product', d.product],
 ];
-// The table of contents follows the case's own sections (h2).
-const toc = headings.filter((h) => h.depth === 2);
-// Other work to read next: everything except this case.
-const next = work.filter((w) => !('slug' in w) || w.slug !== d.slug);
-const visual = work.find((w) => 'slug' in w && w.slug === d.slug)?.visual ?? 'entity';
+// "On this page": every h2 of the case
+const sections = headings.filter((h) => h.depth === 2);
+// "More work": the other cases from the Selected work list
+const more = work.filter((w) => !('slug' in w && w.slug === d.slug));
 ---
 
 <Base title={`${d.title} · Taisiia Silkina`} description={d.summary}>
   <article class="case">
+    <!-- Figma: Header — title column + facts card -->
     <header class="wrap case-head">
-      <div class="head-main">
+      <div class="head-text">
         <a class="link-arrow back" href={`${base}/work/`}><span aria-hidden="true">←</span> All work</a>
         <h1 class="case-title">{headline}</h1>
         {subtitle && <p class="case-subtitle">{subtitle.charAt(0).toUpperCase() + subtitle.slice(1)}</p>}
         <p class="case-sum">{d.summary}</p>
       </div>
-      <dl class="facts">
-        {facts.map(([k, v]) => (
+      <dl class="case-meta">
+        {meta.map(([k, v]) => (
           <div>
             <dt>{k}</dt>
             <dd>{v}</dd>
@@ -52,27 +51,35 @@ const visual = work.find((w) => 'slug' in w && w.slug === d.slug)?.visual ?? 'en
       </dl>
     </header>
 
+    <!-- Figma: cover + key numbers -->
     <div class="wrap">
-      <div class="case-visual">
-        <WorkVisual kind={visual} />
-      </div>
-      <dl class="case-metrics" aria-label="Key numbers">
+      {d.cover && (
+        <Image
+          class="cover"
+          src={d.cover}
+          alt="Screens of the redesigned platform: homepage, AI assistant, campaigns and the new campaign flow"
+          widths={[640, 1224, 1840, 2448, 3200]}
+          quality={100}
+          sizes="(max-width: 1280px) 100vw, 1224px"
+          loading="eager"
+        />
+      )}
+      <dl class="key-numbers" aria-label="Key numbers">
         {d.metrics.map((m) => (
-          <div data-reveal>
+          <div>
+            <dt>{m.label}</dt>
             <dd>{m.value}</dd>
-            <dt>
-              {m.label} <span class="src">({m.source})</span>
-            </dt>
           </div>
         ))}
       </dl>
     </div>
 
+    <!-- Figma: sections nav + case text -->
     <div class="wrap case-body">
       <nav class="toc" aria-label="Case study sections">
         <p class="toc-title">On this page</p>
         <ol>
-          {toc.map((h) => (
+          {sections.map((h) => (
             <li>
               <a href={`#${h.slug}`} data-toc={h.slug}>{h.text}</a>
             </li>
@@ -80,284 +87,347 @@ const visual = work.find((w) => 'slug' in w && w.slug === d.slug)?.visual ?? 'en
         </ol>
       </nav>
       <div class="prose">
-        <Content components={{ Figure, StatusView }} />
+        <Content components={{ Figure }} />
       </div>
     </div>
 
-    <section class="wrap next" aria-labelledby="next-title">
-      <h2 id="next-title" class="h2">
-        <a class="head-link" href={`${base}/work/`}>More work <ArrowUpRight /></a>
-      </h2>
-      <ul class="next-list">
-        {next.map((w) => (
-          <li>
-            <a href={'slug' in w ? `${base}/work/${w.slug}/` : w.href}>
-              <span class="next-name">{w.title}</span>
-              <span class="next-facts">{w.tags.join(' · ')}</span>
-              <span class="next-go" aria-hidden="true">↗</span>
-            </a>
-          </li>
-        ))}
-      </ul>
-    </section>
+    <!-- Figma: More work -->
+    {more.length > 0 && (
+      <section class="wrap more" aria-labelledby="more-title">
+        <h2 id="more-title" class="more-title">
+          <a href={`${base}/work/`}>More work <ArrowUpRight /></a>
+        </h2>
+        <ul class="more-list">
+          {more.map((w) => {
+            const href = 'slug' in w && w.slug ? `${base}/work/${w.slug}/` : 'href' in w ? w.href : `${base}/work/`;
+            return (
+              <li>
+                <a class="more-row" href={href}>
+                  <span class="more-name">{w.title}</span>
+                  <span class="more-facts">{w.facts.filter((f) => !/^\d{4}$/.test(f)).join(' · ')}</span>
+                  <span class="more-arrow"><ArrowUpRight /></span>
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+    )}
   </article>
 </Base>
 
+<script>
+  // Highlight the section in "On this page" that is currently being read.
+  const links = new Map<string, HTMLElement>();
+  document.querySelectorAll<HTMLElement>('[data-toc]').forEach((a) => links.set(a.dataset.toc!, a));
+  const heads = [...links.keys()].map((id) => document.getElementById(id)).filter(Boolean) as HTMLElement[];
+  const setActive = () => {
+    const line = window.innerHeight * 0.3;
+    let current = heads[0];
+    for (const h of heads) if (h.getBoundingClientRect().top <= line) current = h;
+    links.forEach((a, id) => a.toggleAttribute('aria-current', id === current?.id));
+  };
+  setActive();
+  window.addEventListener('scroll', setActive, { passive: true });
+</script>
+
 <style>
-  /* Head: title and summary on the left, the facts a recruiter scans on the right */
+  /* Header: 730 / 417 columns, 77px gap (Figma 58:27) */
   .case-head {
     display: grid;
-    grid-template-columns: 7fr 4fr;
-    gap: 40px clamp(40px, 6vw, 112px);
-    align-items: end;
-    padding-top: clamp(32px, 5vw, 72px);
-    padding-bottom: clamp(32px, 4vw, 56px);
+    grid-template-columns: minmax(0, 730fr) minmax(0, 417fr);
+    gap: 40px clamp(32px, 6vw, 77px);
+    padding-top: 64px;
+    padding-bottom: 51px;
+  }
+  .head-text {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
   }
   .back {
     text-decoration: none;
+    font-weight: 600;
   }
   .back:hover span {
     transform: translateX(-4px);
   }
   .case-title {
-    font-size: clamp(1.75rem, 0.9rem + 3.6vw, 4.25rem);
+    font-size: var(--step-head);
     font-weight: 700;
-    letter-spacing: -0.045em;
+    letter-spacing: -0.04em;
     line-height: 0.98;
-    margin: 32px 0 16px;
+    margin: 32px 0 0;
     text-wrap: balance;
   }
   .case-subtitle {
     font-size: var(--step-lead);
-    font-weight: 600;
-    margin: 0 0 24px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1.4;
     color: var(--muted);
+    margin: 16px 0 0;
   }
   .case-sum {
-    max-width: 52ch;
-    margin: 0;
+    max-width: 604px;
+    margin: 24px 0 0;
   }
-  .facts {
+  .case-meta {
     margin: 0;
-    padding: clamp(20px, 2.4vw, 32px);
-    border-radius: var(--radius);
+    align-self: end;
     background: var(--surface);
+    border-radius: var(--radius);
+    padding: 30px;
     display: grid;
     gap: 16px;
   }
-  .facts dt {
+  .case-meta dt {
     font-size: var(--step-small);
+    line-height: 1.4;
     color: var(--muted);
   }
-  .facts dd {
+  .case-meta dd {
     margin: 2px 0 0;
-    line-height: 1.4;
+    line-height: 1.5;
   }
 
-  /* Hero visual: the case's own interface fragment, wide */
-  .case-visual :global(.vis) {
-    aspect-ratio: 16 / 7;
+  /* Cover + key numbers (Figma 58:80) */
+  .case :global(.cover) {
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius);
   }
-
-  /* Key numbers: three big figures, no boxes */
-  .case-metrics {
+  .key-numbers {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 24px clamp(24px, 4vw, 64px);
-    margin: clamp(40px, 5vw, 72px) 0 0;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px clamp(24px, 6vw, 102px);
+    margin: 64px 0 0;
   }
-  .case-metrics div {
+  .key-numbers div {
     display: flex;
     flex-direction: column;
     gap: 8px;
   }
-  .case-metrics dd {
+  .key-numbers dd {
     order: -1;
     margin: 0;
     font-size: var(--step-head);
     font-weight: 700;
     letter-spacing: -0.04em;
-    color: var(--accent);
     line-height: 1;
+    color: var(--accent);
   }
-  .case-metrics dt {
+  .key-numbers dt {
     max-width: 30ch;
   }
-  .case-metrics .src {
-    color: var(--muted);
-  }
 
-  /* Body: a sticky table of contents beside the story */
+  /* Body: sticky section nav 316 + text 843 (Figma 58:140) */
   .case-body {
     display: grid;
-    grid-template-columns: 3fr 8fr;
-    gap: clamp(32px, 5vw, 96px);
-    padding-top: clamp(56px, 7vw, 120px);
+    grid-template-columns: minmax(0, 316fr) minmax(0, 843fr);
+    gap: clamp(32px, 5vw, 65px);
+    padding-top: 90px;
+    align-items: start;
   }
   .toc {
     position: sticky;
-    top: 110px;
-    align-self: start;
+    top: 100px;
   }
   .toc-title {
-    margin: 0 0 12px;
+    margin: 0;
     font-weight: 600;
   }
   .toc ol {
     list-style: none;
-    margin: 0;
+    margin: 12px 0 0;
     padding: 0;
     display: grid;
     gap: 2px;
   }
   .toc a {
     display: block;
-    padding: 6px 12px;
-    margin-left: -12px;
-    border-radius: 10px;
+    padding: 6px 0;
     color: var(--muted);
     text-decoration: none;
-    transition:
-      color 0.2s var(--ease),
-      background-color 0.2s var(--ease);
+    transition: color 0.2s var(--ease);
   }
-  .toc a:hover {
+  .toc a:hover,
+  .toc a[aria-current] {
     color: var(--ink);
   }
-  .toc a:global(.is-current) {
-    color: var(--ink);
+  .toc a[aria-current] {
     font-weight: 600;
-    background: var(--surface);
   }
+
   .prose {
     min-width: 0;
   }
-  .prose > :global(h2:first-child) {
-    margin-top: 0;
-  }
   .prose :global(h2) {
-    font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem);
+    font-size: var(--step-sub);
     font-weight: 600;
-    letter-spacing: -0.035em;
-    line-height: 1.05;
+    letter-spacing: -0.04em;
+    line-height: 1;
     margin: 96px 0 20px;
-    scroll-margin-top: 110px;
+    scroll-margin-top: 100px;
+  }
+  .prose :global(h2:first-child) {
+    margin-top: 0;
   }
   .prose :global(h3) {
     font-size: var(--step-lead);
-    font-weight: 600;
+    font-weight: 500;
     letter-spacing: -0.02em;
+    line-height: 1.4;
     margin: 48px 0 12px;
   }
   .prose :global(p),
   .prose :global(li) {
-    max-width: 66ch;
+    max-width: 767px;
+  }
+  .prose :global(p) {
+    margin: 20px 0 0;
+  }
+  .prose :global(h2 + p),
+  .prose :global(h3 + p) {
+    margin-top: 0;
+  }
+  .prose :global(ul),
+  .prose :global(ol) {
+    margin: 20px 0 0;
+    padding-left: 1.4em;
   }
   .prose :global(ul) {
     list-style: disc;
-    padding-left: 1.2em;
   }
   .prose :global(ol) {
     list-style: decimal;
-    padding-left: 1.4em;
   }
   .prose :global(li) {
-    margin-bottom: 10px;
     padding-left: 4px;
+    margin-bottom: 10px;
   }
   .prose :global(li::marker) {
-    color: var(--accent);
-    font-weight: 600;
-  }
-  /* TL;DR reads as a statement */
-  .prose > :global(h2:first-child + p) {
-    font-size: var(--step-lead);
-    line-height: 1.4;
-    letter-spacing: -0.015em;
-    max-width: 40ch;
+    color: var(--muted);
   }
   .prose :global(blockquote) {
-    margin: 48px 0;
-    padding: clamp(24px, 3vw, 40px);
-    background: var(--amber);
+    margin: 48px 0 0;
+    padding: 38px;
+    background: var(--surface);
     border-radius: var(--radius);
-    font-size: var(--step-lead);
-    line-height: 1.35;
-    font-weight: 600;
   }
   .prose :global(blockquote p) {
     margin: 0;
-    max-width: none;
   }
 
-  /* Next: the other cases as one list */
-  .next {
-    padding-top: clamp(96px, 10vw, 180px);
+  /* More work (Figma 58:635) */
+  .more {
+    padding-top: 128px;
   }
-  .next .h2 {
+  .more-title {
     margin: 0 0 32px;
+    font-size: var(--step-head);
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 1;
   }
-  .next-list {
+  .more-title a {
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35em;
+  }
+  .more-title :global(.arrow-up-right) {
+    width: 0.6em;
+    height: 0.6em;
+    color: var(--accent);
+    transition: transform 0.25s var(--ease);
+  }
+  .more-title a:hover :global(.arrow-up-right) {
+    transform: translate(3px, -3px);
+  }
+  .more-list {
     list-style: none;
     margin: 0;
     padding: 0;
     display: grid;
     gap: 8px;
   }
-  .next-list a {
+  .more-row {
     display: grid;
-    grid-template-columns: 1fr auto auto;
-    align-items: baseline;
-    gap: 8px 32px;
-    padding: 24px 28px;
-    border-radius: var(--radius);
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    gap: 16px 32px;
+    align-items: start;
+    padding: 28px;
     background: var(--surface);
+    border-radius: var(--radius);
     text-decoration: none;
-    transition: background-color 0.2s var(--ease);
+    transition: background-color 0.25s var(--ease);
   }
-  .next-list a:hover {
+  .more-row:hover {
     background: var(--surface-2);
   }
-  .next-name {
+  .more-name {
     font-size: var(--step-lead);
-    font-weight: 600;
+    font-weight: 500;
     letter-spacing: -0.02em;
+    line-height: 1.4;
+    max-width: 22em;
   }
-  .next-facts {
+  .more-facts {
     color: var(--muted);
+    padding-top: 0.25em;
+    text-align: right;
   }
-  .next-go {
+  .more-arrow {
+    padding-top: 0.35em;
     color: var(--accent);
-    font-weight: 600;
+  }
+  .more-arrow :global(.arrow-up-right) {
+    width: 16px;
+    height: 16px;
+    display: block;
     transition: transform 0.25s var(--ease);
   }
-  .next-list a:hover .next-go {
-    transform: translate(3px, -3px);
+  .more-row:hover .more-arrow :global(.arrow-up-right) {
+    transform: translate(2px, -2px);
   }
 
   @media (max-width: 1000px) {
-    .case-head {
-      grid-template-columns: 1fr;
-    }
+    .case-head,
     .case-body {
       grid-template-columns: 1fr;
+    }
+    .case-meta {
+      align-self: start;
     }
     .toc {
       display: none;
     }
-    .case-visual :global(.vis) {
-      aspect-ratio: 16 / 9;
+    .case-body {
+      padding-top: 64px;
     }
   }
   @media (max-width: 760px) {
-    .case-metrics {
+    .key-numbers {
       grid-template-columns: 1fr;
+      margin-top: 40px;
     }
-    .next-list a {
-      grid-template-columns: 1fr auto;
+    .more {
+      padding-top: 96px;
     }
-    .next-facts {
+    .more-row {
+      grid-template-columns: minmax(0, 1fr) auto;
+      padding: 20px;
+    }
+    .more-facts {
       grid-column: 1;
+      text-align: left;
+      padding-top: 0;
+    }
+    .more-arrow {
+      grid-column: 2;
+      grid-row: 1;
     }
   }
 </style>
