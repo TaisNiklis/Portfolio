@@ -20,10 +20,16 @@ export const person = {
 export const introVideo = '';
 
 // Selected work. `slug` = a case page on this site; `href` = the case published elsewhere (Behance).
+// Cards show title, summary, tags and the image; `image` is a file in src/assets/cases, `imageFit` is contain or cover.
 export const work = [
   {
     slug: 'connected-campaign-lifecycle-ai-platform',
     title: 'AI-powered B2B advertising platform',
+    summary: 'Users saw separate tools, not a product. I rebuilt the platform around one Project, a guided campaign flow and an AI assistant inside the work.',
+    tags: ['UX lead', 'AI', 'AdTech', 'Web'],
+    image: 'ad',
+    imageBg: '#7c92d1',
+    imageFit: 'contain',
     facts: ['UX lead', 'AI · AdTech', 'Web', '2026'],
     highlights: [
       'Audit and 9 interviews: 5 users, then 4 department leads',
@@ -41,6 +47,11 @@ export const work = [
   {
     href: person.links.behance,
     title: 'Redesigning a service platform for beauty and healthcare',
+    summary: 'An inconsistent platform for salons and clinics. I audited it and redesigned services, specialists, branches and profiles into one clear system.',
+    tags: ['Product designer', 'Beauty', 'Healthcare', 'Web'],
+    image: 'beauty',
+    imageBg: '#e7e6eb',
+    imageFit: 'contain',
     facts: ['Product designer', 'Beauty · Healthcare', 'Web platform'],
     highlights: [
       'UX audit of the provider web platform',
@@ -57,6 +68,11 @@ export const work = [
   {
     href: person.links.behance,
     title: 'Real Estate Referral Platform',
+    summary: 'Leads were passed around by hand. I designed one transparent flow for contributors, managers and agents, with roles, tracking and rewards.',
+    tags: ['Product designer', 'Real estate', 'Referrals', 'Mobile'],
+    image: 'realestate',
+    imageBg: '#cde1f3',
+    imageFit: 'contain',
     facts: ['Product designer', 'Real estate · Referrals'],
     highlights: [
       'One lead flow from contributor to manager to agent',
@@ -70,6 +86,11 @@ export const work = [
   {
     href: person.links.behance,
     title: 'Complex HR Management Platform',
+    summary: 'A rough prototype for distributed teams. I turned it into a structured product for timesheets, payments and documents, on a reusable design system.',
+    tags: ['Product designer', 'HR tech', 'Web'],
+    image: 'hr',
+    imageBg: '#dfdffa',
+    imageFit: 'cover',
     facts: ['Product designer', 'HR · Talent operations'],
     highlights: [
       'From a prototype to a structured product',
@@ -84,13 +105,14 @@ export const work = [
 
 
 // Playground items. Copy is a draft for Taisiia to confirm; covers come later.
+// Playground board (home): x / y are px on an 1800 × 1300 board that can be dragged around.
 export const playground = [
-  { title: 'Anime quiz', image: 'anime-quiz', text: 'My own mobile quiz app. 1,000+ downloads, no paid ads.', tone: 'blue', x: 2.4, y: 13.2, r: -3 },
-  { title: 'Pet owners app', image: 'pet-owners', text: 'An app for people who look after pets.', tone: 'none', x: 36.8, y: 7.6, r: 2.5 },
-  { title: 'Alias', image: 'alias', text: 'A word-guessing party game, designed for one phone passed around.', tone: 'none', x: 71.3, y: 15.4, r: 2 },
-  { title: 'Claude skills', image: 'claude-skills', text: 'The skills behind my design pipeline, open on GitHub.', tone: 'none', x: 2.4, y: 51.5, r: -2.5, href: person.links.skills },
-  { title: 'Drawings', image: 'drawings', text: 'Sketches and illustrations, mostly by hand.', tone: 'none', x: 36.6, y: 63.6, r: -1.5 },
-  { title: 'SAM, a recovery app', image: 'recovery', text: 'Getting mobility back after surgery and injuries, one exercise at a time.', tone: 'none', x: 70.1, y: 53.9, r: 1.5 },
+  { title: 'Anime quiz', image: 'anime-quiz', text: 'My own mobile quiz app. 1,000+ downloads, no paid ads.', tone: 'blue', x: 170, y: 150, r: -3 },
+  { title: 'Pet owners app', image: 'pet-owners', text: 'An app for people who look after pets.', tone: 'none', x: 704, y: 70, r: 2.5 },
+  { title: 'Alias', image: 'alias', text: 'A word-guessing party game, designed for one phone passed around.', tone: 'none', x: 1236, y: 180, r: 2 },
+  { title: 'Claude skills', image: 'claude-skills', text: 'The skills behind my design pipeline, open on GitHub.', tone: 'none', x: 150, y: 790, r: -2.5, href: person.links.skills },
+  { title: 'Drawings', image: 'drawings', text: 'Sketches and illustrations, mostly by hand.', tone: 'none', x: 690, y: 880, r: -1.5 },
+  { title: 'SAM, a recovery app', image: 'recovery', text: 'Getting mobility back after surgery and injuries, one exercise at a time.', tone: 'none', x: 1250, y: 800, r: 1.5 },
 ] as const;
 
 export const experience = [

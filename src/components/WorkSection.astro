@@ -1,5 +1,9 @@
 ---
-import WorkVisual from './WorkVisual.astro';
+import { Image } from 'astro:assets';
+import ad from '../assets/cases/ad.png';
+import beauty from '../assets/cases/beauty.png';
+import realestate from '../assets/cases/realestate.png';
+import hr from '../assets/cases/hr.png';
 import ArrowUpRight from './ArrowUpRight.astro';
 import { work } from '../data/site';
 
@@ -11,6 +15,7 @@ interface Props {
 }
 const { as: H = 'h2', more = false } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const images = { ad, beauty, realestate, hr };
 ---
 
 <section id="work" class="section wrap" aria-labelledby="work-title">
@@ -34,18 +39,14 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         <li class="item" style={`--i:${i}`} data-stack>
           <Tag class="item-body" href={href ?? undefined}>
             <div class="info">
-              <h3 class="h3" data-reveal>{w.title}</h3>
-              <p class="facts" data-reveal style="--i:1">
-                {w.facts.map((f, j) => (
-                  <span class:list={['fact', { role: j === 0 }]}>{f}</span>
-                ))}
-              </p>
-              <ul class="highlights" data-reveal style="--i:2">
-                {w.highlights.map((h) => (
-                  <li>{h}</li>
+              <h3 class="item-title">{w.title}</h3>
+              <p class="item-text">{w.summary}</p>
+              <ul class="tags" aria-label="Role, domain and platform">
+                {w.tags.map((t) => (
+                  <li>{t}</li>
                 ))}
               </ul>
-              <p class="item-go" data-reveal style="--i:4">
+              <p class="item-go">
                 {href ? (
                   <span class="link-arrow">Read the case study <span aria-hidden="true">→</span></span>
                 ) : (
@@ -53,8 +54,14 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
                 )}
               </p>
             </div>
-            <div class="visual" data-reveal style="--i:3">
-              <WorkVisual kind={w.visual} />
+            <div class:list={['visual', `fit-${w.imageFit}`]} style={`--bg:${w.imageBg}`}>
+              <Image
+                src={images[w.image]}
+                alt={`${w.title}: key screens`}
+                widths={[480, 760, 1100, 1456]}
+                sizes="(max-width: 1000px) 92vw, 728px"
+                loading={i === 0 ? 'eager' : 'lazy'}
+              />
             </div>
           </Tag>
         </li>
@@ -64,8 +71,8 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 </section>
 
 <style>
-  /* Work */
-  /* Work cards stack: each card sticks under the header and the next one slides over it. */
+  /* Work cards stack: each card sticks under the header and the next one slides over it.
+     Every card has the same height, so the stack lines up while scrolling. */
   .timeline {
     list-style: none;
     margin: 0;
@@ -76,7 +83,6 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   .item {
     position: sticky;
     top: calc(96px + var(--i) * 18px);
-    display: block;
     padding: clamp(24px, 3vw, 48px);
     background: var(--surface);
     border-radius: calc(var(--radius) + 8px);
@@ -85,85 +91,97 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     filter: brightness(var(--b, 1));
     box-shadow: 0 -12px 40px rgb(14 12 21 / 0.06); /* taste-skill-ignore: edge of the card sliding over */
   }
-  /* Figma Case card: title, facts, highlights and link in the left column, visual on the right */
+  /* Figma Case card: title, summary, tags and link on the left; the image on the right (728 × 460) */
   .item-body {
     display: grid;
     grid-template-columns: 504fr 728fr;
     gap: 24px 48px;
+    height: clamp(380px, 34vw, 460px);
     text-decoration: none;
-    align-items: stretch;
-  }
-  .info .h3 {
-    margin: 0 0 8px;
-    font-size: var(--step-sub);
-    font-weight: 600;
-    letter-spacing: -0.04em;
-    line-height: 1;
   }
   .info {
     display: flex;
     flex-direction: column;
-    gap: 16px;
-    align-self: stretch;
+    gap: 20px;
+    min-height: 0;
   }
-  /* What a recruiter scans first: role, domain, platform, year */
-  .facts {
+  .item-title {
     margin: 0;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 4px 0;
-  }
-  .fact + .fact::before {
-    content: '·';
-    margin: 0 0.5em;
-    color: var(--muted);
-  }
-  .fact.role {
+    font-size: var(--step-sub);
     font-weight: 600;
+    letter-spacing: -0.04em;
+    line-height: 1.05;
+    text-wrap: balance;
   }
-  .highlights {
+  .item-text {
+    margin: 0;
+    max-width: 44ch;
+    color: var(--muted);
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .tags {
     list-style: none;
     margin: 0;
     padding: 0;
-    display: grid;
-    gap: 6px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
   }
-  .highlights li {
-    position: relative;
-    padding-left: 1.4em;
+  .tags li {
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: var(--bg);
+    font-size: var(--step-small);
+    font-weight: 600;
     line-height: 1.4;
-  }
-  .highlights li::before {
-    content: '';
-    position: absolute;
-    left: 0.15em;
-    top: 0.45em;
-    width: 0.55em;
-    height: 0.3em;
-    border-left: 2px solid var(--accent); /* taste-skill-ignore: tick mark, not a divider */
-    border-bottom: 2px solid var(--accent); /* taste-skill-ignore: tick mark, not a divider */
-    rotate: -45deg;
   }
   .item-go {
     margin: auto 0 0;
-    padding-top: 8px;
     color: var(--accent);
   }
   .soon {
     color: var(--muted);
     font-weight: 600;
   }
+  /* The image fills the visual box: screens fit inside on their own colour, photos fill it */
+  .visual {
+    min-height: 0;
+    border-radius: var(--radius);
+    background: var(--bg);
+    overflow: hidden;
+    display: grid;
+  }
+  .visual :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transition: scale 0.6s var(--ease);
+  }
+  .fit-cover :global(img) {
+    object-fit: cover;
+  }
+  .item-body:hover .visual :global(img) {
+    scale: 1.03;
+  }
 
   @media (max-width: 1000px) {
-    .item {
-      grid-template-columns: 1fr;
-      gap: 8px;
-    }
     .item-body {
       grid-template-columns: 1fr;
+      height: auto;
     }
+    /* On narrow screens the box takes the image's own proportions, so nothing is letterboxed */
     .visual {
-      order: 3;
+      order: -1;
+      aspect-ratio: 1428 / 609;
+    }
+    .visual :global(img) {
+      object-fit: cover;
+    }
+    .item-text {
+      -webkit-line-clamp: unset;
     }
   }
   @media (max-width: 760px) {

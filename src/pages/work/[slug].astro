@@ -93,7 +93,7 @@ const visual = work.find((w) => 'slug' in w && w.slug === d.slug)?.visual ?? 'en
           <li>
             <a href={'slug' in w ? `${base}/work/${w.slug}/` : w.href}>
               <span class="next-name">{w.title}</span>
-              <span class="next-facts">{w.facts.join(' · ')}</span>
+              <span class="next-facts">{w.tags.join(' · ')}</span>
               <span class="next-go" aria-hidden="true">↗</span>
             </a>
           </li>
