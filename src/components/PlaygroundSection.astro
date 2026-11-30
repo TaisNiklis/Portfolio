@@ -26,8 +26,8 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 
 <section id="playground" class:list={["play", { "play-page": H === "h1" }]} aria-labelledby="play-title">
-  <div class="canvas">
-    <div class="board">
+  <div class="canvas" data-board tabindex="0" aria-label="Playground board. Drag, or use the arrow keys, to look around.">
+    <div class="board" data-board-plane>
       <div class="play-center">
         <H id="play-title" class="h2">Playground</H>
         <p class="lead">Side projects and things I make for fun.</p>
@@ -38,7 +38,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
           <Tag
             class="pcard"
             href={'href' in p ? p.href : undefined}
-            style={`left:${p.x}%;top:${p.y}%;--r:${p.r}deg`}
+            style={`--x:${p.x}px;--y:${p.y}px;--r:${p.r}deg`}
           >
             <div class:list={['pcover', { 'pcover-blue': p.tone === 'blue' }]}>
               <Image src={covers[p.image]} alt={`${p.title}: ${p.text}`} widths={[400, 800]} sizes="(max-width: 760px) 90vw, 392px" />
@@ -49,6 +49,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         );
       })}
     </div>
+    <p class="hint" aria-hidden="true">Drag to look around</p>
   </div>
 </section>
 
@@ -61,14 +62,56 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     background-size: 29.4px 29.4px;
     margin-top: 0;
   }
-  /* Home: one composed screen, as in Figma (1440 × 1203): the title in the centre,
-     three projects above it and three below. Positions are % of the board, so it scales. */
-  .board {
+  /* Home: a board like in Miro. The 1800 × 1300 board is larger than the window, opens centred
+     on the title, and can be dragged a little in any direction (site.ts). The dots move with it. */
+  .canvas {
     position: relative;
-    width: 100%;
-    max-width: 1440px;
-    aspect-ratio: 1440 / 1203;
-    margin-inline: auto;
+    height: min(86vh, 860px);
+    overflow: hidden;
+    cursor: grab;
+    touch-action: pan-y;
+    user-select: none;
+    background-color: var(--surface);
+    background-image: inherit;
+    background-size: 29.4px 29.4px;
+    background-position: calc(50% + var(--px, 0px)) calc(50% + var(--py, 0px));
+  }
+  .canvas:global(.is-dragging) {
+    cursor: grabbing;
+  }
+  .canvas:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: -3px;
+  }
+  .board {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 1800px;
+    height: 1300px;
+    translate: calc(-50% + var(--px, 0px)) calc(-50% + var(--py, 0px));
+    will-change: translate;
+  }
+  .canvas:global(.is-gliding) .board {
+    transition: translate 0.5s var(--ease);
+  }
+  .hint {
+    position: absolute;
+    left: 50%;
+    bottom: 24px;
+    translate: -50% 0;
+    margin: 0;
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: var(--ink);
+    color: var(--bg);
+    font-size: var(--step-small);
+    font-weight: 600;
+    pointer-events: none;
+    transition: opacity 0.4s var(--ease);
+  }
+  .canvas:global(.was-moved) .hint {
+    opacity: 0;
   }
   .play-center {
     position: absolute;
@@ -83,12 +126,18 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   }
   .pcard {
     position: absolute;
-    width: 27.2%;
+    left: var(--x);
+    top: var(--y);
+    width: 392px;
     rotate: var(--r);
     text-decoration: none;
     transition:
       rotate 0.4s var(--ease),
       translate 0.4s var(--ease);
+  }
+  .pcard :global(img) {
+    -webkit-user-drag: none;
+    pointer-events: none;
   }
   .pcard:hover {
     rotate: 0deg;
@@ -116,7 +165,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   .ptitle {
     position: absolute;
     width: 1px;
-    height: 1px;
+    height: 1px; /* taste-skill-ignore: visually hidden heading, not a rule */
     overflow: hidden;
     clip-path: inset(50%);
     white-space: nowrap;
@@ -133,17 +182,24 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     height: auto;
     overflow: visible;
     cursor: auto;
+    user-select: auto;
+    background: none;
   }
   .play-page .board {
+    position: static;
+    translate: none;
+    background: none;
     width: auto;
     height: auto;
-    aspect-ratio: auto;
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 72px 48px;
     padding: clamp(48px, 6vw, 96px) var(--margin) clamp(96px, 10vw, 160px);
     max-width: calc(var(--max) + 2 * var(--margin));
     margin-inline: auto;
+  }
+  .play-page .hint {
+    display: none;
   }
   .play-page .play-center {
     position: static;
@@ -166,11 +222,15 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       height: auto;
       overflow: visible;
       cursor: auto;
+      user-select: auto;
+      background: none;
     }
     .board {
+      position: static;
+      translate: none;
+      background: none;
       width: auto;
       height: auto;
-      aspect-ratio: auto;
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 56px 32px;
@@ -184,6 +244,9 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       text-align: left;
       grid-column: 1 / -1;
       width: auto;
+    }
+    .hint {
+      display: none;
     }
     .pcard {
       position: static;
