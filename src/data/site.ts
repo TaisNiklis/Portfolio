@@ -3,6 +3,11 @@ import aiPlatformCover from '../assets/cases/ai-platform-cover.png';
 import providerPlatformCover from '../assets/cases/provider-platform-cover.png';
 import realEstateReferralCover from '../assets/cases/real-estate-referral-cover.png';
 import hrPlatformCover from '../assets/cases/hr-platform-cover.png';
+// Card visuals for the home and Work pages (Figma: Section 1, 728 × 460 at 4x)
+import aiPlatformCard from '../assets/cases/cards/ai.png';
+import providerPlatformCard from '../assets/cases/cards/beauty.png';
+import realEstateReferralCard from '../assets/cases/cards/realestate.png';
+import hrPlatformCard from '../assets/cases/cards/hr.png';
 
 export const person = {
   name: 'Taisiia Silkina',
@@ -24,17 +29,16 @@ export const person = {
 export const introVideo = '';
 
 // Selected work. `slug` = a case page on this site; `href` = the case published elsewhere (Behance).
-// Cards show title, summary, tags and the cover; `imageBg` is the cover's edge colour, `imageFit` is contain or cover.
+// Cards show title, summary, tags and `card` (the card visual); `cover` is the wide image on the case page.
 export const work = [
   {
     slug: 'connected-campaign-lifecycle-ai-platform',
     title: 'AI-powered B2B advertising platform',
     summary: 'Users saw separate tools, not a product. I rebuilt the platform around one Project, a guided campaign flow and an AI assistant inside the work.',
     tags: ['Product design lead', 'AI', 'AdTech', 'Web'],
-    imageBg: '#7c90d0',
-    imageFit: 'contain',
     // Cover from Figma (Case · AI ad platform); cards without one show an interface fragment
     cover: aiPlatformCover,
+    card: aiPlatformCard,
     facts: ['Product design lead', 'AI · AdTech', 'Web', '2026'],
     highlights: [
       'Audit and 9 interviews: 5 users, then 4 department leads',
@@ -54,9 +58,8 @@ export const work = [
     title: 'Redesigning a service platform for beauty and healthcare',
     summary: 'An inconsistent platform for salons and clinics. I audited it and redesigned services, specialists, branches and profiles into one clear system.',
     tags: ['Product designer', 'Beauty', 'Healthcare', 'Web'],
-    imageBg: '#e6e6ec',
-    imageFit: 'contain',
     cover: providerPlatformCover,
+    card: providerPlatformCard,
     facts: ['Product designer', 'Beauty · Healthcare', 'Web', '2026'],
     highlights: [
       'UX audit of the provider web platform',
@@ -75,9 +78,8 @@ export const work = [
     title: 'Real Estate Referral Platform',
     summary: 'Leads were passed around by hand. I designed one transparent flow for contributors, managers and agents, with roles, tracking and rewards.',
     tags: ['Product designer', 'Real estate', 'Referrals', 'Mobile & web'],
-    imageBg: '#cee0f3',
-    imageFit: 'contain',
     cover: realEstateReferralCover,
+    card: realEstateReferralCard,
     facts: ['Product designer', 'Real estate · Referrals', 'Mobile & web', '2026'],
     highlights: [
       'One lead flow from contributor to manager to agent',
@@ -93,9 +95,8 @@ export const work = [
     title: 'Complex HR Management Platform',
     summary: 'A rough prototype for distributed teams. I turned it into a structured product for timesheets, payments and documents, on a reusable design system.',
     tags: ['Product designer', 'HR tech', 'Web'],
-    imageBg: '#dfdefb',
-    imageFit: 'cover',
     cover: hrPlatformCover,
+    card: hrPlatformCard,
     facts: ['Product designer', 'HR · Talent operations', 'Web', '2026'],
     highlights: [
       'Audit of a half-built prototype and its documentation',
