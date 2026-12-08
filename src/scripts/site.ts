@@ -88,7 +88,7 @@ if (drift && !reduce) {
   window.addEventListener('scroll', onScroll, { passive: true });
 }
 
-// Playground board: the Figma composition (1440 × 1203), scaled down on narrower screens.
+// Playground board: the Figma composition (1440 × 1139), scaled down on narrower screens.
 // It can be dragged a little like a Miro board; the grid moves with it. On small screens it is a list.
 const boardEl = document.querySelector<HTMLElement>('[data-board]');
 const plane = boardEl?.querySelector<HTMLElement>('[data-board-plane]');

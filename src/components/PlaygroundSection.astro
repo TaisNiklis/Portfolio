@@ -90,7 +90,7 @@ const dialogId = `skills-${H}`;
 </section>
 
 <style>
-  /* Playground: the board from Figma (Section · Playground, 1440 × 1203) on a 1px grid.
+  /* Playground: the board from Figma (Section · Playground, 1440 × 1203, rows pulled 64px closer) on a 1px grid.
      The grid is the Figma pattern fill: a 105px tile at 0.43, so a line every 45.15px. */
   .play {
     --grid: linear-gradient(#e6e6ec 1px, transparent 1px), linear-gradient(90deg, #e6e6ec 1px, transparent 1px);
@@ -103,7 +103,7 @@ const dialogId = `skills-${H}`;
      layout, scales down below 1440px and can be dragged a little (site.ts). The grid moves with it. */
   .canvas {
     position: relative;
-    height: calc(1203px * var(--k, 1));
+    height: calc(1139px * var(--k, 1));
     overflow: hidden;
     cursor: grab;
     touch-action: pan-y;
@@ -125,7 +125,7 @@ const dialogId = `skills-${H}`;
     left: 50%;
     top: 50%;
     width: 1440px;
-    height: 1203px;
+    height: 1139px;
     translate: calc(-50% + var(--px, 0px)) calc(-50% + var(--py, 0px));
     scale: var(--k, 1);
     will-change: translate;

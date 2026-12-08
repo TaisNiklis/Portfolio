@@ -120,9 +120,9 @@ export const playground = [
   { title: 'Anime quiz', image: 'anime-quiz', text: 'My own mobile quiz app. 1,000+ downloads, no paid ads.', tone: 'blue', x: 34, y: 161, r: -3, href: 'https://apps.apple.com/ua/app/anime-quiz-guess-opening/id6477489641', cta: 'App Store' },
   { title: 'Zoozilance, an app for pet owners', image: 'pet-owners', text: 'An app for people who look after pets.', tone: 'none', x: 530, y: 91, r: 2.5, href: 'https://apps.apple.com/ua/app/zoozilance-all-about-your-pet/id6762310755', cta: 'App Store' },
   { title: 'Alias', image: 'alias', text: 'A word-guessing party game, designed for one phone passed around.', tone: 'none', x: 1027, y: 184, r: 2, href: 'https://apps.apple.com/ua/app/alias-party-movies-more/id6520385846', cta: 'App Store' },
-  { title: 'Claude skills', image: 'claude-skills', text: 'The skills behind my design pipeline, open on GitHub.', tone: 'none', x: 34, y: 619, r: -2.5, skills: true, cta: 'See the skills' },
-  { title: 'Drawings', image: 'drawings', text: 'Sketches and illustrations, mostly by hand.', tone: 'none', x: 527, y: 762, r: -1.5, href: 'https://www.instagram.com/niklis.art', cta: 'Instagram' },
-  { title: 'SAM, a recovery app', image: 'recovery', text: 'Getting mobility back after surgery and injuries, one exercise at a time.', tone: 'none', x: 1009, y: 645, r: 1.5, href: 'https://www.figma.com/design/uAls9e7295HRdz5HinqNH3/SAM-app--Copy-?node-id=249-4775', cta: 'Figma' },
+  { title: 'Claude skills', image: 'claude-skills', text: 'The skills behind my design pipeline, open on GitHub.', tone: 'none', x: 34, y: 555, r: -2.5, skills: true, cta: 'See the skills' },
+  { title: 'Drawings', image: 'drawings', text: 'Sketches and illustrations, mostly by hand.', tone: 'none', x: 527, y: 698, r: -1.5, href: 'https://www.instagram.com/niklis.art', cta: 'Instagram' },
+  { title: 'SAM, a recovery app', image: 'recovery', text: 'Getting mobility back after surgery and injuries, one exercise at a time.', tone: 'none', x: 1009, y: 581, r: 1.5, href: 'https://www.figma.com/design/uAls9e7295HRdz5HinqNH3/SAM-app--Copy-?node-id=249-4775', cta: 'Figma' },
 ] as const;
 
 // Claude skills I wrote, shown in the Playground pop-up. Each lives in its own folder on GitHub.
