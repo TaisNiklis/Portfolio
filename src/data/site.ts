@@ -114,15 +114,34 @@ export const work = [
 ] as const;
 
 
-// Playground items. Copy is a draft for Taisiia to confirm; covers come later.
-// Playground board (home): x / y are px on an 1800 × 1300 board that can be dragged around.
+// Playground board. x / y are px on the 1440 × 1203 Figma section (Home — Desktop, Section · Playground),
+// r is the tilt in degrees. `href` opens the project; `skills` opens the skills pop-up instead.
 export const playground = [
-  { title: 'Anime quiz', image: 'anime-quiz', text: 'My own mobile quiz app. 1,000+ downloads, no paid ads.', tone: 'blue', x: 170, y: 150, r: -3 },
-  { title: 'Pet owners app', image: 'pet-owners', text: 'An app for people who look after pets.', tone: 'none', x: 704, y: 70, r: 2.5 },
-  { title: 'Alias', image: 'alias', text: 'A word-guessing party game, designed for one phone passed around.', tone: 'none', x: 1236, y: 180, r: 2 },
-  { title: 'Claude skills', image: 'claude-skills', text: 'The skills behind my design pipeline, open on GitHub.', tone: 'none', x: 150, y: 790, r: -2.5, href: person.links.skills },
-  { title: 'Drawings', image: 'drawings', text: 'Sketches and illustrations, mostly by hand.', tone: 'none', x: 690, y: 880, r: -1.5 },
-  { title: 'SAM, a recovery app', image: 'recovery', text: 'Getting mobility back after surgery and injuries, one exercise at a time.', tone: 'none', x: 1250, y: 800, r: 1.5 },
+  { title: 'Anime quiz', image: 'anime-quiz', text: 'My own mobile quiz app. 1,000+ downloads, no paid ads.', tone: 'blue', x: 34, y: 161, r: -3, href: 'https://apps.apple.com/ua/app/anime-quiz-guess-opening/id6477489641', cta: 'App Store' },
+  { title: 'Zoozilance, an app for pet owners', image: 'pet-owners', text: 'An app for people who look after pets.', tone: 'none', x: 530, y: 91, r: 2.5, href: 'https://apps.apple.com/ua/app/zoozilance-all-about-your-pet/id6762310755', cta: 'App Store' },
+  { title: 'Alias', image: 'alias', text: 'A word-guessing party game, designed for one phone passed around.', tone: 'none', x: 1027, y: 184, r: 2, href: 'https://apps.apple.com/ua/app/alias-party-movies-more/id6520385846', cta: 'App Store' },
+  { title: 'Claude skills', image: 'claude-skills', text: 'The skills behind my design pipeline, open on GitHub.', tone: 'none', x: 34, y: 619, r: -2.5, skills: true, cta: 'See the skills' },
+  { title: 'Drawings', image: 'drawings', text: 'Sketches and illustrations, mostly by hand.', tone: 'none', x: 527, y: 762, r: -1.5, href: 'https://www.instagram.com/niklis.art', cta: 'Instagram' },
+  { title: 'SAM, a recovery app', image: 'recovery', text: 'Getting mobility back after surgery and injuries, one exercise at a time.', tone: 'none', x: 1009, y: 645, r: 1.5, href: 'https://www.figma.com/design/uAls9e7295HRdz5HinqNH3/SAM-app--Copy-?node-id=249-4775', cta: 'Figma' },
+] as const;
+
+// Claude skills I wrote, shown in the Playground pop-up. Each lives in its own folder on GitHub.
+const skillsRepo = 'https://github.com/TaisNiklis/Portfolio/tree/main/.claude/skills';
+export const skills = [
+  {
+    name: 'Case Study Writer',
+    folder: 'case-study-writer',
+    text: 'Turns raw project notes, briefs and metrics into a case study a hiring manager can scan in 30 seconds. Never invents numbers: gaps become questions.',
+    points: ['13-section structure', 'Gap check, at most 5 questions', 'Quality checklist before handoff'],
+    href: `${skillsRepo}/case-study-writer`,
+  },
+  {
+    name: 'UI Shots',
+    folder: 'ui-shots',
+    text: 'Turns a screenshot, a live page or a Figma frame into a presentation shot: the screen in a device or frame, on a background, at an exact size.',
+    points: ['25 presets in a style library', 'Editable SVG layers for Figma', 'Drops the shot straight into a case'],
+    href: `${skillsRepo}/ui-shots`,
+  },
 ] as const;
 
 export const experience = [

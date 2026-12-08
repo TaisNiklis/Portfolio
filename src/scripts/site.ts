@@ -88,18 +88,23 @@ if (drift && !reduce) {
   window.addEventListener('scroll', onScroll, { passive: true });
 }
 
-// Playground board: drag it like a Miro board, a little in any direction. Opens centred on the title.
-// Only on the home board at desktop widths; on the Playground page and on small screens it is a grid.
-const boardEl = document.querySelector<HTMLElement>('.play:not(.play-page) [data-board]');
+// Playground board: the Figma composition (1440 × 1203), scaled down on narrower screens.
+// It can be dragged a little like a Miro board; the grid moves with it. On small screens it is a list.
+const boardEl = document.querySelector<HTMLElement>('[data-board]');
 const plane = boardEl?.querySelector<HTMLElement>('[data-board-plane]');
 if (boardEl && plane) {
   const wide = window.matchMedia('(min-width: 1001px)');
-  let x = 0, y = 0, sx = 0, sy = 0, px = 0, py = 0, id = -1, moved = false;
+  const W = 1440, SLACK = 160;
+  let k = 1, x = 0, y = 0, sx = 0, sy = 0, px = 0, py = 0, id = -1, moved = false;
+  const fit = () => {
+    k = wide.matches ? Math.min(1, boardEl.clientWidth / W) : 1;
+    boardEl.style.setProperty('--k', k.toFixed(4));
+  };
   const limits = () => ({
-    mx: Math.max(0, (plane.offsetWidth - boardEl.clientWidth) / 2),
-    my: Math.max(0, (plane.offsetHeight - boardEl.clientHeight) / 2),
+    mx: Math.max(0, (W * k - boardEl.clientWidth) / 2) + SLACK,
+    my: SLACK * 0.75,
   });
-  // Past the edge the board still follows, but with resistance; on release it glides back.
+  // Past the edge the board still follows, with resistance; on release it glides back.
   const soft = (v: number, m: number) => (Math.abs(v) <= m ? v : Math.sign(v) * (m + (Math.abs(v) - m) * 0.25));
   const set = (nx: number, ny: number) => {
     x = nx; y = ny;
@@ -112,6 +117,7 @@ if (boardEl && plane) {
     set(Math.min(Math.max(x, -mx), mx), Math.min(Math.max(y, -my), my));
     window.setTimeout(() => boardEl.classList.remove('is-gliding'), 500);
   };
+  fit();
   boardEl.addEventListener('pointerdown', (e) => {
     if (!wide.matches || e.button !== 0) return;
     id = e.pointerId; moved = false;
@@ -138,11 +144,11 @@ if (boardEl && plane) {
   };
   boardEl.addEventListener('pointerup', end);
   boardEl.addEventListener('pointercancel', end);
-  // A drag that ends on a linked card does not open it.
-  boardEl.addEventListener('click', (e) => { if (moved) { e.preventDefault(); moved = false; } }, true);
+  // A drag that ends on a card does not open it.
+  boardEl.addEventListener('click', (e) => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
   boardEl.addEventListener('dragstart', (e) => e.preventDefault());
   boardEl.addEventListener('keydown', (e) => {
-    if (!wide.matches) return;
+    if (!wide.matches || e.target !== boardEl) return;
     const step = 80;
     const d = { ArrowLeft: [step, 0], ArrowRight: [-step, 0], ArrowUp: [0, step], ArrowDown: [0, -step] }[e.key];
     if (!d) return;
@@ -151,5 +157,13 @@ if (boardEl && plane) {
     set(x + d[0], y + d[1]);
     settle();
   });
-  window.addEventListener('resize', () => (wide.matches ? settle() : set(0, 0)));
+  window.addEventListener('resize', () => { fit(); if (wide.matches) settle(); else set(0, 0); });
 }
+
+// Pop-ups: a button with data-open-dialog opens the <dialog> with that id; a click on the backdrop closes it.
+document.querySelectorAll<HTMLButtonElement>('[data-open-dialog]').forEach((btn) => {
+  const dialog = document.getElementById(btn.dataset.openDialog!) as HTMLDialogElement | null;
+  if (!dialog) return;
+  btn.addEventListener('click', () => dialog.showModal());
+  dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
+});
