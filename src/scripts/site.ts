@@ -89,12 +89,12 @@ if (drift && !reduce) {
 }
 
 // Playground board: the Figma composition (1440 × 1139), scaled down on narrower screens.
-// It can be dragged a little like a Miro board; the grid moves with it. On small screens it is a list.
+// The section is a shorter window onto it; dragging (like a Miro board) shows the rest; the grid moves with it. On small screens it is a list.
 const boardEl = document.querySelector<HTMLElement>('[data-board]');
 const plane = boardEl?.querySelector<HTMLElement>('[data-board-plane]');
 if (boardEl && plane) {
   const wide = window.matchMedia('(min-width: 1001px)');
-  const W = 1440, SLACK = 160;
+  const W = 1440, H = 1139, SLACK = 160;
   let k = 1, x = 0, y = 0, sx = 0, sy = 0, px = 0, py = 0, id = -1, moved = false;
   const fit = () => {
     k = wide.matches ? Math.min(1, boardEl.clientWidth / W) : 1;
@@ -102,7 +102,7 @@ if (boardEl && plane) {
   };
   const limits = () => ({
     mx: Math.max(0, (W * k - boardEl.clientWidth) / 2) + SLACK,
-    my: SLACK * 0.75,
+    my: Math.max(0, (H * k - boardEl.clientHeight) / 2) + SLACK * 0.75,
   });
   // Past the edge the board still follows, with resistance; on release it glides back.
   const soft = (v: number, m: number) => (Math.abs(v) <= m ? v : Math.sign(v) * (m + (Math.abs(v) - m) * 0.25));
