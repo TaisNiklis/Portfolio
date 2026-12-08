@@ -100,10 +100,11 @@ const dialogId = `skills-${H}`;
     margin-top: 0;
   }
   /* The same composition on the home page and on the Playground page. The board keeps the Figma
-     layout, scales down below 1440px and can be dragged a little (site.ts). The grid moves with it. */
+     layout and scales down below 1440px. The section is a window up to 860px tall, so the cards at
+     the top and bottom are cut off; dragging the board (site.ts) shows the rest. The grid moves with it. */
   .canvas {
     position: relative;
-    height: calc(1139px * var(--k, 1));
+    height: min(86vh, 860px, calc(1139px * var(--k, 1)));
     overflow: hidden;
     cursor: grab;
     touch-action: pan-y;
