@@ -1,6 +1,6 @@
 ---
 name: ui-shots
-description: Turns a UI screenshot, a live web page or a Figma frame into a polished presentation shot delivered as SVG only — the screen placed in a device or frame on a background with a shadow, at an exact size, with frames, text and annotations as editable vector layers — and can drop it straight into a portfolio case or Figma. Also turns HTML illustrations, diagrams and UI mocks into editable SVG. Use whenever the user asks to "додай зображення до кейсу", "додай шот", "оформи інтерфейс", "зроби мокап", "зроби гарний скрін", "make a Dribbble/Behance shot", "put this screen in a mockup / device", "make a cover for the case", or gives a URL / Figma link / screenshot and wants it to look presentable, even if they don't say "mockup".
+description: Turns a UI screenshot, a live web page or a Figma frame into a polished presentation shot delivered as SVG only — the screen placed in a device or frame on a background with a shadow, at an exact size, with frames, text and annotations as editable vector layers — and can drop it straight into a portfolio case or Figma. Also turns HTML illustrations, diagrams and UI mocks into editable SVG. Use whenever the user asks to "add an image to the case", "add a shot", "dress up this interface", "make a mockup", "make a nice screenshot", "make a Dribbble/Behance shot", "put this screen in a mockup / device", "make a cover for the case", or gives a URL / Figma link / screenshot and wants it to look presentable, even if they don't say "mockup", and in any language.
 ---
 
 # UI Shots
@@ -73,7 +73,7 @@ source. The user reads a cut-off screen as a mistake, not a style.
   runs off the right or bottom canvas edge passes, but for case images keep screens whole
   unless the composition is meant to bleed (a bento, a wall the user asked for).
 - Pass `--allow-crop` (or `"allowCrop": true` in a job) **only when the user explicitly asked
-  for a crop**: "крупний план", "close-up", "обріж", "стіна з екранів", "тільки цей блок",
+  for a crop**: "close-up", "zoom in", "crop it", "a wall of screens", "only this block",
   or named a cropping preset. Say in your report that the shot is cropped on purpose.
 - Presets marked **crops** in `references/library.md` (walls, masonry, perspective, overlap,
   close-ups, desktop screens in phones) need that permission. Default to the whole-screen
@@ -101,7 +101,7 @@ that frame from Figma) so it is a whole screen of its own. Don't cut it out with
 
 ### 2. Decide the output size
 In priority order:
-1. **The user named a size** ("1600×1200", "для Dribbble", "квадрат"): use it. Common
+1. **The user named a size** ("1600×1200", "for Dribbble", "square"): use it. Common
    sizes: Dribbble 1600×1200 (4:3), Behance module 1920×1080 or 1400 wide, Instagram
    1080×1350, LinkedIn 1200×627, square 1600×1600.
 2. **A Figma link points at a target slot** (an empty frame or a placeholder in a case layout):
@@ -134,8 +134,8 @@ That file has the selection rules. In short:
   screens. One or two screens per image; show the detail with `callout` (`table-callout`)
   on top of the whole screen. Walls, masonry and close-ups crop screens: only on request.
 
-Tell the user in one line which style you picked and why ("взяла glass-glow: одна яскрава
-секція, тінь підхопить помаранчевий бренду"). If they asked for something specific, do
+Tell the user in one line which style you picked and why ("went with glass-glow: one bright
+section, the shadow will pick up the brand orange"). If they asked for something specific, do
 that instead.
 
 ### 4. Render
@@ -177,7 +177,7 @@ At most 2–3 rounds. If it's still not right, show the best version and say wha
 ### 6. Deliver
 - **Standalone shot**: save the `.svg` where the user asked, or next to the source, and send
   it to the user (SendUserFile if available). Only the SVG.
-- **Into a case** ("додай зображення до кейсу"): find the case MDX (`src/content/cases/<slug>.mdx`
+- **Into a case** ("add an image to the case"): find the case MDX (`src/content/cases/<slug>.mdx`
   or `drafts/<slug>.mdx`). Save the SVG as `images/<slug>/<short-name>.svg` next to it (the
   case template uses `./images/<slug>/…`). Then either replace the matching
   `<Figure src="[TODO: file]" …/>` or add a new `<Figure src="./images/<slug>/<name>.svg"
@@ -191,8 +191,8 @@ Report in 2–3 lines: the file path(s), the size and preset, and anything you w
 about.
 
 ## Adding to the library
-When the user sends new reference shots ("ось ще приклади", or just a batch of images with
-a word like "мобілка", "дашборди", "таблиці"), for each one:
+When the user sends new reference shots ("here are more examples", or just a batch of images with
+a word like "mobile", "dashboards", "tables"), for each one:
 1. Describe it the way `references/library.md` does: background, frame, shadow,
    composition, layout, and what content it suits.
 2. If an existing preset already covers it, add the reference to that preset's entry.
