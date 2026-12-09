@@ -62,7 +62,7 @@ Severity: Blocker · Critical · High · Medium · Low
 28. **High** — Advanced Planning: an invalid ZIP is accepted in the field; the error appears only after submit, at the bottom, while the field sits in a collapsed panel.
 29. **High** — AI chat opens empty: no example prompts or quick actions, so users must already know what to ask.
 30. **[board] High** — AI Audience Segments: no export for selected segments, although rows can be selected.
-31. **High** — Audience Personas: the validation error appears in Ukrainian ("розмір має бути між 0 та 1000") in an English UI, as a raw technical message, shown twice.
+31. **High** — Audience Personas: the validation error appears in Ukrainian (it said "the size must be between 0 and 1000") in an English UI, as a raw technical message, shown twice.
 32. **High** — Cookieless Targeting list shows other users' email addresses, including personal ones, to a client account.
 33. **Medium** — AI output contradicts the input: the persona brief says "28", the result says "30-year-old, 25–34"; generated keywords are glued together ("accountrecovery", "hiddenfees").
 34. **Medium** — Number formats that can't be read: "1,346,438.07M" requests; "Avails (Requests)" shown in dollars.

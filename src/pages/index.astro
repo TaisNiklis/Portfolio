@@ -61,12 +61,13 @@ const years = new Date().getFullYear() - firstYear;
         )}
       </div>
     </div>
-    <a class="card tone-amber" href={person.links.skills} style="--r:-3deg" data-reveal>
+    <!-- Opens the skills pop-up that the Playground section below renders (id skills-h2). -->
+    <button type="button" class="card tone-amber" data-open-dialog="skills-h2" aria-haspopup="dialog" style="--r:-3deg" data-reveal>
       <span class="card-title">Faster with AI</span>
       <span class="card-big">−38%</span>
       <span class="card-text">UX process and review time with my own pipeline.</span>
-      <span class="card-go">See my Claude skills ↗</span>
-    </a>
+      <span class="card-go">See my Claude skills →</span>
+    </button>
     <a class="card tone-ink" href="#playground" style="--r:5deg" data-reveal>
       <span class="card-title">On the side</span>
       <span class="card-big">1,000+</span>
@@ -173,6 +174,10 @@ const years = new Date().getFullYear() - firstYear;
     flex-direction: column;
     gap: 12px;
     text-decoration: none;
+    font: inherit;
+    text-align: left;
+    border: 0;
+    cursor: pointer;
     rotate: var(--r);
     margin-inline: -12px;
     transition:

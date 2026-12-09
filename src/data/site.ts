@@ -1,6 +1,13 @@
 // Site copy and lists in one place, so text edits never touch layout code.
 import aiPlatformCover from '../assets/cases/ai-platform-cover.png';
-import beautyProviderCover from '../assets/cases/beauty-provider-cover.png';
+import providerPlatformCover from '../assets/cases/provider-platform-cover.png';
+import realEstateReferralCover from '../assets/cases/real-estate-referral-cover.png';
+import hrPlatformCover from '../assets/cases/hr-platform-cover.png';
+// Card visuals for the home and Work pages (Figma: Section 1, 728 × 460 at 4x)
+import aiPlatformCard from '../assets/cases/cards/ai.png';
+import providerPlatformCard from '../assets/cases/cards/beauty.png';
+import realEstateReferralCard from '../assets/cases/cards/realestate.png';
+import hrPlatformCard from '../assets/cases/cards/hr.png';
 
 export const person = {
   name: 'Taisiia Silkina',
@@ -22,12 +29,16 @@ export const person = {
 export const introVideo = '';
 
 // Selected work. `slug` = a case page on this site; `href` = the case published elsewhere (Behance).
+// Cards show title, summary, tags and `card` (the card visual); `cover` is the wide image on the case page.
 export const work = [
   {
     slug: 'connected-campaign-lifecycle-ai-platform',
     title: 'AI-powered B2B advertising platform',
+    summary: 'Users saw separate tools, not a product. I rebuilt the platform around one Project, a guided campaign flow and an AI assistant inside the work.',
+    tags: ['Product design lead', 'AI', 'AdTech', 'Web'],
     // Cover from Figma (Case · AI ad platform); cards without one show an interface fragment
     cover: aiPlatformCover,
+    card: aiPlatformCard,
     facts: ['Product design lead', 'AI · AdTech', 'Web', '2026'],
     highlights: [
       'Audit and 9 interviews: 5 users, then 4 department leads',
@@ -43,10 +54,13 @@ export const work = [
     visual: 'entity',
   },
   {
-    slug: 'beauty-provider-platform-redesign',
+    slug: 'one-platform-freelancers-salons-clinics',
     title: 'Redesigning a service platform for beauty and healthcare',
-    cover: beautyProviderCover,
-    facts: ['Product designer', 'Beauty · Healthcare', 'Web platform'],
+    summary: 'An inconsistent platform for salons and clinics. I audited it and redesigned services, specialists, branches and profiles into one clear system.',
+    tags: ['Product designer', 'Beauty', 'Healthcare', 'Web'],
+    cover: providerPlatformCover,
+    card: providerPlatformCard,
+    facts: ['Product designer', 'Beauty · Healthcare', 'Web', '2026'],
     highlights: [
       'UX audit of the provider web platform',
       'Redesign of services, specialists, branches and profiles',
@@ -60,9 +74,13 @@ export const work = [
     visual: 'tokens',
   },
   {
-    href: person.links.behance,
+    slug: 'three-roles-one-property-lead',
     title: 'Real Estate Referral Platform',
-    facts: ['Product designer', 'Real estate · Referrals'],
+    summary: 'Leads were passed around by hand. I designed one transparent flow for contributors, managers and agents, with roles, tracking and rewards.',
+    tags: ['Product designer', 'Real estate', 'Referrals', 'Mobile & web'],
+    cover: realEstateReferralCover,
+    card: realEstateReferralCard,
+    facts: ['Product designer', 'Real estate · Referrals', 'Mobile & web', '2026'],
     highlights: [
       'One lead flow from contributor to manager to agent',
       'Roles and permissions for 3 user types',
@@ -73,29 +91,57 @@ export const work = [
     visual: 'roles',
   },
   {
-    href: person.links.behance,
+    slug: 'structured-hr-platform-distributed-teams',
     title: 'Complex HR Management Platform',
-    facts: ['Product designer', 'HR · Talent operations'],
+    summary: 'A rough prototype for distributed teams. I turned it into a structured product for timesheets, payments and documents, on a reusable design system.',
+    tags: ['Product designer', 'HR tech', 'Web'],
+    cover: hrPlatformCover,
+    card: hrPlatformCard,
+    facts: ['Product designer', 'HR · Talent operations', 'Web', '2026'],
     highlights: [
-      'From a prototype to a structured product',
-      'Timesheets, payments and document flows',
-      'A reusable design system for the team',
+      'Audit of a half-built prototype and its documentation',
+      'One role model for Talent, Manager and Business',
+      'Workspaces, bulk approval and payments confirmed by the business',
+      'A design system with 272 component variants',
     ],
-    text: 'Remote Leverage manages distributed talent operations, supporting timesheets, payments, and document handling. I improved a prototype into a structured product, aligning business needs with user workflows, design, and a reusable system.',
-    metrics: [{ value: '+167%', label: 'conversion' }],
-    visual: 'conversion',
+    text: 'A recruiting company was building an HR platform for remote teams, but its prototype, documentation and business rules disagreed. I audited the product, defined who does what across three roles and many businesses, designed timesheets, payments and documents, and built a design system. The client accepted the final work without a single revision.',
+    metrics: [
+      { value: '0', label: 'revisions to the final design' },
+      { value: '3', label: 'roles in one permission model' },
+    ],
+    visual: 'roles',
   },
 ] as const;
 
 
-// Playground items. Copy is a draft for Taisiia to confirm; covers come later.
+// Playground board. x / y are px on the 1440 × 1203 Figma section (Home — Desktop, Section · Playground),
+// r is the tilt in degrees. `href` opens the project; `skills` opens the skills pop-up instead.
 export const playground = [
-  { title: 'Anime quiz', image: 'anime-quiz', text: 'My own mobile quiz app. 1,000+ downloads, no paid ads.', tone: 'blue', x: 2.4, y: 13.2, r: -3 },
-  { title: 'Pet owners app', image: 'pet-owners', text: 'An app for people who look after pets.', tone: 'none', x: 36.8, y: 7.6, r: 2.5 },
-  { title: 'Alias', image: 'alias', text: 'A word-guessing party game, designed for one phone passed around.', tone: 'none', x: 71.3, y: 15.4, r: 2 },
-  { title: 'Claude skills', image: 'claude-skills', text: 'The skills behind my design pipeline, open on GitHub.', tone: 'none', x: 2.4, y: 51.5, r: -2.5, href: person.links.skills },
-  { title: 'Drawings', image: 'drawings', text: 'Sketches and illustrations, mostly by hand.', tone: 'none', x: 36.6, y: 63.6, r: -1.5 },
-  { title: 'SAM, a recovery app', image: 'recovery', text: 'Getting mobility back after surgery and injuries, one exercise at a time.', tone: 'none', x: 70.1, y: 53.9, r: 1.5 },
+  { title: 'Anime quiz', image: 'anime-quiz', text: 'My own mobile quiz app. 1,000+ downloads, no paid ads.', tone: 'blue', x: 34, y: 161, r: -3, href: 'https://apps.apple.com/ua/app/anime-quiz-guess-opening/id6477489641', cta: 'App Store' },
+  { title: 'Zoozilance, an app for pet owners', image: 'pet-owners', text: 'An app for people who look after pets.', tone: 'none', x: 530, y: 91, r: 2.5, href: 'https://apps.apple.com/ua/app/zoozilance-all-about-your-pet/id6762310755', cta: 'App Store' },
+  { title: 'Alias', image: 'alias', text: 'A word-guessing party game, designed for one phone passed around.', tone: 'none', x: 1027, y: 184, r: 2, href: 'https://apps.apple.com/ua/app/alias-party-movies-more/id6520385846', cta: 'App Store' },
+  { title: 'Claude skills', image: 'claude-skills', text: 'The skills behind my design pipeline, open on GitHub.', tone: 'none', x: 34, y: 555, r: -2.5, skills: true, cta: 'See the skills' },
+  { title: 'Drawings', image: 'drawings', text: 'Sketches and illustrations, mostly by hand.', tone: 'none', x: 527, y: 698, r: -1.5, href: 'https://www.instagram.com/niklis.art', cta: 'Instagram' },
+  { title: 'SAM, a recovery app', image: 'recovery', text: 'Getting mobility back after surgery and injuries, one exercise at a time.', tone: 'none', x: 1009, y: 581, r: 1.5, href: 'https://www.figma.com/design/uAls9e7295HRdz5HinqNH3/SAM-app--Copy-?node-id=249-4775', cta: 'Figma' },
+] as const;
+
+// Claude skills I wrote, shown in the Playground pop-up. Each lives in its own folder on GitHub.
+const skillsRepo = 'https://github.com/TaisNiklis/Portfolio/tree/main/.claude/skills';
+export const skills = [
+  {
+    name: 'Case Study Writer',
+    folder: 'case-study-writer',
+    text: 'Turns raw project notes, briefs and metrics into a case study a hiring manager can scan in 30 seconds. Never invents numbers: gaps become questions.',
+    points: ['13-section structure', 'Gap check, at most 5 questions', 'Quality checklist before handoff'],
+    href: `${skillsRepo}/case-study-writer`,
+  },
+  {
+    name: 'UI Shots',
+    folder: 'ui-shots',
+    text: 'Turns a screenshot, a live page or a Figma frame into a presentation shot: the screen in a device or frame, on a background, at an exact size.',
+    points: ['25 presets in a style library', 'Editable SVG layers for Figma', 'Drops the shot straight into a case'],
+    href: `${skillsRepo}/ui-shots`,
+  },
 ] as const;
 
 export const experience = [
