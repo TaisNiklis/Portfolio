@@ -19,7 +19,12 @@ const url = src.startsWith('./') ? `${base}/${src.slice(2)}` : src;
       <span>{file}</span>
     </div>
   ) : (
-    <img src={url} alt={alt || caption} loading="lazy" />
+    <a class="zoom" href={url} data-zoom aria-label={`Open full size: ${caption}`}>
+      <img src={url} alt={alt || caption} loading="lazy" />
+      <span class="zoom-hint" aria-hidden="true">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+      </span>
+    </a>
   )}
   <figcaption>{caption}</figcaption>
 </figure>
@@ -41,6 +46,112 @@ const url = src.startsWith('./') ? `${base}/${src.slice(2)}` : src;
     border-radius: var(--radius);
     width: 100%;
   }
+  .zoom {
+    display: block;
+    position: relative;
+    cursor: zoom-in;
+    border-radius: var(--radius);
+  }
+  .zoom:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+  }
+  .zoom-hint {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    width: 36px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: rgba(17, 17, 17, 0.72);
+    color: #fff;
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+  .zoom:hover .zoom-hint,
+  .zoom:focus-visible .zoom-hint {
+    opacity: 1;
+  }
+  @media (hover: none) {
+    .zoom-hint {
+      opacity: 1;
+    }
+  }
+  :global(.lb) {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: #0b0b0d;
+    color: #fff;
+  }
+  :global(.lb::backdrop) {
+    background: transparent;
+  }
+  :global(.lb-scroll) {
+    position: absolute;
+    inset: 0;
+    overflow: auto;
+    display: grid;
+    place-items: center;
+    padding: 56px 12px 72px;
+    -webkit-overflow-scrolling: touch;
+  }
+  :global(.lb img) {
+    display: block;
+    max-width: 100%;
+    max-height: calc(100dvh - 128px);
+    width: auto;
+    height: auto;
+    border-radius: 8px;
+    cursor: zoom-in;
+  }
+  :global(.lb.is-full .lb-scroll) {
+    place-items: start;
+  }
+  :global(.lb.is-full img) {
+    max-width: none;
+    max-height: none;
+    width: min(var(--lb-w), 2600px);
+    cursor: zoom-out;
+  }
+  :global(.lb-close) {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 1;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 0;
+    background: rgba(255, 255, 255, 0.14);
+    color: #fff;
+    font-size: 24px;
+    line-height: 1;
+    cursor: pointer;
+  }
+  :global(.lb-tip) {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 16px;
+    width: fit-content;
+    margin: 0 auto;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: rgba(11, 11, 13, 0.85);
+    text-align: center;
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.8);
+    pointer-events: none;
+  }
   figcaption {
     margin-top: 12px;
     font-size: var(--step-small);
@@ -48,3 +159,55 @@ const url = src.startsWith('./') ? `${base}/${src.slice(2)}` : src;
     max-width: 60ch;
   }
 </style>
+
+<script>
+  function setup() {
+    let lb = document.querySelector<HTMLDialogElement>('dialog.lb');
+    if (!lb) {
+      lb = document.createElement('dialog');
+      lb.className = 'lb';
+      lb.setAttribute('aria-label', 'Image viewer');
+      lb.innerHTML =
+        '<button class="lb-close" type="button" aria-label="Close">×</button>' +
+        '<div class="lb-scroll"><img alt="" /></div>' +
+        '<p class="lb-tip">Tap the image to see it full size</p>';
+      document.body.appendChild(lb);
+      const img = lb.querySelector('img')!;
+      const tip = lb.querySelector<HTMLElement>('.lb-tip')!;
+      const close = () => lb!.close();
+      lb.querySelector('.lb-close')!.addEventListener('click', close);
+      lb.addEventListener('close', () => {
+        lb!.classList.remove('is-full');
+        document.documentElement.style.overflow = '';
+      });
+      lb.querySelector('.lb-scroll')!.addEventListener('click', (e) => {
+        if (e.target !== img) close();
+      });
+      img.addEventListener('click', () => {
+        const full = lb!.classList.toggle('is-full');
+        tip.textContent = full ? 'Scroll to explore · tap to fit the screen' : 'Tap the image to see it full size';
+      });
+    }
+    const dialog = lb;
+    const img = dialog.querySelector('img')!;
+    document.querySelectorAll<HTMLAnchorElement>('a[data-zoom]').forEach((a) => {
+      if (a.dataset.bound) return;
+      a.dataset.bound = '1';
+      a.addEventListener('click', (e) => {
+        if (typeof dialog.showModal !== 'function') return;
+        e.preventDefault();
+        const src = a.querySelector('img')!;
+        img.src = a.href;
+        img.alt = src.alt;
+        // Full-size width: half the file's pixels (exported at 2x), at least 2x the viewport.
+        const w = Math.max(Math.round((src.naturalWidth || 2400) / 2), window.innerWidth * 2);
+        dialog.style.setProperty('--lb-w', `${w}px`);
+        dialog.classList.remove('is-full');
+        document.documentElement.style.overflow = 'hidden';
+        dialog.showModal();
+      });
+    });
+  }
+  setup();
+  document.addEventListener('astro:page-load', setup);
+</script>
