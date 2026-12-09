@@ -56,7 +56,7 @@ export const work = [
   {
     slug: 'one-platform-freelancers-salons-clinics',
     title: 'One B2B platform for freelancers, salons and clinics',
-    summary: 'An inconsistent B2B platform for salons and clinics. We audited it, and I redesigned services, specialists, branches and profiles into one clear system.',
+    summary: 'An inconsistent B2B platform for freelancers, salons and clinics. We audited it, and I redesigned it into one clear system that fits each business type.',
     tags: ['Product designer', 'B2B SaaS', 'Beauty & healthcare', 'Web'],
     cover: providerPlatformCover,
     card: providerPlatformCard,
@@ -66,7 +66,7 @@ export const work = [
       'Redesign of services, specialists, branches and profiles',
       'One consistent visual system across the platform',
     ],
-    text: 'Service connects customers with beauty and healthcare providers through a mobile app and a web platform. The provider platform supports professionals and businesses in managing services, specialists, branches, and profiles. I audited and redesigned the provider web platform to improve visual consistency and user experience.',
+    text: 'A booking platform connects customers with beauty and healthcare providers. Its web platform lets freelancers, salons and clinics manage services, specialists, branches and profiles. We audited it, and I redesigned it around one design system and an interface split by business type.',
     metrics: [
       { value: '53', label: 'audit findings, ranked by priority' },
       { value: '6 flows', label: 'designed in 1 month' },
