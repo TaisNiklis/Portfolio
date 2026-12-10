@@ -55,7 +55,7 @@ export const work = [
   },
   {
     slug: 'one-platform-freelancers-salons-clinics',
-    title: 'One B2B platform for freelancers, salons and clinics',
+    title: 'One B2B platform from freelancer to clinic',
     summary: 'An inconsistent B2B platform for freelancers, salons and clinics. We audited it, and I redesigned it into one clear system that fits each business type.',
     tags: ['Product designer', 'B2B SaaS', 'Beauty & healthcare', 'Web'],
     cover: providerPlatformCover,
@@ -76,18 +76,22 @@ export const work = [
   {
     slug: 'three-roles-one-property-lead',
     title: 'Real Estate Referral Platform',
-    summary: 'Leads were passed around by hand. I designed one transparent flow for contributors, managers and agents, with roles, tracking and rewards.',
+    summary: 'One property lead passes through tipsters, managers and brokers. I defined the roles, statuses and verification, then designed the app for mobile, tablet and web.',
     tags: ['Product designer', 'Real estate', 'Referrals', 'Mobile & web'],
     cover: realEstateReferralCover,
     card: realEstateReferralCard,
     facts: ['Product designer', 'Real estate · Referrals', 'Mobile & web', '2026'],
     highlights: [
-      'One lead flow from contributor to manager to agent',
-      'Roles and permissions for 3 user types',
-      'Lead tracking and rewards that contributors can follow',
+      'Role matrix and status model for three roles',
+      'Three-step verification with an outcome for every no',
+      'Found the missing rule for how a lead reaches a broker',
+      'Wireframes for every flow, UI for mobile, tablet and web',
     ],
-    text: 'Service connects property informants with real estate agents seeking opportunities. Contributors submit leads, track progress, and earn rewards on sales. The design structured a transparent process linking contributors, managers, and agents, respecting their roles and permissions.',
-    metrics: [{ value: '3 roles', label: 'One connected ecosystem' }],
+    text: 'Tipsters send property leads to brokers and earn a reward when a property sells. One lead passes through three roles that need different information. In about two months I defined the roles, statuses and verification, wireframed every flow and designed the app for mobile, tablet and web. It launched and passed 1,000+ downloads on Google Play.',
+    metrics: [
+      { value: '1,000+', label: 'downloads on Google Play after launch' },
+      { value: '≈2 months', label: 'from product logic to the final UI' },
+    ],
     visual: 'roles',
   },
   {
