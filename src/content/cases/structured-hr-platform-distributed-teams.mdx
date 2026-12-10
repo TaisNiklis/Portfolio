@@ -1,10 +1,10 @@
 ---
 title: "From fragmented requirements to a structured HR platform"
 slug: "structured-hr-platform-distributed-teams"
-summary: "An HR platform for distributed teams had a half-working prototype and documentation that did not match it. I audited the product, defined who does what across three roles and many businesses, designed the core workflows and a design system. The client accepted the final work without a single revision."
+summary: "An HR platform for distributed teams had a partly working prototype and documentation that did not match it. I audited the product, defined who does what across three roles and many businesses, designed the core workflows and a design system. The client accepted the final work without a single revision."
 product: "HR platform of a recruiting company that places remote talent: timesheets, payments and documents (B2B SaaS, NDA)"
 role: "Product Designer: product audit, discovery, role and permission model, user flows, UX/UI, design system"
-team: "Me + a UX lead at ANODA who reviewed my work; on the client side a PM, an operations lead, the CMO and backend and frontend developers"
+team: "Me + a UX lead at ANODA, who ran the client calls with me; on the client side a PM, an operations lead, the CMO and backend and frontend developers"
 timeline: "Jul–Aug 2026"
 platform: "Web"
 tags: ["B2B SaaS", "HR tech", "Complex B2B logic", "Roles & permissions", "Design system"]
@@ -13,7 +13,7 @@ metrics:
     label: "revisions requested on the final design"
     source: "client sign-off"
   - value: "3"
-    label: "roles with clear boundaries in one permission matrix"
+    label: "roles in scope for the first release, in one permission matrix"
     source: "role and permission matrix"
   - value: "272"
     label: "component variants in 33 component sets"
@@ -25,7 +25,7 @@ project: "HRPlatform"
 ---
 
 ## Description
-A recruiting company that places remote talent was building its own HR platform. It had **a working prototype, but the documentation, the business rules and the interface did not agree with each other**. I audited what existed, ran structured interviews with the client, and turned the answers into a role model, core workflows and a design system. **The client accepted the final work without a single revision**, and the developers got one agreed structure to build against.
+A recruiting company that places remote talent was building its own HR platform. It had **a partly working prototype, but the documentation, the business rules and the interface did not agree with each other**. I audited what existed, we ran structured interviews with the client, and I turned the answers into a role model, core workflows and a design system. **The client accepted the final work without a single revision**, and the developers got one agreed structure to build against.
 
 ## Context
 The company recruits talent, mostly in Latin America, for businesses that need remote teams. The platform moves its operations in-app: **timesheets, payments, and documents for onboarding and offboarding**.
@@ -34,14 +34,14 @@ The company recruits talent, mostly in Latin America, for businesses that need r
 - **The documentation lived in Notion** and often described a different product from the one in the prototype.
 - **Two months, July to August**, while the client kept shipping features.
 
-*The client and product names are hidden under NDA.*
+*The client and product names are hidden under NDA. All screens show sample data; the audit boards and the "before" screen are reconstructed.*
 
 ## The problem
 **Business problem:** the company wanted to move a service it ran by hand into a product. Without clear rules, developers built screens that did not match how the service really worked.
 
 **User problem:** three roles used the platform: **Talent, Manager and Business**. Nobody had defined where the Manager's work ended and the Business's began. Managers worked with many businesses, but the product had no clear way to switch between them. Timesheet review, payments and documents had missing steps and no edge cases.
 
-**How might we turn a half-built prototype and scattered requirements into one product structure that the business, the developers and the users all understand the same way?**
+**How might we turn a partly built prototype and scattered requirements into one product structure that the business, the developers and the users all understand the same way?**
 
 ## Goals
 - Find every gap between the prototype, the documentation and the real business process.
@@ -51,23 +51,23 @@ The company recruits talent, mostly in Latin America, for businesses that need r
 
 ## My role
 - **Audited the existing prototype** and compared it with the documentation in Notion.
-- **Prepared the open questions and ran structured interviews** with the client's PM, operations lead and CMO.
+- **Prepared the open questions and, with the UX lead, ran structured interviews** with the client's PM, operations lead and CMO.
 - **Proposed solutions where the business had no answer yet**, including the workspace model, instead of only writing down requirements.
 - **Built the role and permission matrices, user flows and UI** for the core workflows.
 - **Created the design system** and the specifications for developers.
-- A UX lead at ANODA reviewed my work.
+- A UX lead at ANODA ran the calls with me and made some of the structure decisions, such as splitting onboarding and offboarding.
 
 ## Discovery & insights
 I started with the product, not with the brief. **I went through the prototype screen by screen, marked every problem on annotated screenshots** and checked each flow against the Notion documentation. Every gap became a question for the client.
 
-<Figure src="./images/structured-hr-platform-distributed-teams/audit-annotated.png" caption="Audit of the existing Business timesheets screen: each finding has a priority and a fix. Reconstructed from the audit notes, as the original board was lost." />
+<Figure src="./images/structured-hr-platform-distributed-teams/audit-annotated.png" caption="Audit of the existing Business timesheets screen: each finding has a priority. Reconstructed from the audit notes, as the original board was lost." />
 
 The interviews showed that **some workflows were not defined even on the business side**.
 
-1. **The product was built around one service, but nobody had said so.** The client thought about the platform from the point of view of its managed service, where the company runs talent operations for a business. Our first role model did not reflect this → I rebuilt the roles around that service.
+1. **The product was built around one service, but nobody had said so.** The client thought about the platform from the point of view of its managed service, where the company runs talent operations for a business. Our first role model did not reflect this, and the client corrected it → I rebuilt the roles around that service.
 2. **Managers switch between businesses all day.** The operations lead said managers do it "very often… it's their entire day." → Switching business context had to be a core part of navigation, not a setting.
 3. **"Managed" is not the same as "blocked".** The CMO explained that businesses on the managed service still see everything: "It's not that they are blocked… these functions are now managed on their behalf." → The Business role needed a view state, not disabled buttons.
-4. **Approving timesheets one by one was the main pain for managers.** Managers asked for bulk review, and accidental approvals happened because buttons sat close together → bulk selection plus one confirmation step.
+4. **Managers asked for bulk timesheet review.** Accidental approvals also happened because the buttons sat close together → bulk selection plus one confirmation step.
 
 <Figure src="./images/structured-hr-platform-distributed-teams/open-questions.png" caption="A slice of the open-questions register: each question gets an answer, my proposal, or an owner on the client side. It turned interviews into decisions." />
 
@@ -78,12 +78,12 @@ The client planned several subscription packages, but **only one was defined**: 
 **I chose to design for the defined service only** and to treat the other packages as future scope. This kept the first release realistic and gave developers one set of rules. The trade-off: some screens will need new states when the next packages arrive, so I kept the role model open for that.
 
 ### Who can act: the role or the package
-The client gave two answers that did not fit together. One person said the Manager and the Business could do the same things; another said all actions belonged to the Manager. **I proposed that permissions follow the package, not the role.** Under the managed service, the Manager acts and the Business sees the information and confirms payments. This explained both answers, and the client agreed.
+The client gave two answers that did not fit together. One person said the Manager and the Business could do the same things; another said all actions belonged to the Manager. **I proposed that permissions follow the package, not the role.** Under the managed service, the Manager acts and the Business sees the information and confirms payments. This explained both answers, and it became the rule in the handoff documentation.
 
 <Figure src="./images/structured-hr-platform-distributed-teams/role-matrix.png" caption="Role and permission matrix for the first release: who acts and who only sees each module. Business cells say View, not a dash: the work is done for them, not hidden from them." />
 
 ### A confirmation step instead of undo
-To stop accidental approvals, the client's PM suggested a reject-and-reset action after approval. **I proposed a confirmation modal before approving instead**, because it prevents the mistake rather than fixing it later. The PM agreed: "That sounds much easier. The less stress the manager has, the better."
+To stop accidental approvals, the client's PM suggested a reject-and-reset action after approval. **I proposed a confirmation modal before approving instead**, because it prevents the mistake rather than fixing it later. The PM agreed: "That sounds much easier. The less stress the [account] manager has, the better."
 
 ## The solution
 ### 1. Workspaces for managers who work across businesses
@@ -99,13 +99,14 @@ To stop accidental approvals, the client's PM suggested a reject-and-reset actio
 <Figure src="./images/structured-hr-platform-distributed-teams/bulk-approval.png" caption="Bulk approval in the Manager’s timesheets: select submitted timesheets, check one summary with the count, hours and amount, approve once. Approved and unsubmitted rows can’t be selected. Sample data." />
 
 ### 3. Payments for one talent or a whole period
-- Payments are **organized by period**. A business can pay one talent or **pay a group of talents for the selected period** at once.
+- Payments are **organised by period**. The Manager can prepare a payout for one talent or **for a group of talents for the selected period** at once.
 - **The Business confirms payments with a one-time code.** The Manager prepares them, and the Business approves. Following the operations lead's advice, the code is asked once per session, not for every payment, which would make people avoid the platform.
+- This flow was my proposal. One dependency between the Manager and the Business was still open with the client when my part ended.
 - **I researched which details each payout method needs** and built the forms around those fields, so each method asks only for what it needs.
 
 <Figure src="./images/structured-hr-platform-distributed-teams/payment-flow.png" caption="Payment flow by role: the Manager prepares payouts for one talent or a group, the Business confirms with a code once per session, and the platform processes them." />
 
-<Figure src="./images/structured-hr-platform-distributed-teams/payout-method-fields.png" caption="Adding a payout method: Wise needs only a tag, while a bank transfer needs the account, routing code and bank country. Each method asks only for the fields it needs." />
+<Figure src="./images/structured-hr-platform-distributed-teams/payout-method-fields.png" caption="Adding a payout method: Wise asks for the holder's name, Wise tag, currency and country. A bank transfer adds the bank, account number or IBAN, and routing or SWIFT code. Cadana links an existing account by email." />
 
 ### 4. Integrations inside the user flows
 I clarified with the client what each planned integration does, then **placed every one at a specific step of a user flow**:
@@ -113,7 +114,7 @@ I clarified with the client what each planned integration does, then **placed ev
 - **DocuSeal** (e-signature): the talent signs documents the business prepares and never uploads compliance documents themselves.
 - **Time Doctor** (time tracking): it fills timesheets automatically but never overwrites an entry the talent has edited. It can be turned on or off for each talent.
 
-<Figure src="./images/structured-hr-platform-distributed-teams/onboarding-checklist.png" caption="Talent onboarding checklist: payout setup, Time Doctor and identity check are steps in any order. The note says verification runs in the background, so the talent can use the platform right away." />
+<Figure src="./images/structured-hr-platform-distributed-teams/onboarding-checklist.png" caption="Talent onboarding checklist: payout setup, Time Doctor and identity check are steps in any order. The identity check unlocks payouts only, so platform access is never blocked." />
 
 ### 5. The Talent side: hours, pay and documents in one place
 The same rules shape what the talent sees.
@@ -132,7 +133,7 @@ The old interface used many accent colours, and the client wanted purple everywh
 
 <Figure src="./images/structured-hr-platform-distributed-teams/visual-directions.png" caption="Two of the six visual directions I showed the client on one real screen, the Documents repository: purple across the sidebar, or purple for actions only." />
 
-<Figure src="./images/structured-hr-platform-distributed-teams/before-after.svg" caption="Before / after: the talent timesheet for the same pay cycle. The old screen is reconstructed from the audit findings (numbers match the audit); the new one is the final design." />
+<Figure src="./images/structured-hr-platform-distributed-teams/before-after.svg" caption="Before / after: the talent timesheet for the same pay cycle. The old screen is reconstructed from the audit findings (numbers come from the full audit list for this screen); the new one is the final design." />
 
 ## Delivery
 - **A design system with 33 component sets and 272 variants**, 47 text styles and colour variables, from buttons and badges to tables, steppers and modals.
@@ -154,4 +155,4 @@ The product was still in development when my part ended. Usability testing and p
 - **When two stakeholders disagree, look for the rule that explains both answers.** "Permissions follow the package" settled a conflict that more meetings would not have.
 - **Next, I would test the bulk approval and payment flows with real managers** before the launch.
 
-> **AI in my process:** I used Claude to keep a project knowledge base from call notes, to summarize interviews, and to draft notes and edge cases for user flows. The role model, the scope decisions and the UI stayed my decisions.
+> **AI in my process:** I used Claude to keep a project knowledge base from call notes, to summarise interviews, and to draft notes and edge cases for user flows. The role model, the scope decisions and the UI stayed my decisions.

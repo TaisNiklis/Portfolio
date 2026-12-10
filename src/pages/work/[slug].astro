@@ -57,7 +57,7 @@ const more = work.filter((w) => !('slug' in w && w.slug === d.slug));
         <Image
           class="cover"
           src={d.cover}
-          alt="Screens of the redesigned platform: homepage, AI assistant, campaigns and the new campaign flow"
+          alt={d.coverAlt ?? `Key screens from the case: ${headline}`}
           widths={[640, 1376, 2064, 2752, 3200]}
           quality={100}
           sizes="(max-width: 1440px) 100vw, 1376px"
