@@ -1,6 +1,6 @@
 ---
 import { Image } from 'astro:assets';
-import { playground } from '../data/site';
+import { playground, skills } from '../data/site';
 import animeQuiz from '../assets/playground/anime-quiz.png';
 import petOwners from '../assets/playground/pet-owners.png';
 import alias from '../assets/playground/alias.png';
@@ -21,54 +21,136 @@ interface Props {
   as?: 'h1' | 'h2';
   more?: boolean;
 }
-const { as: H = 'h2', more = false } = Astro.props;
-const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const { as: H = 'h2' } = Astro.props;
+const dialogId = `skills-${H}`;
 ---
 
-<section id="playground" class:list={["play", { "play-page": H === "h1" }]} aria-labelledby="play-title">
-  <div class="canvas">
-    <div class="board">
+<section id="playground" class="play" aria-labelledby="play-title">
+  <div class="canvas" data-board tabindex="0" aria-label="Playground board. Drag, or use the arrow keys, to look around.">
+    <div class="board" data-board-plane>
       <div class="play-center">
         <H id="play-title" class="h2">Playground</H>
         <p class="lead">Side projects and things I make for fun.</p>
       </div>
-      {playground.map((p, i) => {
-        const Tag = 'href' in p && p.href ? 'a' : 'article';
-        return (
-          <Tag
-            class="pcard"
-            href={'href' in p ? p.href : undefined}
-            style={`left:${p.x}%;top:${p.y}%;--r:${p.r}deg`}
-          >
-            <div class:list={['pcover', { 'pcover-blue': p.tone === 'blue' }]}>
-              <Image src={covers[p.image]} alt={`${p.title}: ${p.text}`} widths={[400, 800]} sizes="(max-width: 760px) 90vw, 392px" />
-            </div>
-            <h3 class="ptitle">{p.title}</h3>
-            <p class="ptext">{p.text}</p>
-          </Tag>
+      {playground.map((p) => {
+        const isSkills = 'skills' in p && p.skills;
+        const inner = (
+          <>
+            <span class:list={['pcover', { 'pcover-blue': p.tone === 'blue' }]}>
+              <Image src={covers[p.image]} alt="" widths={[400, 800]} sizes="(max-width: 760px) 90vw, 392px" />
+            </span>
+            <span class="ptitle">{p.title}</span>
+            <span class="ptext">{p.text}</span>
+            <span class="pgo">
+              {p.cta} <span aria-hidden="true">{isSkills ? '→' : '↗'}</span>
+            </span>
+          </>
+        );
+        const style = `--x:${p.x}px;--y:${p.y}px;--r:${p.r}deg`;
+        return isSkills ? (
+          <button type="button" class="pcard" style={style} data-open-dialog={dialogId} aria-haspopup="dialog">
+            {inner}
+          </button>
+        ) : (
+          <a class="pcard" style={style} href={'href' in p ? p.href : undefined} target="_blank" rel="noopener">
+            {inner}
+          </a>
         );
       })}
     </div>
+    <p class="hint" aria-hidden="true">Drag to look around</p>
   </div>
+
+  <dialog class="skills" id={dialogId} aria-labelledby={`${dialogId}-title`}>
+    <div class="skills-head">
+      <h3 id={`${dialogId}-title`} class="skills-title">Claude skills I wrote</h3>
+      <form method="dialog">
+        <button class="close" aria-label="Close">
+          <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+        </button>
+      </form>
+    </div>
+    <p class="skills-lead">Each skill lives in its own folder on GitHub, with its rules, references and scripts.</p>
+    <ul class="skill-list">
+      {skills.map((s) => (
+        <li class="skill">
+          <p class="skill-folder">{s.folder}</p>
+          <h4 class="skill-name">{s.name}</h4>
+          <p class="skill-text">{s.text}</p>
+          <ul class="skill-points">
+            {s.points.map((pt) => <li>{pt}</li>)}
+          </ul>
+          <a class="link-arrow skill-link" href={s.href} target="_blank" rel="noopener">
+            Open on GitHub <span aria-hidden="true">↗</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </dialog>
 </section>
 
 <style>
-  /* Playground */
-  /* Dotted ground: a small grey dot every ~29px, as in the Figma pattern fill */
+  /* Playground: the board from Figma (Section · Playground, 1440 × 1203, rows pulled 64px closer) on a 1px grid.
+     The grid is the Figma pattern fill: a 105px tile at 0.43, so a line every 45.15px. */
   .play {
+    --grid: linear-gradient(#e6e6ec 1px, transparent 1px), linear-gradient(90deg, #e6e6ec 1px, transparent 1px);
     background-color: var(--surface);
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='29.4' height='29.4'%3E%3Ccircle cx='14.7' cy='14.7' r='2.66' fill='%23e6e6ec'/%3E%3C/svg%3E");
-    background-size: 29.4px 29.4px;
+    background-image: var(--grid);
+    background-size: 45.15px 45.15px;
     margin-top: 0;
   }
-  /* Home: one composed screen, as in Figma (1440 × 1203): the title in the centre,
-     three projects above it and three below. Positions are % of the board, so it scales. */
-  .board {
+  /* The same composition on the home page and on the Playground page. The board keeps the Figma
+     layout and scales down below 1440px. The section is a window up to 860px tall, so the cards at
+     the top and bottom are cut off; dragging the board (site.ts) shows the rest. The grid moves with it. */
+  .canvas {
     position: relative;
-    width: 100%;
-    max-width: 1440px;
-    aspect-ratio: 1440 / 1203;
-    margin-inline: auto;
+    height: min(86vh, 860px, calc(1139px * var(--k, 1)));
+    overflow: hidden;
+    cursor: grab;
+    touch-action: pan-y;
+    user-select: none;
+    background-color: var(--surface);
+    background-image: var(--grid);
+    background-size: calc(45.15px * var(--k, 1)) calc(45.15px * var(--k, 1));
+    background-position: calc(50% + var(--px, 0px)) calc(50% + var(--py, 0px));
+  }
+  .canvas:global(.is-dragging) {
+    cursor: grabbing;
+  }
+  .canvas:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: -3px;
+  }
+  .board {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 1440px;
+    height: 1139px;
+    translate: calc(-50% + var(--px, 0px)) calc(-50% + var(--py, 0px));
+    scale: var(--k, 1);
+    will-change: translate;
+  }
+  .canvas:global(.is-gliding) .board {
+    transition: translate 0.5s var(--ease);
+  }
+  .hint {
+    position: absolute;
+    left: 50%;
+    bottom: 24px;
+    translate: -50% 0;
+    margin: 0;
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: var(--ink);
+    color: var(--bg);
+    font-size: var(--step-small);
+    font-weight: 600;
+    pointer-events: none;
+    transition: opacity 0.4s var(--ease);
+  }
+  .canvas:global(.was-moved) .hint {
+    opacity: 0;
   }
   .play-center {
     position: absolute;
@@ -83,23 +165,46 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   }
   .pcard {
     position: absolute;
-    width: 27.2%;
+    left: var(--x);
+    top: var(--y);
+    width: 392px;
+    display: block;
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    color: inherit;
+    text-align: left;
+    cursor: pointer;
     rotate: var(--r);
     text-decoration: none;
     transition:
       rotate 0.4s var(--ease),
       translate 0.4s var(--ease);
   }
-  .pcard:hover {
+  .canvas:global(.is-dragging) .pcard {
+    cursor: grabbing;
+  }
+  .pcard :global(img) {
+    -webkit-user-drag: none;
+    pointer-events: none;
+  }
+  .pcard:hover,
+  .pcard:focus-visible {
     rotate: 0deg;
     translate: 0 -8px;
   }
+  .pcard:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 6px;
+    border-radius: var(--radius);
+  }
   .pcover {
+    display: grid;
+    place-items: center;
     aspect-ratio: 392 / 255;
     border-radius: var(--radius);
     overflow: hidden;
-    display: grid;
-    place-items: center;
   }
   .pcover-blue {
     background: var(--accent);
@@ -112,65 +217,169 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   .pcover-blue :global(img) {
     object-fit: cover;
   }
-  /* The project name lives in the cover image; the heading stays for screen readers. */
+  /* The project name lives in the cover image; it stays for screen readers. */
   .ptitle {
     position: absolute;
     width: 1px;
-    height: 1px;
+    height: 1px; /* taste-skill-ignore: visually hidden name, not a rule */
     overflow: hidden;
     clip-path: inset(50%);
     white-space: nowrap;
   }
   .ptext {
+    display: block;
     margin: 14px 4px 0;
     color: var(--muted);
     font-size: var(--step-body);
     max-width: 34ch;
   }
-
-  /* On its own page the playground is a calm grid: every project in view, no dragging. */
-  .play-page .canvas {
-    height: auto;
-    overflow: visible;
-    cursor: auto;
+  .pgo {
+    display: inline-block;
+    margin: 8px 4px 0;
+    color: var(--accent);
+    font-weight: 600;
+    opacity: 0;
+    transition: opacity 0.3s var(--ease);
   }
-  .play-page .board {
-    width: auto;
-    height: auto;
-    aspect-ratio: auto;
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 72px 48px;
-    padding: clamp(48px, 6vw, 96px) var(--margin) clamp(96px, 10vw, 160px);
-    max-width: calc(var(--max) + 2 * var(--margin));
-    margin-inline: auto;
-  }
-  .play-page .play-center {
-    position: static;
-    translate: none;
-    text-align: left;
-    grid-column: 1 / -1;
-    width: auto;
-  }
-  .play-page .pcard {
-    position: static;
-    width: auto;
-    rotate: calc(var(--r) * 0.5);
+  .pcard:hover .pgo,
+  .pcard:focus-visible .pgo {
+    opacity: 1;
   }
 
-  @media (max-width: 1000px) {
-    .play-page .board {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+  /* Skills pop-up */
+  .skills {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    height: fit-content;
+    width: min(880px, calc(100vw - 32px));
+    max-height: calc(100dvh - 48px);
+    padding: clamp(24px, 4vw, 40px);
+    border: 0;
+    border-radius: calc(var(--radius) + 8px);
+    background: var(--bg);
+    color: var(--ink);
+    box-shadow: 0 24px 80px rgb(14 12 21 / 0.18); /* taste-skill-ignore: dialog lift */
+  }
+  .skills::backdrop {
+    background: rgb(14 12 21 / 0.45);
+    backdrop-filter: blur(4px);
+  }
+  .skills[open] {
+    animation: pop 0.35s var(--ease);
+  }
+  @keyframes pop {
+    from {
+      opacity: 0;
+      translate: 0 16px;
     }
+  }
+  .skills-head {
+    display: flex;
+    align-items: start;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .skills-title {
+    margin: 0;
+    font-size: var(--step-sub);
+    font-weight: 600;
+    letter-spacing: -0.04em;
+    line-height: 1.05;
+  }
+  .close {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .close:hover {
+    background: var(--surface-2);
+  }
+  .skills-lead {
+    margin: 12px 0 28px;
+    color: var(--muted);
+    max-width: 52ch;
+  }
+  .skill-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .skill {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 24px;
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+  .skill-folder {
+    margin: 0;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: var(--step-small);
+    color: var(--muted);
+  }
+  .skill-name {
+    margin: 0;
+    font-size: var(--step-lead);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+  .skill-text {
+    margin: 0;
+    color: var(--muted);
+  }
+  .skill-points {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 6px;
+  }
+  .skill-points li {
+    position: relative;
+    padding-left: 18px;
+  }
+  .skill-points li::before {
+    content: '';
+    position: absolute;
+    left: 2px;
+    top: 0.6em;
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background: var(--accent);
+  }
+  .skill-link {
+    margin-top: auto;
+    padding-top: 8px;
+    color: var(--accent);
+  }
+
+  /* Small screens: the board turns into a list on the same grid. */
+  @media (max-width: 1000px) {
     .canvas {
       height: auto;
       overflow: visible;
       cursor: auto;
+      user-select: auto;
+      background: none;
     }
     .board {
+      position: static;
+      translate: none;
+      scale: none;
       width: auto;
       height: auto;
-      aspect-ratio: auto;
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 56px 32px;
@@ -185,10 +394,16 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       grid-column: 1 / -1;
       width: auto;
     }
+    .hint {
+      display: none;
+    }
     .pcard {
       position: static;
       width: auto;
       rotate: calc(var(--r) * 0.4);
+    }
+    .pgo {
+      opacity: 1;
     }
   }
   @media (max-width: 760px) {
@@ -199,6 +414,14 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     }
     .pcard {
       rotate: calc(var(--r) * 0.25);
+    }
+    .skill-list {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .skills[open] {
+      animation: none;
     }
   }
 </style>

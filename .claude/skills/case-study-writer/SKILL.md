@@ -1,6 +1,6 @@
 ---
 name: case-study-writer
-description: Turns raw project material (notes, briefs, Behance text, screenshots, metrics) into a product-design case study for Taisiia Silkina's portfolio, written in English as an MDX file with frontmatter. Use when the user asks to write, rewrite or review a case study or portfolio case ("кейс", "case study", "portfolio case", "переписати кейс з Behance", "оформити кейс"), or to check what material a case still needs.
+description: Turns raw project material (notes, briefs, Behance text, screenshots, metrics) into a product-design case study for Taisiia Silkina's portfolio, written in English as an MDX file with frontmatter. Use when the user asks to write, rewrite or review a case study or portfolio case ("case", "case study", "portfolio case", "rewrite my Behance case", "write up a case"; in any language), or to check what material a case still needs.
 ---
 
 # Case Study Writer (v0.1, draft)
