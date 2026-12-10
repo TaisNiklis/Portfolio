@@ -1,4 +1,5 @@
 ---
+import { imageSize } from '../lib/image-size';
 // Case-study image. Until the Figma export lands, `src` holds "[TODO: file.png]" and a captioned slot is shown.
 interface Props {
   src: string;
@@ -11,6 +12,8 @@ const file = pending ? src.replace(/^\[TODO:\s*|\]$/g, '') : src;
 // Case images live in public/images/<slug>/; MDX references them as ./images/<slug>/file.
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const url = src.startsWith('./') ? `${base}/${src.slice(2)}` : src;
+// Read the intrinsic size at build time so the browser reserves the space before the image loads.
+const size = !pending && src.startsWith('./') ? imageSize(`public/${src.slice(2)}`) : null;
 ---
 
 <figure class="fig" data-reveal>
@@ -20,7 +23,7 @@ const url = src.startsWith('./') ? `${base}/${src.slice(2)}` : src;
     </div>
   ) : (
     <a class="zoom" href={url} data-zoom aria-label={`Open full size: ${caption}`}>
-      <img src={url} alt={alt || caption} loading="lazy" />
+      <img src={url} alt={alt || caption} loading="lazy" width={size?.width} height={size?.height} />
       <span class="zoom-hint" aria-hidden="true">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
       </span>
@@ -45,6 +48,7 @@ const url = src.startsWith('./') ? `${base}/${src.slice(2)}` : src;
   img {
     border-radius: var(--radius);
     width: 100%;
+    height: auto;
   }
   .zoom {
     display: block;
