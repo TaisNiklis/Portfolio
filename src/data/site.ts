@@ -55,7 +55,7 @@ export const work = [
   },
   {
     slug: 'one-platform-freelancers-salons-clinics',
-    title: 'One B2B platform for freelancers, salons and clinics',
+    title: 'One B2B platform from freelancer to clinic',
     summary: 'An inconsistent B2B platform for freelancers, salons and clinics. We audited it, and I redesigned it into one clear system that fits each business type.',
     tags: ['Product designer', 'B2B SaaS', 'Beauty & healthcare', 'Web'],
     cover: providerPlatformCover,
