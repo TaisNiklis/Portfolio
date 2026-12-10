@@ -1,6 +1,7 @@
 // Site copy and lists in one place, so text edits never touch layout code.
 import aiPlatformCover from '../assets/cases/ai-platform-cover.png';
 import providerPlatformCover from '../assets/cases/provider-platform-cover.png';
+import realEstateCover from '../assets/cases/real-estate-referral-cover.png';
 
 export const person = {
   name: 'Taisiia Silkina',
@@ -60,16 +61,21 @@ export const work = [
     visual: 'tokens',
   },
   {
-    href: person.links.behance,
-    title: 'Real Estate Referral Platform',
-    facts: ['Product designer', 'Real estate · Referrals'],
+    slug: 'three-roles-one-property-lead',
+    title: 'Real estate referral platform with three roles',
+    cover: realEstateCover,
+    facts: ['Product designer', 'Real estate · Marketplace', 'Mobile · Web', '2026'],
     highlights: [
-      'One lead flow from contributor to manager to agent',
-      'Roles and permissions for 3 user types',
-      'Lead tracking and rewards that contributors can follow',
+      'Role matrix and status model for three roles',
+      'Three-step verification with an outcome for every no',
+      'Found the missing rule for how a lead reaches a broker',
+      'Wireframes for every flow, UI for mobile, tablet and web',
     ],
-    text: 'Service connects property informants with real estate agents seeking opportunities. Contributors submit leads, track progress, and earn rewards on sales. The design structured a transparent process linking contributors, managers, and agents, respecting their roles and permissions.',
-    metrics: [{ value: '3 roles', label: 'One connected ecosystem' }],
+    text: 'Tipsters send property leads to brokers and earn a reward when a property sells. One lead passes through three roles that need different information. In about two months I defined the roles, statuses and verification, wireframed every flow and designed the app for mobile, tablet and web. It launched and passed 1,000+ downloads on Google Play.',
+    metrics: [
+      { value: '1,000+', label: 'downloads on Google Play after launch' },
+      { value: '≈2 months', label: 'from product logic to the final UI' },
+    ],
     visual: 'roles',
   },
   {
