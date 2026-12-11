@@ -79,8 +79,18 @@ const size = !pending && src.startsWith('./') ? imageSize(`public/${src.slice(2)
     opacity: 1;
   }
   @media (hover: none) {
+    /* Always visible on touch screens, so keep it small and see-through to leave the image readable. */
     .zoom-hint {
       opacity: 1;
+      right: 8px;
+      bottom: 8px;
+      width: 26px;
+      height: 26px;
+      background: rgba(17, 17, 17, 0.4);
+    }
+    .zoom-hint svg {
+      width: 12px;
+      height: 12px;
     }
   }
   :global(.lb) {
