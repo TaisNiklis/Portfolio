@@ -9,6 +9,9 @@ import providerPlatformCard from '../assets/cases/cards/beauty.png';
 import realEstateReferralCard from '../assets/cases/cards/realestate.png';
 import hrPlatformCard from '../assets/cases/cards/hr.png';
 
+// Base path of the site ('/Portfolio'), so links to its own pages work wherever they are used.
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+
 export const person = {
   name: 'Taisiia Silkina',
   first: 'Taisiia',
@@ -19,7 +22,10 @@ export const person = {
     linkedin: 'https://www.linkedin.com/in/taisia-silkina',
     behance: 'https://www.behance.net/taisiasilkina',
     dribbble: 'https://dribbble.com/NiklisTais',
-    cv: 'https://taisniklis.github.io/CV/',
+    portfolio: 'https://taisniklis.github.io/Portfolio/',
+    // The CV is a page of this site; its PDF is rendered from that page on deploy (scripts/cv-pdf.mjs).
+    cv: `${base}/cv/`,
+    cvPdf: `${base}/cv/Taisiia-Silkina-CV.pdf`,
     skills: 'https://github.com/TaisNiklis/portfolio/tree/main/.claude/skills/case-study-writer',
   },
 };
