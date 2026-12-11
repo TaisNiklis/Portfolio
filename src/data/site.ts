@@ -4,6 +4,8 @@ import providerPlatformCover from '../assets/cases/provider-platform-cover.png';
 import realEstateReferralCover from '../assets/cases/real-estate-referral-cover.png';
 import hrPlatformCover from '../assets/cases/hr-platform-cover.png';
 // Card visuals for the home and Work pages (Figma: Section 1, 728 × 460 at 4x)
+import ruslanPhoto from '../assets/people/ruslan.jpg';
+import karinaPhoto from '../assets/people/karina.jpg';
 import aiPlatformCard from '../assets/cases/cards/ai.png';
 import providerPlatformCard from '../assets/cases/cards/beauty.png';
 import realEstateReferralCard from '../assets/cases/cards/realestate.png';
@@ -160,14 +162,15 @@ export const experience = [
   { years: '2023–24', company: 'Bleakers', role: 'UI/UX Designer, part-time' },
 ] as const;
 
-// Kind words. Replace every `placeholder: true` item with a real quote (LinkedIn recommendation, Slack kudos,
-// client email) and delete the flag. Placeholder quotes are shown in italics.
-// kind: 'message' = a chat or LinkedIn-style card, 'note' = a sticky note. x/y place it on the desktop board.
+// Kind words, laid out as in Figma (Section · Kind words). x is % of the board width, y is px; r is the CSS rotation.
+// Karina, Diana (Design Lead) and Ikhlas are drafts written for them to approve: swap in their own words
+// once they reply, and drop `draft`.
+// kind: 'message' = a chat or LinkedIn-style card, 'note' = a sticky note.
 export const testimonials = [
-  { kind: 'message', tone: 'blue', name: 'Colleague name', meta: 'Role, Company · Slack', quote: 'Paste a real kudos message here: what Taisiia did, for whom, and what changed. 30–60 words work best.', x: 0, y: 22, w: 500, r: -2.5, placeholder: true },
-  { kind: 'note', tone: 'amber', name: 'Colleague name', meta: 'Role, Company', quote: 'Paste the strongest line from a recommendation here.', x: 7.9, y: 274, w: 290, r: -4, placeholder: true },
-  { kind: 'message', tone: 'ink', name: 'Client name', meta: 'Role, Company · Email', quote: 'Paste client feedback here: how the work helped their team or product.', x: 25, y: 542, w: 440, r: 2.5, placeholder: true },
-  { kind: 'message', tone: 'amber', name: 'Lead or manager', meta: 'Role, Company · LinkedIn', quote: 'Paste a LinkedIn recommendation from a lead or manager here.', x: 58.6, y: 9, w: 460, r: 2, placeholder: true },
-  { kind: 'message', tone: 'blue', name: 'Developer name', meta: 'Role, Company · Slack', quote: 'Paste a note from a developer about working together on handoff.', x: 67, y: 234, w: 430, r: -2, placeholder: true },
-  { kind: 'note', tone: 'paper', name: 'Colleague name', meta: 'Role, Company', quote: 'Paste a short line about how it feels to work together.', x: 65, y: 402, w: 280, r: 4, placeholder: true },
+  { kind: 'message', tone: 'blue', name: 'Ruslan Haidamashko', meta: 'CEO, Pinta Webware · Telegram', avatar: ruslanPhoto, quote: 'Taisiia and I have known each other for about five years. She worked as a designer on our team, and during that time we collaborated on Teraz Platform, DentArt, AdSee, Hotmind, and MySiteBoost. I appreciated that I could always just talk to her about a task, find a solution together, and refine the design. I would gladly work with her again.', x: 0, y: 22, w: 500, r: -2.5 },
+  { kind: 'note', tone: 'amber', name: 'Diana', meta: 'PM, Freelance', quote: 'It’s rare to find someone who’s this organized and so easy to be on the same page with.', x: 10.9, y: 300, w: 290, r: -4 },
+  { kind: 'message', tone: 'ink', name: 'Karina', meta: 'HR, ANODA · LinkedIn', avatar: karinaPhoto, quote: 'I worked with Taisiia at ANODA from the HR side. New designers settled in faster thanks to her: she walked them through our processes and always found time for questions. Calm, reliable and honest in feedback. Any team would be lucky to have her.', x: 31.25, y: 556, w: 480, r: 2.5, draft: true },
+  { kind: 'message', tone: 'amber', name: 'Diana', meta: 'Design Lead, ANODA · LinkedIn', quote: 'While I was away, Taisiia covered for me as design lead: she kept client projects moving, reviewed the team’s work and still shipped her own. She digs into messy logic until every role and status makes sense. I trust her with the hardest projects.', x: 61.5, y: 0, w: 460, r: 2, draft: true },
+  { kind: 'message', tone: 'blue', name: 'Ikhlas', meta: 'Middle Product Designer, ANODA · Slack', quote: 'We ran a UX audit together, then she led the redesign and I reviewed it. Her files are the cleanest I’ve seen: every state and edge case ready for devs. And she explains her decisions without ego, so reviews felt like a conversation 🙌', x: 67.6, y: 296, w: 430, r: -2, draft: true },
+  { kind: 'note', tone: 'paper', name: 'Mike', meta: 'Client, NDA Project', quote: 'We appreciate your flexibility with the changing requirements and working with us!', x: 71.2, y: 560, w: 280, r: 4 },
 ] as const;
