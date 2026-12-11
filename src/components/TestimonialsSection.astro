@@ -32,7 +32,11 @@ const initials = (name: string) =>
           {t.kind === 'message' ? (
             <>
               <figcaption class="who">
-                <span class="avatar" aria-hidden="true">{initials(t.name)}</span>
+                {'avatar' in t && t.avatar ? (
+                  <Image src={t.avatar} alt="" width={40} height={40} densities={[1, 2, 3]} class="avatar" />
+                ) : (
+                  <span class="avatar" aria-hidden="true">{initials(t.name)}</span>
+                )}
                 <span class="name">{t.name}</span>
                 <span class="meta">{t.meta}</span>
               </figcaption>
@@ -71,7 +75,7 @@ const initials = (name: string) =>
   /* Desktop: quotes pinned around the portrait like notes on a wall */
   .board {
     position: relative;
-    height: 720px;
+    height: 860px;
   }
   /* Cut-out portrait standing in the middle of the board */
   .me {
@@ -138,6 +142,7 @@ const initials = (name: string) =>
     background: var(--surface-2);
     font-weight: 600;
     font-size: 14px;
+    object-fit: cover;
   }
   .name {
     font-weight: 600;
