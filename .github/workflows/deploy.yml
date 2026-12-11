@@ -25,6 +25,9 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
+      # The CV PDF is rendered from the built /cv/ page, so its links stay clickable
+      - run: npx playwright install --with-deps --only-shell chromium
+      - run: npm run cv:pdf
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

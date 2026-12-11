@@ -4,8 +4,8 @@ slug: "connected-campaign-lifecycle-ai-platform"
 summary: "Users of an AI marketing platform saw separate tools, not a product. As product design lead, I rebuilt it around one Project entity, one campaign flow and an AI assistant inside the work, and shipped it to dev in agile batches."
 product: "AI-powered B2B advertising platform: research, media planning, launch and reporting (NDA)"
 role: "Product design lead at a design agency: research, IA, flows, client presentations"
-team: "1–2 UI designers (second added mid-project); client VP of Product, commercial lead, project coordinator, in-house developers"
-timeline: "Jun – Aug 2026"
+team: "2 UI designers, design manager; client VP of Product, commercial lead, project coordinator, in-house developers"
+timeline: "Jun – Aug 2026, 2 phases with a pause"
 platform: "Web"
 tags: ["B2B SaaS", "AI", "Information architecture", "Roles & statuses", "Design system"]
 metrics:
@@ -15,10 +15,11 @@ metrics:
   - value: "12 × 8"
     label: "statuses × roles in one status model"
     source: "status map"
-  - value: "≈1 of 2"
-    label: "months: full post-audit design scope delivered in about half the estimate"
-    source: "internal project retrospective"
+  - value: "1 vs 2"
+    label: "months: phase 2 delivered in about half the planned time"
+    source: "project plan vs. actual"
 cover: "../../assets/cases/ai-platform-cover.png"
+coverAlt: "Screens of the redesigned platform: homepage, AI assistant, campaigns and the new campaign flow"
 nda: true
 order: 1
 project: "AIMarketingService"
@@ -31,6 +32,7 @@ An AI advertising platform covered the full campaign cycle, but **users saw sepa
 The platform helps brands research audiences and competitors, plan media, launch campaigns and track results. It serves brand clients, internal managers and admins.
 
 Constraints:
+- **Two phases with a pause.** Phase 1 was the audit and the first interviews. About a month later, phase 2 covered extra interviews, the new visual style, a design-system audit, new flows and a clickable prototype.
 - **A full redesign close to the client's deadline.** Developers worked in parallel, so critical pages went to dev as soon as they were ready.
 - A design system inherited from a previous agency, and a brand refresh at the same time.
 - **Client role first.** Manager and admin flows were deferred.
@@ -52,12 +54,12 @@ Constraints:
 - Main success signal: **by the end of month one, a new client checks the platform daily instead of waiting for an email report.**
 
 ## My role
-- **Led the UX audit and 2 rounds of interviews:** 5 internal users, then 4 leads from Client Service, media planning (MPO) and growth.
+- **Led the UX audit and 2 rounds of interviews:** 5 internal users, then 4 leads from Client Service, media planning (MPO) and growth. Interviews stayed internal at the client's request: most of their customers are agencies. Client Service leads, who work with those customers every day, represented the client's view.
 - **Designed the core model:** lifecycle map, roles and access, entity tree, status map.
 - **Defined IA, navigation and the campaign flow, and presented each stage** to the client's VP of Product and commercial team.
 - **Designed the AI assistant:** draft user flow, UI, client presentation and revisions after review.
-- **Built the estimate and the project timeline:** split the scope into tasks, set what runs in parallel and when each part goes to dev, so the client could plan their developers around it.
-- Designed the homepage, Audience Personas and two Pro reports, and prepared the dev handoff batches. I worked with a design manager on planning and reviewed UI from 1–2 designers.
+- **Built the estimate and the project timeline:** split the scope into tasks for two designers, set what runs in parallel and when each part goes to dev, so the client could plan their developers around it. **I planned how to compress phase 2 and agreed the shorter timeline with the client.**
+- Designed the homepage, Audience Personas and two Pro reports, and prepared the dev handoff batches. I worked with a design manager on planning and reviewed UI from 2 designers.
 
 ## Discovery & insights
 I audited heuristics, consistency, analytics, flows and loading performance. **The audit logged 64 issues in 6 areas: navigation, naming, loading, usability heuristics, visual hierarchy and consistency.** Each one had a screenshot, a priority and its user impact. Then I mapped departments to modules and lifecycle stages from the interviews.
@@ -71,7 +73,7 @@ I audited heuristics, consistency, analytics, flows and loading performance. **T
 4. **An empty dashboard looks broken.** Interviews showed data arrives on day 3 and is complete by day 7. → Onboarding explains the timeline instead of showing empty charts.
 5. **AI value was invisible.** Users didn't know what the chat could do. → Put AI inside tasks, with ready-made actions.
 
-<Figure src="./images/connected-campaign-lifecycle-ai-platform/lifecycle-map.png" caption="Lifecycle map from interviews: departments, modules and stages. It became the base for the new IA." />
+<Figure src="./images/connected-campaign-lifecycle-ai-platform/lifecycle-map.png" caption="Lifecycle map from interviews (partial view): departments, modules and stages. It became the base for the new IA." />
 
 ## Exploring options
 ### One Project entity instead of separate features
@@ -82,7 +84,7 @@ I proposed a **Project** (formerly "Campaign") that exists **from the brief onwa
 ### One status, many views
 The status map covers **12 statuses and 8 roles**. A project has one real status, but each role sees its own label. A client never sees an internal draft, and sees **"Needs Revision" instead of "Rejected"**.
 
-<Figure src="./images/connected-campaign-lifecycle-ai-platform/status-map.png" caption="Status map: 12 statuses × 8 roles. One real state, different views per role." />
+<Figure src="./images/connected-campaign-lifecycle-ai-platform/status-map.png" caption="Status map (partial view) from the full 12 statuses × 8 roles: one real state, different labels per role." />
 
 ### Two modes, not a flat menu
 The client's team proposed a flat menu: Campaigns, Research, Plan and AI at one level, like SEMrush. **I argued against it:** clients must easily tell where they *do* things from where they only *see* reports. The VP of Product agreed. **We kept two modes, Projects and Tools.** Tool results can be saved into a project or a client-level Brand Hub.
@@ -90,20 +92,20 @@ The client's team proposed a flat menu: Campaigns, Research, Plan and AI at one 
 ### Light sidebar over dark rail
 I showed a dark icon rail and a light sidebar with a top bar. The commercial lead found the rail too heavy. **I reframed the choice:** we needed a clear hierarchy, not a dark colour. The merged option, a **light collapsible sidebar with search and profile in the header**, met every point of feedback.
 
-<Figure src="./images/connected-campaign-lifecycle-ai-platform/navigation-options.png" caption="Option A (dark rail) vs. Option B (top header) for client, manager and admin. The merged option kept A's hierarchy and B's familiar utilities." />
+<Figure src="./images/connected-campaign-lifecycle-ai-platform/navigation-options.png" caption="Navigation before / after: a long grouped tool list vs. a light rail with Projects and Tools, and nested reports by role." />
 
 ## The solution
 ### 1. One button, one guided flow
-**"Create New Campaign"** lives on the homepage and the Campaigns page. Advanced Planning is now step 1, not a separate tool. **Research is optional:** users can attach saved research or click "Continue without research". Unfinished plans save as drafts.
+**"Create New Campaign"** lives on the homepage and the Campaigns page. Planning is no longer a separate tool: after naming the campaign, users choose a path (AI Planner, Submit Brief or Advanced Planning). **Research is optional:** users can attach saved research or click "Continue without research". Unfinished plans save as drafts.
 
-<Figure src="./images/connected-campaign-lifecycle-ai-platform/campaign-flow-before-after.png" caption="Before: 'Create campaign' redirected to a separate planning tool. After: one guided flow with an optional research step." />
+<Figure src="./images/connected-campaign-lifecycle-ai-platform/campaign-flow-before-after.png" caption="Campaign creation before / after (partial view): from a redirect to a separate planning tool to one guided flow with an optional research step." />
 
 ### 2. An AI assistant inside the work
-I drafted the flow and designed the assistant as a **persistent element, not a menu item**, with contextual entry points, a side panel that expands to full screen, and AI insights on the homepage. After the client review, I replaced the "Try asking" prompts with **quick-action tags that pre-fill an editable prompt**, and moved 6 specialised agents into a dropdown in the input field.
+I drafted the flow and designed the assistant as a **persistent element, not a menu item**, with contextual entry points, a side panel that expands to full screen, and AI insights on the homepage. The insights draw on the client's internal libraries (details under NDA). After the client review, I replaced the "Try asking" prompts with **quick-action tags that pre-fill an editable prompt**, and moved 6 specialised agents into a dropdown in the input field.
 
 <Figure src="./images/connected-campaign-lifecycle-ai-platform/ai-before-after.png" caption="AI assistant before / after: a hidden chat vs. quick actions, an agent picker and contextual entry points." />
 
-<Figure src="./images/connected-campaign-lifecycle-ai-platform/ai-layouts.png" caption="Side panel and full workspace: quick questions stay next to the task, longer analysis gets full space." />
+<Figure src="./images/connected-campaign-lifecycle-ai-platform/ai-layouts.png" caption="AI side panel next to the work: quick actions fill an editable prompt, and the panel expands to full screen for longer analysis." />
 
 ### 3. A homepage with two jobs
 The homepage is now a **daily dashboard and a full-cycle showcase**: Brand Hub, latest campaigns, tool widgets and AI insights. **Premium modules stay visible but locked, with a "Contact Us" button,** because upsell always goes through sales reps.
@@ -113,12 +115,12 @@ The homepage is now a **daily dashboard and a full-cycle showcase**: Brand Hub, 
 ### 4. Onboarding that never starts empty
 New clients arrive with one active campaign. We combined a short tour, a video knowledge base, contextual AI tips and a **day 3 / day 7 data timeline**. On day 3, the assistant offers to explain the first numbers.
 
-<Figure src="./images/connected-campaign-lifecycle-ai-platform/onboarding.png" caption="Onboarding: tour, data timeline and the first AI explanation on day 3." />
+<Figure src="./images/connected-campaign-lifecycle-ai-platform/onboarding.png" caption="Onboarding: the last tour step offers three ways to start, and Platform Help keeps a demo for every module." />
 
 ### 5. Design system and brand
 The audit found **contrast problems, an undefined palette structure and too few type styles**. I proposed a palette template that maps each colour to its use, and a wider type scale. Lime was hard to use on interactive elements, so it became an accent and blue the base. For charts, the client chose a colourful / all-blue theme toggle.
 
-<Figure src="./images/connected-campaign-lifecycle-ai-platform/visual-directions.png" caption="Visual directions: why lime became an accent and blue the base." />
+<Figure src="./images/connected-campaign-lifecycle-ai-platform/visual-directions.png" caption="Design system before / after: a wider type scale and a palette mapped to backgrounds, text and icons." />
 
 <Figure src="./images/connected-campaign-lifecycle-ai-platform/reporting-charts.png" caption="Reporting interfaces and chart states, with the colourful / all-blue chart theme." />
 
@@ -134,7 +136,8 @@ The audit found **contrast problems, an undefined palette structure and too few 
 
 ## Impact
 - **The client approved the Project entity, two-mode navigation and the guided campaign flow** as the new base of the product. Their commercial lead called the Projects vs Tools structure an upgrade.
-- **The full design scope after the audit took ≈1 month of task time against a ≈2-month estimate** (internal retrospective). We added a second designer mid-project to make this possible.
+- **Everything we designed went to production** (details under NDA).
+- **Phase 2 took ≈1 month instead of the planned ≈2.** I compressed the plan and agreed it with the client.
 - The client later paused the next phase because their development timeline moved. **Based on this project, they continued working with our team on their other products.**
 - Impact on adoption, retention and AI usage was not measured.
 
@@ -145,4 +148,4 @@ The audit found **contrast problems, an undefined palette structure and too few 
 - **Build components only in the parent design system file.** Components made in working files lost their links when files moved to the client's workspace.
 - **Next:** measure daily active clients, AI assistant usage and campaign-flow completion.
 
-> **AI in my process:** I used my own Claude skills to draft user flows, the customer journey map, and the role and status matrices from interview notes. This gave me a first version faster. The entity model, the status rules and the navigation decisions stayed with me and the client.
+> **AI in my process:** I used my own Claude skills to speed up first drafts of user flows, the customer journey map and the role and status matrices from interview notes. All diagrams in this case are original project work. The entity model, the status rules and the navigation decisions stayed with me and the client.

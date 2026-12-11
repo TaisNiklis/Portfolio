@@ -11,6 +11,9 @@ import providerPlatformCard from '../assets/cases/cards/beauty.png';
 import realEstateReferralCard from '../assets/cases/cards/realestate.png';
 import hrPlatformCard from '../assets/cases/cards/hr.png';
 
+// Base path of the site ('/Portfolio'), so links to its own pages work wherever they are used.
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+
 export const person = {
   name: 'Taisiia Silkina',
   first: 'Taisiia',
@@ -21,7 +24,10 @@ export const person = {
     linkedin: 'https://www.linkedin.com/in/taisia-silkina',
     behance: 'https://www.behance.net/taisiasilkina',
     dribbble: 'https://dribbble.com/NiklisTais',
-    cv: 'https://taisniklis.github.io/CV/',
+    portfolio: 'https://taisniklis.github.io/Portfolio/',
+    // The CV is a page of this site; its PDF is rendered from that page on deploy (scripts/cv-pdf.mjs).
+    cv: `${base}/cv/`,
+    cvPdf: `${base}/cv/Taisiia-Silkina-CV.pdf`,
     skills: 'https://github.com/TaisNiklis/portfolio/tree/main/.claude/skills/case-study-writer',
   },
 };
@@ -57,59 +63,63 @@ export const work = [
   },
   {
     slug: 'one-platform-freelancers-salons-clinics',
-    title: 'Redesigning a service platform for beauty and healthcare',
-    summary: 'An inconsistent platform for salons and clinics. I audited it and redesigned services, specialists, branches and profiles into one clear system.',
-    tags: ['Product designer', 'Beauty', 'Healthcare', 'Web'],
+    title: 'One B2B platform from freelancer to clinic',
+    summary: 'An inconsistent B2B platform for freelancers, salons and clinics. We audited it, and I redesigned it into one clear system that fits each business type.',
+    tags: ['Product designer', 'B2B SaaS', 'Beauty & healthcare', 'Web'],
     cover: providerPlatformCover,
     card: providerPlatformCard,
-    facts: ['Product designer', 'Beauty · Healthcare', 'Web', '2026'],
+    facts: ['Product designer', 'B2B SaaS · Beauty & healthcare', 'Web', '2026'],
     highlights: [
       'UX audit of the provider web platform',
       'Redesign of services, specialists, branches and profiles',
       'One consistent visual system across the platform',
     ],
-    text: 'Service connects customers with beauty and healthcare providers through a mobile app and a web platform. The provider platform supports professionals and businesses in managing services, specialists, branches, and profiles. I audited and redesigned the provider web platform to improve visual consistency and user experience.',
+    text: 'A booking platform connects customers with beauty and healthcare providers. Its web platform lets freelancers, salons and clinics manage services, specialists, branches and profiles. We audited it, and I redesigned it around one design system and an interface split by business type.',
     metrics: [
-      { value: '−35%', label: 'development time' },
-      { value: '−15%', label: 'project budget' },
+      { value: '53', label: 'audit findings, ranked by priority' },
+      { value: '6 flows', label: 'designed in 1 month' },
     ],
     visual: 'tokens',
   },
   {
     slug: 'three-roles-one-property-lead',
     title: 'Real Estate Referral Platform',
-    summary: 'Leads were passed around by hand. I designed one transparent flow for contributors, managers and agents, with roles, tracking and rewards.',
+    summary: 'One property lead passes through tipsters, managers and brokers. I defined the roles, statuses and verification, then designed the app for mobile, tablet and web.',
     tags: ['Product designer', 'Real estate', 'Referrals', 'Mobile & web'],
     cover: realEstateReferralCover,
     card: realEstateReferralCard,
     facts: ['Product designer', 'Real estate · Referrals', 'Mobile & web', '2026'],
     highlights: [
-      'One lead flow from contributor to manager to agent',
-      'Roles and permissions for 3 user types',
-      'Lead tracking and rewards that contributors can follow',
+      'Role matrix and status model for three roles',
+      'Three-step verification with an outcome for every no',
+      'Found the missing rule for how a lead reaches a broker',
+      'Wireframes for every flow, UI for mobile, tablet and web',
     ],
-    text: 'Service connects property informants with real estate agents seeking opportunities. Contributors submit leads, track progress, and earn rewards on sales. The design structured a transparent process linking contributors, managers, and agents, respecting their roles and permissions.',
-    metrics: [{ value: '3 roles', label: 'One connected ecosystem' }],
+    text: 'Tipsters send property leads to brokers and earn a reward when a property sells. One lead passes through three roles that need different information. In about two months I defined the roles, statuses and verification, wireframed every flow and designed the app for mobile, tablet and web. It launched and passed 1,000+ downloads on Google Play.',
+    metrics: [
+      { value: '1,000+', label: 'downloads on Google Play after launch' },
+      { value: '≈2 months', label: 'from product logic to the final UI' },
+    ],
     visual: 'roles',
   },
   {
     slug: 'structured-hr-platform-distributed-teams',
     title: 'Complex HR Management Platform',
-    summary: 'A rough prototype for distributed teams. I turned it into a structured product for timesheets, payments and documents, on a reusable design system.',
+    summary: 'An HR platform for remote teams had a partly working prototype. As acting design lead, I turned it into one product for timesheets, payments and documents. The client accepted it with no revisions.',
     tags: ['Product designer', 'HR tech', 'Web'],
     cover: hrPlatformCover,
     card: hrPlatformCard,
     facts: ['Product designer', 'HR · Talent operations', 'Web', '2026'],
     highlights: [
-      'Audit of a half-built prototype and its documentation',
+      'Audit of a partly working prototype and its documentation',
       'One role model for Talent, Manager and Business',
       'Workspaces, bulk approval and payments confirmed by the business',
       'A design system with 272 component variants',
     ],
     text: 'A recruiting company was building an HR platform for remote teams, but its prototype, documentation and business rules disagreed. I audited the product, defined who does what across three roles and many businesses, designed timesheets, payments and documents, and built a design system. The client accepted the final work without a single revision.',
     metrics: [
-      { value: '0', label: 'revisions to the final design' },
-      { value: '3', label: 'roles in one permission model' },
+      { value: '0', label: 'revisions requested on the final design' },
+      { value: '4', label: 'of my proposals adopted for development' },
     ],
     visual: 'roles',
   },

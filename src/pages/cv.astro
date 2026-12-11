@@ -1,0 +1,656 @@
+---
+// The CV as a page of the site: header and footer on screen, a clean one-column A4 in print.
+// The downloadable PDF is rendered from this page on deploy (scripts/cv-pdf.mjs), so links in it stay clickable.
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import photo from '../assets/photos/cv.jpg';
+import { person } from '../data/site';
+
+const title = 'CV · Taisiia Silkina, Product Designer';
+const description =
+  'CV of Taisiia Silkina, Product Designer (UX/UI) with lead-level experience. 4+ years, 40+ projects designing web and mobile products for B2B SaaS and AI-powered platforms.';
+const url = new URL(person.links.cv, Astro.site).href;
+const portfolio = person.links.portfolio;
+
+// Contacts: every one is a full link, so it is also clickable in the PDF.
+const contacts = [
+  { href: portfolio, label: 'taisniklis.github.io/Portfolio', note: 'Portfolio' },
+  { href: 'https://www.linkedin.com/in/taisia-silkina/', label: 'linkedin.com/in/taisia-silkina' },
+  { href: 'https://www.behance.net/taisiasilkina/', label: 'behance.net/taisiasilkina' },
+  { href: 'https://dribbble.com/NiklisTais', label: 'dribbble.com/NiklisTais' },
+];
+
+const jobs = [
+  {
+    company: 'ANODA',
+    role: 'Product Designer',
+    from: ['2025-11', 'November 2025'],
+    to: ['2026-09', 'September 2026'],
+    points: [
+      'Officially promoted from Middle Product Designer to a level fully covering for the Design Lead: coordinated up to 3 designers, broke down and assigned tasks, ran design reviews, and gave peer feedback.',
+      'Independently led 3 of 11 client-facing product design projects from requirements analysis and UX discovery through user flows, UI design, design systems, and developer handoff.',
+      'Managed direct client communication, including discovery discussions, business logic clarification, design demonstrations, solution presentations, and feedback alignment.',
+      'Analyzed low adoption of AI features (chat assistant, summaries, recommendations) in a B2B SaaS product and redesigned the experience to drive usage.',
+      'Redesigned the AI chat assistant: added quick replies, fixed navigation, introduced onboarding and prompt templates, and added contextual hints in manual flows showing where AI can help.',
+      'Conducted UX audits to identify usability, navigation, accessibility, onboarding, functional, and product consistency issues.',
+      'Translated complex product requirements into structured design artifacts, including role matrices, entity maps, status maps, and product lifecycle maps.',
+      'Designed user flows and information architecture for web and mobile applications, helping clients clarify product logic and reduce ambiguity before implementation.',
+      'Developed and improved design systems (Figma variables, auto layout, design tokens), speeding up development by 35% and saving 15% of budget.',
+      'Created visual design directions and redesign concepts, presenting alternatives aligned with product goals, user needs, and competitive positioning.',
+      'Worked with product managers, design leads, SEO specialists, and other stakeholders to align requirements, resolve edge cases, and prioritize design work.',
+      'Estimated design effort based on workflow complexity, identified risks, decomposed tasks, and adjusted scope and priorities to fit available timelines.',
+      'Prepared structured design handoffs, including screen maps and annotations explaining interface logic and interactions.',
+    ],
+  },
+  {
+    company: 'Pinta Webware',
+    role: 'UI/UX Designer',
+    from: ['2022-01', 'January 2022'],
+    to: ['2025-09', 'September 2025'],
+    points: [
+      'Conducted desk research and competitor analysis to understand user needs and product opportunities.',
+      'Developed user flows, user journey maps, and information architecture for web and mobile applications.',
+      'Created interactive Figma prototypes and UI kits to validate design solutions and support development.',
+      'Collaborated with product, marketing, and development teams to align design decisions with business goals and implementation requirements.',
+      'Designed marketing materials, including App Store and Google Play assets, promotional screens, and banners.',
+      'Delivered a full redesign of the corporate website with a new information architecture, increasing conversion by 167%.',
+      'Contributed to UX optimization and interface improvements across multiple projects.',
+    ],
+  },
+  {
+    company: 'Bleakers',
+    role: 'UI/UX Designer (Part-time)',
+    from: ['2023-01', 'January 2023'],
+    to: ['2024-05', 'May 2024'],
+    points: [
+      'Designed responsive web and mobile interfaces for startup products.',
+      'Conducted UX research and analyzed user needs to inform product design decisions.',
+      'Created user flows, journey maps, wireframes, prototypes, and UI kits.',
+      'Performed UX audits and provided recommendations to improve usability and product workflows.',
+      'Collaborated with product teams on UX strategy and interface optimization.',
+      'Supported usability testing and iterative improvements to interfaces.',
+      'Created marketing assets, including banners and App Store and Google Play visuals.',
+    ],
+  },
+];
+
+const achievements = [
+  'Worked on 40+ product design projects across web, mobile, B2B SaaS and AI-powered products.',
+  'Conducted user interviews and introduced a second interview round with senior management and stakeholders to clarify requirements and deepen product understanding.',
+  'Introduced structured product discovery artifacts to improve alignment between business requirements, UX logic, and development.',
+  'Introduced AI-assisted design workflows (Claude, Figma AI), cutting UX process and design review time by up to 40% (internal estimate).',
+  'Designed and launched a personal mobile anime quiz app that achieved more than 1,000 downloads without paid advertising.',
+];
+
+const skills = [
+  {
+    group: 'Product Design & Strategy',
+    items: ['End-to-End Product Design', 'Product Discovery', 'Requirements Analysis', 'Product Lifecycle Mapping', 'Scope Definition & Prioritization', 'Stakeholder Management', 'Client Presentations'],
+  },
+  {
+    group: 'UX Research & Design',
+    items: ['UX Audits & Heuristic Evaluation', 'User & Stakeholder Interviews', 'Competitor Analysis', 'User Flows & Journey Mapping', 'Information Architecture', 'Wireframing & Prototyping', 'Usability Testing', 'Accessibility (WCAG)', 'Data-Informed Design (client product analytics)'],
+  },
+  {
+    group: 'UI Design & Design Systems',
+    items: ['Responsive Web & Mobile Design', 'Design Systems & UI Kits', 'Design Tokens', 'Figma Variables & Auto Layout', 'Material Design', 'Apple HIG', 'Developer Handoff'],
+  },
+  {
+    group: 'Design Leadership & Delivery',
+    items: ['Design Team Coordination (up to 3 designers)', 'Effort Estimation', 'Design Reviews & QA', 'Agile / Scrum', 'Mentoring & Peer Feedback'],
+  },
+  {
+    group: 'AI Product Design & AI-Assisted Workflows',
+    items: ['AI Feature Design (chat, summaries, recommendations)', 'AI Adoption & Onboarding', 'Prompt Templates', 'Claude', 'Figma AI', 'AI Workflow Implementation', 'Prompt & Skill Development for Design Tasks', 'AI-Assisted UX Audits & User Flows'],
+  },
+];
+
+const education = [
+  { school: 'DNUZT named after Lazaryan', what: "Bachelor's Degree in Computer Networks and Systems", when: 'Graduated June 2021' },
+  { school: 'IT Specialist Training Center LevelUp', what: 'UI/UX Designer Course', when: 'September 2021 – January 2022' },
+];
+
+const languages = ['Ukrainian — Native', 'English — B2 (Upper-Intermediate), ongoing individual lessons'];
+const tools = [
+  ['Design', 'Figma, FigJam, Adobe Photoshop, Adobe Illustrator'],
+  ['Delivery', 'Jira, Notion, Miro'],
+  ['AI', 'Claude, ChatGPT, Figma AI'],
+  ['Motion & 3D', 'After Effects, Blender'],
+];
+const industries = ['B2B SaaS', 'AI-Powered Products', 'B2C Applications', 'Healthcare', 'FinTech', 'E-commerce'];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  url,
+  name: 'Taisiia Silkina — Product Designer',
+  mainEntity: {
+    '@type': 'Person',
+    '@id': `${url}#person`,
+    name: person.name,
+    givenName: 'Taisiia',
+    familyName: 'Silkina',
+    jobTitle: 'Product Designer',
+    description: 'Product Designer with 4+ years designing web and mobile products for B2B SaaS and AI-powered platforms.',
+    email: `mailto:${person.email}`,
+    url: portfolio,
+    address: { '@type': 'PostalAddress', addressLocality: 'Dnipro', addressCountry: 'UA' },
+    sameAs: contacts.map((c) => c.href),
+    alumniOf: { '@type': 'CollegeOrUniversity', name: 'DNUZT named after Lazaryan' },
+    knowsLanguage: [
+      { '@type': 'Language', name: 'Ukrainian', alternateName: 'uk' },
+      { '@type': 'Language', name: 'English', alternateName: 'en' },
+    ],
+    knowsAbout: skills.flatMap((s) => s.items),
+  },
+};
+---
+
+<Base title={title} description={description}>
+  <Fragment slot="head">
+    <link rel="canonical" href={url} />
+    <meta property="og:type" content="profile" />
+    <meta property="og:url" content={url} />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </Fragment>
+
+  <article class="wrap cv">
+    <header class="cv-hero">
+      <Image class="cv-photo" src={photo} alt="Taisiia Silkina" width={120} height={120} densities={[1, 2]} loading="eager" />
+      <div class="cv-id">
+        <h1 class="cv-name">Taisiia Silkina</h1>
+        <p class="cv-role">Product Designer · UX/UI · B2B SaaS &amp; AI Products</p>
+        <p class="cv-location">{person.location}</p>
+        <p class="cv-email"><a href={`mailto:${person.email}`}>{person.email}</a></p>
+        <ul class="cv-contacts">
+          {contacts.map((c) => (
+            <li>
+              {c.note && <span class="cv-note">{c.note}: </span>}
+              <a href={c.href}>{c.label}</a>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div class="cv-actions no-print">
+        <a class="btn btn-primary" href={person.links.cvPdf} download>Download PDF</a>
+        <a class="btn btn-quiet" href={`${portfolio}#work`}>See case studies</a>
+      </div>
+    </header>
+
+    <div class="cv-layout">
+      <div class="cv-main">
+        <section>
+          <h2 class="cv-h2">Professional summary</h2>
+          <p>Product Designer with 4+ years of experience designing web and mobile products for B2B SaaS and AI-powered platforms, independently leading client-facing projects end to end — from discovery, user and stakeholder interviews, UX audits and information architecture to UI design, design systems and developer handoff.</p>
+          <p>At ANODA, promoted from Middle to a level fully covering for the Design Lead; led 3 of 11 projects end to end, coordinated teams of up to 3 designers, ran design reviews, and owned effort estimation and prioritization. Translates ambiguous business requirements into structured product logic (role matrices, entity, status and lifecycle maps) and presents solutions directly to clients.</p>
+          <p>Designs AI features for B2B SaaS (chat assistant, summaries, recommendations) with a focus on adoption, and introduced AI-assisted design workflows (Claude, Figma AI). Works in Agile/Scrum teams with Jira and Notion; builds scalable design systems with Figma variables, auto layout and design tokens, following Material Design and Apple HIG.</p>
+        </section>
+
+        <section>
+          <h2 class="cv-h2">Professional experience</h2>
+          {jobs.map((j) => (
+            <article class="cv-job">
+              <h3 class="cv-h3">{j.company}</h3>
+              <p class="cv-job-role">{j.role}</p>
+              <p class="cv-muted cv-dates">
+                <time datetime={j.from[0]}>{j.from[1]}</time> – <time datetime={j.to[0]}>{j.to[1]}</time>
+              </p>
+              <ul class="cv-list">
+                {j.points.map((p) => <li>{p}</li>)}
+              </ul>
+            </article>
+          ))}
+        </section>
+
+        <section>
+          <h2 class="cv-h2">Selected achievements</h2>
+          <ul class="cv-list">
+            {achievements.map((a) => <li>{a}</li>)}
+          </ul>
+        </section>
+
+        <section>
+          <h2 class="cv-h2">Skills</h2>
+          <div class="cv-skills">
+            {skills.map((s) => (
+              <div>
+                <h3 class="cv-h4">{s.group}</h3>
+                <ul class="cv-tags">
+                  {s.items.map((i) => <li>{i}</li>)}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section>
+          <h2 class="cv-h2">Education</h2>
+          {education.map((e) => (
+            <div class="cv-entry">
+              <h3 class="cv-h4">{e.school}</h3>
+              <p>{e.what}</p>
+              <p class="cv-muted">{e.when}</p>
+            </div>
+          ))}
+        </section>
+      </div>
+
+      <aside class="cv-side">
+        <section>
+          <h2 class="cv-h2">Languages</h2>
+          <ul class="cv-plain">
+            {languages.map((l) => <li>{l}</li>)}
+          </ul>
+        </section>
+        <section>
+          <h2 class="cv-h2">Tools</h2>
+          <dl class="cv-tools">
+            {tools.map(([k, v]) => (
+              <>
+                <dt>{k}</dt>
+                <dd>{v}</dd>
+              </>
+            ))}
+          </dl>
+        </section>
+        <section>
+          <h2 class="cv-h2">Industries</h2>
+          <ul class="cv-plain">
+            {industries.map((i) => <li>{i}</li>)}
+          </ul>
+        </section>
+      </aside>
+    </div>
+  </article>
+</Base>
+
+<style>
+  .cv {
+    padding-block: clamp(32px, 5vw, 72px) 0;
+  }
+
+  /* Header of the CV: photo, name, role, contacts and actions */
+  .cv-hero {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: clamp(20px, 3vw, 40px);
+    align-items: center;
+    padding-bottom: clamp(32px, 4vw, 56px);
+    border-bottom: 1px solid var(--surface-2);
+  }
+  .cv-photo {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+  .cv-name {
+    margin: 0;
+    font-size: var(--step-head);
+    font-weight: 700;
+    line-height: 0.98;
+    letter-spacing: -0.04em;
+  }
+  .cv-role {
+    margin: 12px 0 0;
+    font-size: var(--step-lead);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+  }
+  .cv .cv-location {
+    margin: 12px 0 0;
+    color: var(--muted);
+    font-size: var(--step-small);
+  }
+  .cv .cv-email {
+    margin: 4px 0 0;
+    font-size: var(--step-small);
+  }
+  .cv-contacts {
+    list-style: none;
+    margin: 4px 0 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 0;
+    color: var(--muted);
+    font-size: var(--step-small);
+  }
+  .cv-contacts li:not(:last-child)::after {
+    content: '·';
+    margin-inline: 10px;
+  }
+  .cv-email a,
+  .cv-contacts a {
+    color: var(--ink);
+    font-weight: 600;
+    text-underline-offset: 3px;
+  }
+  .cv-email a:hover,
+  .cv-contacts a:hover {
+    color: var(--accent);
+  }
+  .cv-actions {
+    display: grid;
+    gap: 10px;
+    justify-items: stretch;
+  }
+  .cv-actions .btn {
+    justify-content: center;
+  }
+
+  /* Body: main column and a side column */
+  .cv-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(220px, 300px);
+    gap: clamp(40px, 6vw, 96px);
+    padding-top: clamp(32px, 4vw, 56px);
+  }
+  .cv-main {
+    max-width: 78ch;
+  }
+  .cv section + section {
+    margin-top: clamp(40px, 4vw, 56px);
+  }
+  .cv-side {
+    align-self: start;
+    position: sticky;
+    top: 100px;
+  }
+  .cv-side section + section {
+    margin-top: 32px;
+  }
+  .cv-h2 {
+    margin: 0 0 16px;
+    font-size: var(--step-small);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .cv-h3 {
+    margin: 0;
+    font-size: var(--step-lead);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+  }
+  .cv-h4 {
+    margin: 0;
+    font-size: var(--step-body);
+    font-weight: 600;
+  }
+  .cv p {
+    margin: 0 0 12px;
+  }
+  .cv-main a,
+  .cv-side a {
+    color: var(--accent);
+    font-weight: 600;
+    text-underline-offset: 3px;
+  }
+  .cv-muted {
+    color: var(--muted);
+  }
+  .cv-job + .cv-job {
+    margin-top: 36px;
+  }
+  .cv .cv-job-role {
+    margin: 4px 0 0;
+    font-weight: 600;
+  }
+  .cv .cv-dates {
+    margin: 0 0 12px;
+    font-size: var(--step-small);
+  }
+  .cv-list {
+    margin: 0;
+    padding-left: 1.2em;
+    list-style: disc;
+  }
+  .cv-list li + li {
+    margin-top: 6px;
+  }
+  .cv-list li::marker {
+    color: var(--muted);
+  }
+  .cv-skills {
+    display: grid;
+    gap: 24px;
+  }
+  .cv-tags {
+    list-style: none;
+    margin: 10px 0 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .cv-tags li {
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: var(--surface);
+    font-size: var(--step-small);
+    font-weight: 600;
+    line-height: 1.4;
+  }
+  .cv-entry + .cv-entry {
+    margin-top: 20px;
+  }
+  .cv-entry p {
+    margin: 0;
+  }
+  .cv-plain {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .cv-plain li + li {
+    margin-top: 8px;
+  }
+  .cv-tools {
+    margin: 0;
+  }
+  .cv-tools dt {
+    font-weight: 600;
+  }
+  .cv-tools dd {
+    margin: 0 0 12px;
+    color: var(--muted);
+  }
+
+  @media (max-width: 900px) {
+    .cv-hero {
+      grid-template-columns: auto 1fr;
+    }
+    .cv-actions {
+      grid-column: 1 / -1;
+      grid-auto-flow: column;
+      justify-content: start;
+    }
+    .cv-layout {
+      grid-template-columns: 1fr;
+    }
+    .cv-side {
+      position: static;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+    }
+    .cv-side section + section {
+      margin-top: 0;
+    }
+  }
+  @media (max-width: 560px) {
+    .cv-hero {
+      grid-template-columns: 1fr;
+    }
+    .cv-photo {
+      width: 88px;
+      height: 88px;
+    }
+    .cv-actions {
+      grid-auto-flow: row;
+      justify-content: stretch;
+    }
+    .cv-side {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* Print and the downloadable PDF: the CV alone on A4, one column so ATS parsers read it in order */
+  @page {
+    size: A4;
+    margin: 12mm 14mm;
+  }
+  @media print {
+    :global(.skip),
+    :global(body > .bar),
+    :global(.cta-wrap),
+    :global(body > .foot),
+    .no-print {
+      display: none !important;
+    }
+    :global(html),
+    :global(body) {
+      background: #fff;
+      font-size: 9.5pt;
+      line-height: 1.45;
+      letter-spacing: 0;
+    }
+    :global(*) {
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .cv {
+      padding: 0;
+      max-width: none;
+    }
+    .cv-hero {
+      grid-template-columns: auto 1fr;
+      gap: 20px;
+      padding-bottom: 16px;
+    }
+    .cv-photo {
+      width: 80px;
+      height: 80px;
+    }
+    .cv-name {
+      font-size: 24pt;
+    }
+    .cv-role {
+      margin-top: 6px;
+      font-size: 11.5pt;
+    }
+    .cv .cv-location {
+      margin-top: 6px;
+      font-size: 9pt;
+    }
+    .cv .cv-email {
+      margin: 2px 0 0;
+      font-size: 9pt;
+    }
+    .cv-contacts {
+      margin-top: 2px;
+      font-size: 9pt;
+    }
+    .cv-contacts li:not(:last-child)::after {
+      margin-inline: 6px;
+    }
+    .cv-layout {
+      display: block;
+      padding-top: 16px;
+    }
+    .cv-main {
+      max-width: none;
+    }
+    .cv section + section {
+      margin-top: 16px;
+    }
+    .cv-side {
+      position: static;
+      display: block;
+      margin-top: 16px;
+    }
+    .cv-side section + section {
+      margin-top: 16px;
+    }
+    .cv-side section {
+      break-inside: avoid;
+    }
+    .cv-h2 {
+      margin-bottom: 8px;
+      font-size: 9pt;
+    }
+    .cv-h2,
+    .cv-h3,
+    .cv-job-role,
+    .cv-dates {
+      break-after: avoid;
+    }
+    .cv-h3 {
+      font-size: 11.5pt;
+    }
+    .cv-h4 {
+      font-size: 10pt;
+    }
+    .cv p {
+      margin-bottom: 6px;
+    }
+    .cv .cv-dates {
+      margin-bottom: 6px;
+      font-size: 9pt;
+    }
+    .cv-job + .cv-job {
+      margin-top: 12px;
+    }
+    .cv-list li + li {
+      margin-top: 2px;
+    }
+    .cv li,
+    .cv-entry,
+    .cv-skills > div {
+      break-inside: avoid;
+    }
+    .cv-skills {
+      gap: 8px;
+    }
+    .cv-tags {
+      display: block;
+      margin-top: 2px;
+    }
+    .cv-tags li {
+      display: inline;
+      padding: 0;
+      background: none;
+      font-size: inherit;
+      font-weight: 400;
+    }
+    .cv-tags li:not(:last-child)::after,
+    .cv-side .cv-plain li:not(:last-child)::after {
+      content: ' · ';
+      color: var(--muted);
+    }
+    .cv-side .cv-plain li {
+      display: inline;
+    }
+    .cv-tools {
+      display: grid;
+      grid-template-columns: max-content 1fr;
+      gap: 2px 12px;
+    }
+    .cv-tools dd {
+      margin: 0;
+    }
+    .cv-entry + .cv-entry {
+      margin-top: 8px;
+    }
+    /* Links stay real links in the PDF; in print they read as text with a quiet underline */
+    .cv a {
+      color: var(--ink);
+      text-decoration: underline;
+      text-decoration-color: var(--surface-2);
+    }
+  }
+</style>
