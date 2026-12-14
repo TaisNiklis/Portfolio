@@ -41,14 +41,16 @@ const initials = (name: string) =>
                 )}
                 <span class="name">{t.name}</span>
                 <span class="meta">{t.meta}</span>
+                {'original' in t && t.original && (
+                  <span class="orig-hint" title={`Hover or tap to see the original message${'originalLang' in t ? `, in ${t.originalLang}` : ''}`}>
+                    <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 8S4 3.5 8 3.5 14.5 8 14.5 8 12 12.5 8 12.5 1.5 8 1.5 8Z" fill="none" stroke="currentColor" stroke-width="1.4" /><circle cx="8" cy="8" r="2" fill="currentColor" /></svg>
+                    Original
+                  </span>
+                )}
               </figcaption>
               <blockquote>{t.quote}</blockquote>
               {'original' in t && t.original && (
                 <>
-                  <p class="orig-hint">
-                    <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 8S4 3.5 8 3.5 14.5 8 14.5 8 12 12.5 8 12.5 1.5 8 1.5 8Z" fill="none" stroke="currentColor" stroke-width="1.4" /><circle cx="8" cy="8" r="2" fill="currentColor" /></svg>
-                    <span><span class="on-hover">Hover</span><span class="on-touch">Tap</span> to see the original{'originalLang' in t ? `, in ${t.originalLang}` : ''}</span>
-                  </p>
                   <span class="original">
                     <Image src={t.original} alt={`The original message from ${t.name}`} widths={[480, 960]} sizes="480px" />
                   </span>
@@ -88,7 +90,7 @@ const initials = (name: string) =>
   /* Desktop: quotes pinned around the portrait like notes on a wall */
   .board {
     position: relative;
-    height: 950px;
+    height: 880px;
   }
   /* Cut-out portrait standing in the middle of the board */
   .me {
@@ -128,24 +130,20 @@ const initials = (name: string) =>
     outline-offset: 4px;
   }
   /* The original message: a screenshot that pops up over the card on hover or tap. */
+  /* "Original" badge in the card header, top right */
   .orig-hint {
-    display: flex;
+    grid-column: 3;
+    grid-row: 1 / span 2;
+    align-self: start;
+    display: inline-flex;
     align-items: center;
-    gap: 6px;
-    margin: 12px 0 0;
+    gap: 5px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--surface);
     color: var(--muted);
     font-size: var(--step-small);
-  }
-  .on-touch {
-    display: none;
-  }
-  @media (hover: none) {
-    .on-hover {
-      display: none;
-    }
-    .on-touch {
-      display: inline;
-    }
+    white-space: nowrap;
   }
   .original {
     position: absolute;
@@ -217,7 +215,7 @@ const initials = (name: string) =>
   }
   .who {
     display: grid;
-    grid-template-columns: auto 1fr;
+    grid-template-columns: auto 1fr auto;
     column-gap: 12px;
     align-items: center;
     margin-bottom: 10px;
@@ -235,9 +233,11 @@ const initials = (name: string) =>
     object-fit: cover;
   }
   .name {
+    grid-column: 2;
     font-weight: 600;
   }
   .meta {
+    grid-column: 2;
     color: var(--muted);
     font-size: var(--step-small);
   }
