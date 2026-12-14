@@ -168,8 +168,8 @@ document.querySelectorAll<HTMLButtonElement>('[data-open-dialog]').forEach((btn)
   dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
 });
 
-// Kind words: a tap (or Enter) on a card with an original message shows the screenshot; a second tap,
-// a tap elsewhere or Escape closes it. Mouse users also get it on hover (CSS).
+// Kind words: a click, tap or Enter on a card with an original message shows the screenshot; a second one,
+// a click elsewhere or Escape closes it. Hover only brings the card to the front (CSS).
 const originals = document.querySelectorAll<HTMLElement>('.voice[data-original]');
 if (originals.length) {
   const closeAll = (except?: HTMLElement) =>
