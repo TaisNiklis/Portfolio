@@ -28,6 +28,7 @@ const initials = (name: string) =>
           class:list={['voice', `voice-${t.kind}`, `v-${t.tone}`, { draft: 'placeholder' in t && t.placeholder }]}
           style={`--x:${t.x}%;--y:${t.y}px;--w:${t.w}px;--r:${t.r}deg;--i:${i}`}
           tabindex={'original' in t ? 0 : undefined}
+          data-original={'original' in t ? '' : undefined}
           data-reveal
         >
           {t.kind === 'message' ? (
@@ -169,8 +170,9 @@ const initials = (name: string) =>
     width: 100%;
     height: auto;
   }
-  .voice:hover .original,
-  .voice:focus-within .original {
+  /* Shown on hover (mouse), on keyboard focus, or after a tap; a second tap closes it (site.ts). */
+  .voice.is-open .original,
+  .voice:focus-visible .original {
     opacity: 1;
     scale: 1;
     visibility: visible;
@@ -178,9 +180,25 @@ const initials = (name: string) =>
       opacity 0.25s var(--ease),
       scale 0.25s var(--ease);
   }
-  .voice:has(.original):hover,
-  .voice:has(.original):focus-within {
+  @media (hover: hover) {
+    .voice:hover .original {
+      opacity: 1;
+      scale: 1;
+      visibility: visible;
+      transition:
+        opacity 0.25s var(--ease),
+        scale 0.25s var(--ease);
+    }
+    .voice:has(.original):hover {
+      z-index: 5;
+    }
+  }
+  .voice.is-open,
+  .voice:has(.original):focus-visible {
     z-index: 5;
+  }
+  .voice[data-original] {
+    cursor: pointer;
   }
   .voice-message {
     background: #fff;
