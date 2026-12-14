@@ -167,3 +167,22 @@ document.querySelectorAll<HTMLButtonElement>('[data-open-dialog]').forEach((btn)
   btn.addEventListener('click', () => dialog.showModal());
   dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
 });
+
+// Kind words: a tap (or Enter) on a card with an original message shows the screenshot; a second tap,
+// a tap elsewhere or Escape closes it. Mouse users also get it on hover (CSS).
+const originals = document.querySelectorAll<HTMLElement>('.voice[data-original]');
+if (originals.length) {
+  const closeAll = (except?: HTMLElement) =>
+    originals.forEach((v) => { if (v !== except) v.classList.remove('is-open'); });
+  originals.forEach((v) => {
+    const toggle = () => { closeAll(v); v.classList.toggle('is-open'); };
+    v.addEventListener('click', toggle);
+    v.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
+    });
+  });
+  document.addEventListener('click', (e) => {
+    if (!(e.target as Element).closest('.voice[data-original]')) closeAll();
+  });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeAll(); });
+}

@@ -208,6 +208,8 @@ const years = new Date().getFullYear() - firstYear;
     padding: 0;
     overflow: hidden;
     position: relative;
+    /* clip-path keeps the rounded corners while the photo inside drifts (Safari drops them with overflow alone) */
+    clip-path: inset(0 round var(--radius));
   }
   .photo-drift {
     height: 112%;
@@ -237,6 +239,18 @@ const years = new Date().getFullYear() - firstYear;
     .card {
       margin-inline: 0;
       rotate: calc(var(--r) * 0.35);
+    }
+    /* The photo takes the height of its row, like the text cards next to it */
+    .card.card-photo {
+      aspect-ratio: auto;
+      align-self: stretch;
+      min-height: 100%;
+    }
+    .card-photo .photo-drift {
+      position: absolute;
+      inset: -6% 0;
+      height: auto;
+      margin: 0;
     }
   }
   @media (max-width: 760px) {

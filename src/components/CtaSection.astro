@@ -3,24 +3,22 @@ import { person } from '../data/site';
 
 // Stickers piled at the bottom of the card: pills with words and round icons.
 // x / y are % of the pile, size and rotation in em / deg, so the pile scales with the card.
+// m: where the sticker sits on phones (≤760px), where the pile is narrower; stickers without m are hidden there.
+type Place = { x: number; y: number; r: number };
 type Sticker =
-  | { kind: 'pill'; text: string; tone: string; x: number; y: number; r: number; w: number }
-  | { kind: 'dot'; icon: 'smile' | 'mail' | 'chat' | 'globe'; tone: string; x: number; y: number; r: number };
+  | { kind: 'pill'; text: string; tone: string; x: number; y: number; r: number; w: number; m?: Place }
+  | { kind: 'dot'; icon: 'smile' | 'mail' | 'chat' | 'globe'; tone: string; x: number; y: number; r: number; m?: Place };
 const stickers: Sticker[] = [
-  { kind: 'dot', icon: 'smile', tone: 'blue', x: 0, y: 8, r: -8 },
-  { kind: 'pill', text: 'say hi', tone: 'ink', x: 5, y: 48, r: 32, w: 13 },
+  { kind: 'dot', icon: 'smile', tone: 'blue', x: 0, y: 8, r: -8, m: { x: 2, y: 54, r: -8 } },
+  { kind: 'pill', text: 'say hi', tone: 'ink', x: 6, y: 50, r: 24, w: 13 },
   { kind: 'dot', icon: 'chat', tone: 'amber', x: 15, y: 2, r: 10 },
-  { kind: 'dot', icon: 'smile', tone: 'ink', x: 13, y: 70, r: 6 },
-  { kind: 'pill', text: 'let’s talk', tone: 'blue', x: 23, y: 26, r: -6, w: 15 },
-  { kind: 'dot', icon: 'mail', tone: 'ink', x: 26, y: 72, r: -10 },
-  { kind: 'pill', text: 'open to work', tone: 'amber', x: 35, y: 52, r: 4, w: 19 },
-  { kind: 'dot', icon: 'globe', tone: 'blue', x: 43, y: 6, r: 0 },
-  { kind: 'dot', icon: 'smile', tone: 'amber', x: 55, y: 18, r: -12 },
-  { kind: 'pill', text: 'remote', tone: 'ink', x: 58, y: 56, r: -14, w: 13 },
-  { kind: 'pill', text: 'B2B SaaS & AI', tone: 'blue', x: 66, y: 20, r: 18, w: 19 },
-  { kind: 'dot', icon: 'mail', tone: 'amber', x: 72, y: 68, r: 8 },
-  { kind: 'dot', icon: 'chat', tone: 'blue', x: 84, y: 54, r: -6 },
-  { kind: 'dot', icon: 'smile', tone: 'ink', x: 89, y: 8, r: 12 },
+  { kind: 'pill', text: 'let’s talk', tone: 'blue', x: 24, y: 24, r: -6, w: 15, m: { x: 3, y: 10, r: -6 } },
+  { kind: 'dot', icon: 'mail', tone: 'ink', x: 25, y: 70, r: -10, m: { x: 79, y: 52, r: -10 } },
+  { kind: 'pill', text: 'open to work', tone: 'amber', x: 37, y: 54, r: 4, w: 19, m: { x: 22, y: 56, r: 4 } },
+  { kind: 'dot', icon: 'smile', tone: 'amber', x: 50, y: 10, r: -12, m: { x: 47, y: 4, r: -12 } },
+  { kind: 'pill', text: 'remote', tone: 'ink', x: 63, y: 58, r: -10, w: 13, m: { x: 66, y: 12, r: 10 } },
+  { kind: 'pill', text: 'B2B SaaS & AI', tone: 'blue', x: 64, y: 14, r: 12, w: 19 },
+  { kind: 'dot', icon: 'chat', tone: 'blue', x: 89, y: 56, r: -6 },
 ];
 ---
 
@@ -57,11 +55,11 @@ const stickers: Sticker[] = [
     <div class="pile" aria-hidden="true" data-ui>
       {stickers.map((s, i) =>
         s.kind === 'pill' ? (
-          <span class={`st pill t-${s.tone}`} style={`--x:${s.x}%;--y:${s.y}%;--r:${s.r}deg;--w:${s.w}em;--i:${i}`}>
+          <span class:list={['st pill', `t-${s.tone}`, { 'no-m': !s.m }]} style={`--x:${s.x}%;--y:${s.y}%;--r:${s.r}deg;--w:${s.w}em;--i:${i}${s.m ? `;--mx:${s.m.x}%;--my:${s.m.y}%;--mr:${s.m.r}deg` : ''}`}>
             <span class="pill-text" data-label={s.text}></span>
           </span>
         ) : (
-          <span class={`st dot t-${s.tone}`} style={`--x:${s.x}%;--y:${s.y}%;--r:${s.r}deg;--i:${i}`}>
+          <span class:list={['st dot', `t-${s.tone}`, { 'no-m': !s.m }]} style={`--x:${s.x}%;--y:${s.y}%;--r:${s.r}deg;--i:${i}${s.m ? `;--mx:${s.m.x}%;--my:${s.m.y}%;--mr:${s.m.r}deg` : ''}`}>
             <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
               {s.icon === 'smile' && (
                 <>
@@ -264,6 +262,19 @@ const stickers: Sticker[] = [
     .cta-title {
       font-size: 1.75rem;
       max-width: none;
+    }
+    /* Phones: six stickers in two loose rows instead of the full pile */
+    .pile {
+      height: 200px;
+      font-size: 9.5px;
+    }
+    .st {
+      left: var(--mx);
+      top: var(--my);
+      rotate: var(--mr);
+    }
+    .st.no-m {
+      display: none;
     }
   }
   @media (prefers-reduced-motion: reduce) {
