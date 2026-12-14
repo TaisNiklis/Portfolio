@@ -27,6 +27,7 @@ const initials = (name: string) =>
         <figure
           class:list={['voice', `voice-${t.kind}`, `v-${t.tone}`, { draft: 'placeholder' in t && t.placeholder }]}
           style={`--x:${t.x}%;--y:${t.y}px;--w:${t.w}px;--r:${t.r}deg;--i:${i}`}
+          tabindex={'original' in t ? 0 : undefined}
           data-reveal
         >
           {t.kind === 'message' ? (
@@ -41,6 +42,17 @@ const initials = (name: string) =>
                 <span class="meta">{t.meta}</span>
               </figcaption>
               <blockquote>{t.quote}</blockquote>
+              {'original' in t && t.original && (
+                <>
+                  <p class="orig-hint">
+                    <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 8S4 3.5 8 3.5 14.5 8 14.5 8 12 12.5 8 12.5 1.5 8 1.5 8Z" fill="none" stroke="currentColor" stroke-width="1.4" /><circle cx="8" cy="8" r="2" fill="currentColor" /></svg>
+                    <span><span class="on-hover">Hover</span><span class="on-touch">Tap</span> to see the original{'originalLang' in t ? `, in ${t.originalLang}` : ''}</span>
+                  </p>
+                  <span class="original">
+                    <Image src={t.original} alt={`The original message from ${t.name}`} widths={[480, 960]} sizes="480px" />
+                  </span>
+                </>
+              )}
             </>
           ) : (
             <>
@@ -75,7 +87,7 @@ const initials = (name: string) =>
   /* Desktop: quotes pinned around the portrait like notes on a wall */
   .board {
     position: relative;
-    height: 860px;
+    height: 950px;
   }
   /* Cut-out portrait standing in the middle of the board */
   .me {
@@ -109,6 +121,66 @@ const initials = (name: string) =>
   }
   .voice blockquote {
     margin: 0;
+  }
+  .voice:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 4px;
+  }
+  /* The original message: a screenshot that pops up over the card on hover or tap. */
+  .orig-hint {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 12px 0 0;
+    color: var(--muted);
+    font-size: var(--step-small);
+  }
+  .on-touch {
+    display: none;
+  }
+  @media (hover: none) {
+    .on-hover {
+      display: none;
+    }
+    .on-touch {
+      display: inline;
+    }
+  }
+  .original {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: min(480px, 92vw);
+    translate: -50% -50%;
+    scale: 0.96;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 24px 64px rgb(14 12 21 / 0.28); /* taste-skill-ignore: lifted screenshot */
+    transition:
+      opacity 0.25s var(--ease),
+      scale 0.25s var(--ease),
+      visibility 0s linear 0.25s;
+  }
+  .original :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .voice:hover .original,
+  .voice:focus-within .original {
+    opacity: 1;
+    scale: 1;
+    visibility: visible;
+    transition:
+      opacity 0.25s var(--ease),
+      scale 0.25s var(--ease);
+  }
+  .voice:has(.original):hover,
+  .voice:has(.original):focus-within {
+    z-index: 5;
   }
   .voice-message {
     background: #fff;

@@ -6,6 +6,11 @@ import hrPlatformCover from '../assets/cases/hr-platform-cover.png';
 // Card visuals for the home and Work pages (Figma: Section 1, 728 × 460 at 4x)
 import ruslanPhoto from '../assets/people/ruslan.jpg';
 import karinaPhoto from '../assets/people/karina.jpg';
+import dianaPhoto from '../assets/people/diana.jpg';
+import ihlasPhoto from '../assets/people/ihlas.jpg';
+import ruslanOriginal from '../assets/reviews/ruslan-original.png';
+import dianaOriginal from '../assets/reviews/diana-original.png';
+import ihlasOriginal from '../assets/reviews/ihlas-original.png';
 import aiPlatformCard from '../assets/cases/cards/ai.png';
 import providerPlatformCard from '../assets/cases/cards/beauty.png';
 import realEstateReferralCard from '../assets/cases/cards/realestate.png';
@@ -163,14 +168,14 @@ export const experience = [
 ] as const;
 
 // Kind words, laid out as in Figma (Section · Kind words). x is % of the board width, y is px; r is the CSS rotation.
-// Karina, Diana (Design Lead) and Ikhlas are drafts written for them to approve: swap in their own words
-// once they reply, and drop `draft`.
+// `original` is a screenshot of the message as it was sent; it shows when you hover or tap the card.
+// Karina's quote is still a draft written for her to approve: swap in her own words once she replies, and drop `draft`.
 // kind: 'message' = a chat or LinkedIn-style card, 'note' = a sticky note.
 export const testimonials = [
-  { kind: 'message', tone: 'blue', name: 'Ruslan Haidamashko', meta: 'CEO, Pinta Webware · Telegram', avatar: ruslanPhoto, quote: 'Taisiia and I have known each other for about five years. She worked as a designer on our team, and during that time we collaborated on Teraz Platform, DentArt, AdSee, Hotmind, and MySiteBoost. I appreciated that I could always just talk to her about a task, find a solution together, and refine the design. I would gladly work with her again.', x: 0, y: 22, w: 500, r: -2.5 },
-  { kind: 'note', tone: 'amber', name: 'Diana', meta: 'PM, Freelance', quote: 'It’s rare to find someone who’s this organized and so easy to be on the same page with.', x: 10.9, y: 300, w: 290, r: -4 },
+  { kind: 'message', tone: 'blue', name: 'Ruslan Haidamashko', meta: 'CEO, Pinta Webware · Telegram', avatar: ruslanPhoto, original: ruslanOriginal, originalLang: 'Ukrainian', quote: 'Taisiia and I have known each other for about five years. She worked as a designer on our team, and during that time we collaborated on Teraz Platform, DentArt, AdSee, Hotmind, and MySiteBoost. I appreciated that I could always just talk to her about a task, find a solution together, and refine the design. I would gladly work with her again.', x: 0, y: 22, w: 500, r: -2.5 },
+  { kind: 'note', tone: 'amber', name: 'Diana', meta: 'PM, Freelance', quote: 'It’s rare to find someone who’s this organized and so easy to be on the same page with.', x: 10.9, y: 352, w: 290, r: -4 },
   { kind: 'message', tone: 'ink', name: 'Karina', meta: 'HR, ANODA · LinkedIn', avatar: karinaPhoto, quote: 'I worked with Taisiia at ANODA from the HR side. New designers settled in faster thanks to her: she walked them through our processes and always found time for questions. Calm, reliable and honest in feedback. Any team would be lucky to have her.', x: 31.25, y: 556, w: 480, r: 2.5, draft: true },
-  { kind: 'message', tone: 'amber', name: 'Diana', meta: 'Design Lead, ANODA · LinkedIn', quote: 'While I was away, Taisiia covered for me as design lead: she kept client projects moving, reviewed the team’s work and still shipped her own. She digs into messy logic until every role and status makes sense. I trust her with the hardest projects.', x: 61.5, y: 0, w: 460, r: 2, draft: true },
-  { kind: 'message', tone: 'blue', name: 'Ikhlas', meta: 'Middle Product Designer, ANODA · Slack', quote: 'We ran a UX audit together, then she led the redesign and I reviewed it. Her files are the cleanest I’ve seen: every state and edge case ready for devs. And she explains her decisions without ego, so reviews felt like a conversation 🙌', x: 67.6, y: 296, w: 430, r: -2, draft: true },
-  { kind: 'note', tone: 'paper', name: 'Mike', meta: 'Client, NDA Project', quote: 'We appreciate your flexibility with the changing requirements and working with us!', x: 71.2, y: 560, w: 280, r: 4 },
+  { kind: 'message', tone: 'amber', name: 'Diana', meta: 'Client, freelance project · Telegram', avatar: dianaPhoto, original: dianaOriginal, originalLang: 'Ukrainian', quote: 'Working with you was a real pleasure! I especially value that you don’t start with the visuals but with planning: the product logic, user scenarios and user flows. You understand not only how a product should look, but how it should work and how developers will build it. […] Your ability to think independently, take initiative and look at the product more broadly than a designer is, in my experience, a rather rare quality.', x: 59.5, y: 0, w: 500, r: 2 },
+  { kind: 'message', tone: 'blue', name: 'Ihlas Ishankulyiev', meta: 'Product Designer, Metacarbon · LinkedIn', avatar: ihlasPhoto, original: ihlasOriginal, quote: 'I really enjoyed working with Taisiia and having her as part of the team. She’s a skilled designer who combines a thoughtful approach to design with strong attention to detail. What I particularly appreciated about Taisiia was her ability to communicate ideas clearly, provide constructive feedback, and make collaboration feel effortless. She’s reliable, proactive, and genuinely cares about the quality of her work.', x: 66, y: 400, w: 470, r: -2 },
+  { kind: 'note', tone: 'paper', name: 'Mike', meta: 'Client, NDA Project', quote: 'We appreciate your flexibility with the changing requirements and working with us!', x: 1.5, y: 660, w: 280, r: 4 },
 ] as const;
