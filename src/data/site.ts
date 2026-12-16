@@ -163,7 +163,7 @@ export const skills = [
 
 export const experience = [
   { years: '2025–26', company: 'ANODA', role: 'Product Designer, covering for the Design Lead' },
-  { years: '2022–25', company: 'Pinta Webware', role: 'UI/UX Designer' },
+  { years: '2022–25', company: 'Pinta Webware', role: 'Product Designer' },
   { years: '2023–24', company: 'Bleakers', role: 'UI/UX Designer, part-time' },
 ] as const;
 
