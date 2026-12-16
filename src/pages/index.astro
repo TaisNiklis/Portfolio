@@ -12,12 +12,34 @@ import { person, experience, introVideo } from '../data/site';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const firstYear = Math.min(...experience.map((e) => Number(e.years.slice(0, 4))));
 const years = new Date().getFullYear() - firstYear;
+
+// Structured data for search engines and AI screeners. The Person @id matches the CV page, so both describe one person.
+const site = new URL(`${base}/`, Astro.site).href;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'WebSite', '@id': `${site}#website`, url: site, name: 'Taisiia Silkina · Portfolio', inLanguage: 'en', publisher: { '@id': `${site}cv/#person` } },
+    {
+      '@type': 'Person',
+      '@id': `${site}cv/#person`,
+      name: person.name,
+      jobTitle: 'Product Designer',
+      description: 'Product designer for B2B SaaS and AI products: complex roles, statuses and workflows turned into clear interfaces.',
+      url: site,
+      email: `mailto:${person.email}`,
+      address: { '@type': 'PostalAddress', addressLocality: 'Dnipro', addressCountry: 'UA' },
+      sameAs: [person.links.linkedin, person.links.behance, person.links.dribbble],
+      mainEntityOfPage: `${site}cv/`,
+    },
+  ],
+};
 ---
 
 <Base
   title="Taisiia Silkina · Product designer for B2B SaaS & AI"
   description="Taisiia Silkina designs B2B SaaS and AI products: complex roles, statuses and workflows turned into clear interfaces."
 >
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   <!-- Hero -->
   <section class="hero wrap" aria-labelledby="hero-title">
     <p class="hello">

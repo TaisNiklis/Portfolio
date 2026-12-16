@@ -31,7 +31,7 @@ const sections = headings.filter((h) => h.depth === 2);
 const more = work.filter((w) => !('slug' in w && w.slug === d.slug));
 ---
 
-<Base title={`${d.title} · Taisiia Silkina`} description={d.summary}>
+<Base title={`${d.title} · Taisiia Silkina`} description={d.summary} ogType="article">
   <article class="case">
     <!-- Figma: Header — title column + facts card -->
     <header class="wrap case-head">
@@ -64,14 +64,14 @@ const more = work.filter((w) => !('slug' in w && w.slug === d.slug));
           loading="eager"
         />
       )}
-      <dl class="key-numbers" aria-label="Key numbers">
+      <ul class="key-numbers" aria-label="Key numbers">
         {d.metrics.map((m) => (
-          <div>
-            <dt>{m.label}</dt>
-            <dd>{m.value}</dd>
-          </div>
+          <li>
+            <strong class="kn-value">{m.value}</strong>{' '}
+            <span class="kn-label">{m.label}</span>
+          </li>
         ))}
-      </dl>
+      </ul>
     </div>
 
     <!-- Figma: sections nav + case text -->
@@ -203,14 +203,15 @@ const more = work.filter((w) => !('slug' in w && w.slug === d.slug));
     grid-template-columns: repeat(3, 1fr);
     gap: 32px clamp(24px, 6vw, 102px);
     margin: 64px 0 0;
+    padding: 0;
+    list-style: none;
   }
-  .key-numbers div {
+  .key-numbers li {
     display: flex;
     flex-direction: column;
     gap: 8px;
   }
-  .key-numbers dd {
-    order: -1;
+  .key-numbers .kn-value {
     margin: 0;
     font-size: var(--step-head);
     font-weight: 700;
@@ -218,7 +219,7 @@ const more = work.filter((w) => !('slug' in w && w.slug === d.slug));
     line-height: 1;
     color: var(--accent);
   }
-  .key-numbers dt {
+  .key-numbers .kn-label {
     max-width: 30ch;
   }
 

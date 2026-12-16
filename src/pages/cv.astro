@@ -79,7 +79,7 @@ const achievements = [
   'Worked on 40+ product design projects across web, mobile, B2B SaaS and AI-powered products.',
   'Conducted user interviews and introduced a second interview round with senior management and stakeholders to clarify requirements and deepen product understanding.',
   'Introduced structured product discovery artifacts to improve alignment between business requirements, UX logic, and development.',
-  'Introduced AI-assisted design workflows (Claude, Figma AI), cutting UX process and design review time by up to 40% (internal estimate).',
+  'Introduced AI-assisted design workflows (Claude, Figma AI), cutting UX process and design review time by 38% (internal estimate).',
   'Designed and launched a personal mobile anime quiz app that achieved more than 1,000 downloads without paid advertising.',
 ];
 
@@ -147,11 +147,8 @@ const jsonLd = {
 };
 ---
 
-<Base title={title} description={description}>
+<Base title={title} description={description} ogType="profile">
   <Fragment slot="head">
-    <link rel="canonical" href={url} />
-    <meta property="og:type" content="profile" />
-    <meta property="og:url" content={url} />
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   </Fragment>
 
