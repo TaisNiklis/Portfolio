@@ -6,7 +6,7 @@ import { readFile, stat } from 'node:fs/promises';
 import { extname, join, normalize } from 'node:path';
 import { chromium } from 'playwright';
 
-const BASE = '/Portfolio';
+const BASE = (process.env.SITE_BASE || '/Portfolio').replace(/\/$/, '');
 const DIST = new URL('../dist/', import.meta.url).pathname;
 const OUT = join(DIST, 'cv', 'Taisiia-Silkina-CV.pdf');
 const TYPES = {

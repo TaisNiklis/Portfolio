@@ -276,3 +276,19 @@ a {
     justify-self: start;
   }
 }
+
+/* Test version of the site (branch `preview`): a badge so it is never mistaken for the live one */
+.preview-badge {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 100;
+  margin: 0;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--amber);
+  color: var(--ink);
+  font-size: var(--step-small);
+  font-weight: 700;
+  pointer-events: none;
+}
