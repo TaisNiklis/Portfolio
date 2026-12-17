@@ -150,7 +150,6 @@ export const work = [
 
 // Earlier work: older cases published on Behance, shown under Selected work on the Work page.
 // `image` is a 16:9 cover in src/assets/cases/earlier/; `href` opens the case on Behance.
-// TODO: until each case's own Behance link is added, the cards open the Behance profile.
 export const earlierWork: {
   title: string;
   summary: string;
@@ -165,7 +164,7 @@ export const earlierWork: {
     year: '2025',
     filters: ['AI', 'Dashboards', 'Web'],
     image: aiDashboardCover,
-    href: person.links.behance,
+    href: 'https://www.behance.net/gallery/231692699/AI-Impact-Dashboard-UXUI-Design-Challenge',
   },
   {
     title: 'Health Tracker Mobile App',
@@ -173,7 +172,7 @@ export const earlierWork: {
     year: '2025',
     filters: ['AI', 'Mobile', 'Health & beauty'],
     image: healthTrackerCover,
-    href: person.links.behance,
+    href: 'https://www.behance.net/gallery/232702419/Health-Tracker-Mobile-App',
   },
   {
     title: 'Pinta Webware website redesign',
@@ -181,7 +180,7 @@ export const earlierWork: {
     year: '2024',
     filters: ['Web'],
     image: pintaCover,
-    href: person.links.behance,
+    href: 'https://www.behance.net/gallery/220843873/Redesign-Pinta-Webware-website',
   },
   {
     title: 'Stud Point UX audit',
@@ -189,7 +188,7 @@ export const earlierWork: {
     year: '2024',
     filters: ['UX audit', 'Web'],
     image: studPointCover,
-    href: person.links.behance,
+    href: 'https://www.behance.net/gallery/220033235/Recommendations-for-Improving-UXStud-Point',
   },
   {
     title: 'Hotmind',
@@ -197,7 +196,7 @@ export const earlierWork: {
     year: '2023–24',
     filters: ['B2B SaaS', 'Dashboards', 'Web'],
     image: hotmindCover,
-    href: person.links.behance,
+    href: 'https://www.behance.net/gallery/242173471/B2B-SaaS-for-Project-Execution-Financial-Tracking',
   },
   {
     title: 'Geekmaze online store',
@@ -205,7 +204,7 @@ export const earlierWork: {
     year: '2022',
     filters: ['E-commerce', 'Web'],
     image: geekmazeCover,
-    href: person.links.behance,
+    href: 'https://www.behance.net/gallery/191807097/GeekMaze-UIUX',
   },
 ];
 
