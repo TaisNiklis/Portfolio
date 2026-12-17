@@ -1,4 +1,5 @@
 // Site copy and lists in one place, so text edits never touch layout code.
+import type { ImageMetadata } from 'astro';
 import aiPlatformCover from '../assets/cases/ai-platform-cover.png';
 import providerPlatformCover from '../assets/cases/provider-platform-cover.png';
 import realEstateReferralCover from '../assets/cases/real-estate-referral-cover.png';
@@ -41,6 +42,11 @@ export const person = {
 // Empty = the card shows the portrait instead.
 export const introVideo = '';
 
+// Tags for the filter on the Work page, in the order the chips show. Each case lists its own in `filters`;
+// a chip shows only if at least one case (selected or earlier) has its tag.
+export const workFilters = ['AI', 'B2B SaaS', 'Mobile', 'Web', 'Landing page', 'HR tech', 'Real estate', 'Healthcare & beauty', 'E-commerce'] as const;
+export type WorkFilter = (typeof workFilters)[number];
+
 // Selected work. `slug` = a case page on this site; `href` = the case published elsewhere (Behance).
 // Cards show title, summary, tags and `card` (the card visual); `cover` is the wide image on the case page.
 export const work = [
@@ -49,6 +55,7 @@ export const work = [
     title: 'AI-powered B2B advertising platform',
     summary: 'Users saw separate tools, not a product. I rebuilt the platform around one Project, a guided campaign flow and an AI assistant inside the work.',
     tags: ['Product design lead', 'AI', 'AdTech', 'Web'],
+    filters: ['AI', 'B2B SaaS', 'Web'],
     // Cover from Figma (Case · AI ad platform); cards without one show an interface fragment
     cover: aiPlatformCover,
     card: aiPlatformCard,
@@ -71,6 +78,7 @@ export const work = [
     title: 'One B2B platform from freelancer to clinic',
     summary: 'An inconsistent B2B platform for freelancers, salons and clinics. We audited it, and I redesigned it into one clear system that fits each business type.',
     tags: ['Product designer', 'B2B SaaS', 'Beauty & healthcare', 'Web'],
+    filters: ['B2B SaaS', 'Healthcare & beauty', 'Web'],
     cover: providerPlatformCover,
     card: providerPlatformCard,
     facts: ['Product designer', 'B2B SaaS · Beauty & healthcare', 'Web', '2026'],
@@ -91,6 +99,7 @@ export const work = [
     title: 'Real Estate Referral Platform',
     summary: 'One property lead passes through tipsters, managers and brokers. I defined the roles, statuses and verification, then designed the app for mobile, tablet and web.',
     tags: ['Product designer', 'Real estate', 'Referrals', 'Mobile & web'],
+    filters: ['Real estate', 'Mobile', 'Web'],
     cover: realEstateReferralCover,
     card: realEstateReferralCard,
     facts: ['Product designer', 'Real estate · Referrals', 'Mobile & web', '2026'],
@@ -112,6 +121,7 @@ export const work = [
     title: 'Complex HR Management Platform',
     summary: 'An HR platform for remote teams had a partly working prototype. As acting design lead, I turned it into one product for timesheets, payments and documents. The client accepted it with no revisions.',
     tags: ['Product designer', 'HR tech', 'Web'],
+    filters: ['B2B SaaS', 'HR tech', 'Web'],
     cover: hrPlatformCover,
     card: hrPlatformCard,
     facts: ['Product designer', 'HR · Talent operations', 'Web', '2026'],
@@ -130,6 +140,17 @@ export const work = [
   },
 ] as const;
 
+
+// Earlier work: older cases published on Behance, shown under Selected work on the Work page.
+// `image` is a cover in src/assets/cases/earlier/ (4:3 works best); `href` opens the Behance case.
+export const earlierWork: {
+  title: string;
+  summary: string;
+  year: string;
+  filters: WorkFilter[];
+  image: ImageMetadata;
+  href: string;
+}[] = [];
 
 // Playground board. x / y are px on the 1440 × 1203 Figma section (Home — Desktop, Section · Playground),
 // r is the tilt in degrees. `href` opens the project; `skills` opens the skills pop-up instead.
