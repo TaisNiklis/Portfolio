@@ -35,5 +35,11 @@ The tag chips on the Work page come from `workFilters`; give every case (selecte
 
 ## Deploy
 
-Every push to `main` builds and publishes the site with `.github/workflows/deploy.yml`.
+Two versions of the site, built from two branches by `.github/workflows/deploy.yml`:
+
+- `main` → https://taisniklis.github.io/Portfolio/: the live site everyone sees.
+- `preview` → https://taisniklis.github.io/Portfolio/preview/: the test version, hidden from search engines and
+  marked with a "Preview" badge. A push to `preview` publishes it in about two minutes (through `preview.yml`).
+
+Try changes on `preview`; when they look right, merge them into `main`.
 One-time setup: repo **Settings → Pages → Source: GitHub Actions**.

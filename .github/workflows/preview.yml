@@ -1,0 +1,19 @@
+name: Deploy the preview
+
+# A push to `preview` rebuilds the site with deploy.yml, run on main
+# (Pages only takes deployments from main). The test version appears at
+# https://taisniklis.github.io/Portfolio/preview/ in about two minutes.
+on:
+  push:
+    branches: [preview]
+
+permissions:
+  actions: write
+
+jobs:
+  start-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - run: gh workflow run deploy.yml --ref main --repo "$GITHUB_REPOSITORY"
+        env:
+          GH_TOKEN: ${{ github.token }}
