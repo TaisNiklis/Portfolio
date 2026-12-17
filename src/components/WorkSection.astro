@@ -1,15 +1,22 @@
 ---
 import { Image } from 'astro:assets';
 import ArrowUpRight from './ArrowUpRight.astro';
-import { work } from '../data/site';
+import { work, earlierWork, workFilters } from '../data/site';
 
 interface Props {
   /** h1 on the Work page, h2 on the home page */
   as?: 'h1' | 'h2';
   /** show the link to the Work page */
   more?: boolean;
+  /** the Work page: tag filter on top and Earlier work (Behance) under Selected work */
+  filterable?: boolean;
 }
-const { as: H = 'h2', more = false } = Astro.props;
+const { as: H = 'h2', more = false, filterable = false } = Astro.props;
+// Chips only for tags that at least one shown case has.
+const used = new Set<string>([...work, ...(filterable ? earlierWork : [])].flatMap((w) => [...w.filters]));
+const chips = workFilters.filter((f) => used.has(f));
+const slugOf = (f: string) => f.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const dataFilters = (fs: readonly string[]) => fs.map(slugOf).join(' ');
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 
@@ -26,12 +33,21 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       <p class="lead">B2B SaaS and AI products, from discovery to developer handoff.</p>
     </div>
   </div>
-  <ol class="timeline">
+  {filterable && chips.length > 1 && (
+    <div class="filters" role="group" aria-label="Filter work by tag" data-filters-bar data-reveal>
+      <button type="button" class="chip" aria-pressed="true" data-filter="all">All</button>
+      {chips.map((f) => (
+        <button type="button" class="chip" aria-pressed="false" data-filter={slugOf(f)}>{f}</button>
+      ))}
+      <p class="filters-empty" data-filters-empty hidden>No cases with this tag yet.</p>
+    </div>
+  )}
+  <ol class="timeline" data-filter-list>
     {work.map((w, i) => {
       const href = 'slug' in w && w.slug ? `${base}/work/${w.slug}/` : 'href' in w ? w.href : null;
       const Tag = href ? 'a' : 'div';
       return (
-        <li class="item" style={`--i:${i}`} data-stack>
+        <li class="item" style={`--i:${i}`} data-stack data-tags={dataFilters(w.filters)}>
           <Tag class="item-body" href={href ?? undefined}>
             <div class="info">
               <h3 class="item-title">{w.title}</h3>
@@ -64,9 +80,217 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       );
     })}
   </ol>
+  {filterable && earlierWork.length > 0 && (
+    <section class="earlier" aria-labelledby="earlier-title" data-earlier>
+      <div class="earlier-head">
+        <h2 id="earlier-title" class="earlier-title">Earlier work</h2>
+        <p class="earlier-sub">Older cases, published on Behance.</p>
+      </div>
+      <ul class="earlier-grid" data-filter-list>
+        {earlierWork.map((w) => (
+          <li data-tags={dataFilters(w.filters)}>
+            <a class="ew" href={w.href} target="_blank" rel="noopener">
+              <div class="ew-img">
+                <Image src={w.image} alt={`${w.title}: cover`} quality={90} widths={[440, 660, 880, 1320]} sizes="(max-width: 760px) 92vw, (max-width: 1100px) 46vw, 440px" loading="lazy" />
+              </div>
+              <div class="ew-text">
+                <h3 class="ew-title">{w.title}</h3>
+                <p class="ew-sum">{w.summary}</p>
+                <p class="ew-meta">
+                  <span>{w.year} · {w.filters.join(' · ')}</span>
+                  <span class="ew-go">Behance <ArrowUpRight /></span>
+                </p>
+              </div>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
 </section>
 
+<script>
+  // Work page tag filter: one tag at a time; the choice is kept in ?tag= so a filtered link can be shared.
+  const bar = document.querySelector<HTMLElement>('[data-filters-bar]');
+  if (bar) {
+    const chips = [...bar.querySelectorAll<HTMLButtonElement>('[data-filter]')];
+    const lists = [...document.querySelectorAll<HTMLElement>('[data-filter-list]')];
+    const earlier = document.querySelector<HTMLElement>('[data-earlier]');
+    const empty = bar.querySelector<HTMLElement>('[data-filters-empty]');
+    const apply = (tag: string, push: boolean) => {
+      if (!chips.some((c) => c.dataset.filter === tag)) tag = 'all';
+      chips.forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.filter === tag)));
+      let shown = 0;
+      for (const list of lists) {
+        let n = 0;
+        for (const li of list.querySelectorAll<HTMLElement>(':scope > [data-tags]')) {
+          const on = tag === 'all' || li.dataset.tags!.split(' ').includes(tag);
+          li.hidden = !on;
+          // Sticky stack offsets follow the visible cards only.
+          if (on) li.style.setProperty('--i', String(n++));
+        }
+        list.hidden = n === 0;
+        shown += n;
+      }
+      if (earlier) earlier.hidden = !earlier.querySelector('li:not([hidden])');
+      if (empty) empty.hidden = shown > 0;
+      if (push) {
+        const url = new URL(location.href);
+        if (tag === 'all') url.searchParams.delete('tag');
+        else url.searchParams.set('tag', tag);
+        history.replaceState(null, '', url);
+      }
+      window.dispatchEvent(new Event('scroll'));
+    };
+    chips.forEach((c) => c.addEventListener('click', () => apply(c.dataset.filter!, true)));
+    apply(new URLSearchParams(location.search).get('tag') ?? 'all', false);
+  }
+</script>
+
 <style>
+  /* Tag filter (Work page) */
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: clamp(24px, 3vw, 40px);
+  }
+  .chip {
+    appearance: none;
+    border: 1px solid var(--surface-2);
+    background: var(--bg);
+    color: var(--ink);
+    font: inherit;
+    font-size: var(--step-small);
+    font-weight: 600;
+    line-height: 1.4;
+    padding: 8px 16px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+  }
+  .chip:hover {
+    border-color: var(--ink);
+  }
+  .chip[aria-pressed='true'] {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--bg);
+  }
+  .filters-empty {
+    flex-basis: 100%;
+    margin: 16px 0 0;
+    color: var(--muted);
+  }
+  .item[hidden],
+  .earlier [hidden],
+  .earlier[hidden],
+  .timeline[hidden] {
+    display: none;
+  }
+
+  /* Earlier work: Behance cases in a lighter grid */
+  .earlier {
+    margin-top: clamp(80px, 9vw, 144px);
+  }
+  /* The filter hid every selected case: Earlier work moves up under the chips */
+  .timeline[hidden] + .earlier {
+    margin-top: 0;
+  }
+  .earlier-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px 24px;
+    margin-bottom: clamp(24px, 3vw, 40px);
+  }
+  .earlier-title {
+    margin: 0;
+    font-size: var(--step-sub);
+    font-weight: 600;
+    letter-spacing: -0.04em;
+    line-height: 1.05;
+  }
+  .earlier-sub {
+    margin: 0;
+    color: var(--muted);
+  }
+  .earlier-grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(24px, 3vw, 40px) clamp(16px, 2vw, 24px);
+  }
+  .ew {
+    display: grid;
+    gap: 16px;
+    text-decoration: none;
+  }
+  .ew-img {
+    aspect-ratio: 16 / 9;
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: var(--surface);
+  }
+  .ew-img :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: scale 0.6s var(--ease);
+  }
+  .ew:hover .ew-img :global(img) {
+    scale: 1.03;
+  }
+  .ew-text {
+    display: grid;
+    gap: 6px;
+  }
+  .ew-title {
+    margin: 0;
+    font-size: var(--step-lead);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+  }
+  .ew-sum {
+    margin: 0;
+    color: var(--muted);
+  }
+  .ew-meta {
+    margin: 4px 0 0;
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    font-size: var(--step-small);
+    font-weight: 600;
+    color: var(--muted);
+  }
+  .ew-go {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--accent);
+    white-space: nowrap;
+  }
+  .ew-go :global(.arrow-up-right) {
+    width: 0.9em;
+    height: 0.9em;
+  }
+  @media (max-width: 1100px) {
+    .earlier-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 760px) {
+    .earlier-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
   /* Work cards stack: each card sticks under the header and the next one slides over it.
      Every card has the same height, so the stack lines up while scrolling. */
   .timeline {
