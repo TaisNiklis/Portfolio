@@ -16,6 +16,13 @@ import aiPlatformCard from '../assets/cases/cards/ai.png';
 import providerPlatformCard from '../assets/cases/cards/beauty.png';
 import realEstateReferralCard from '../assets/cases/cards/realestate.png';
 import hrPlatformCard from '../assets/cases/cards/hr.png';
+// Earlier work covers, exported from the Behance presentations in Figma
+import aiDashboardCover from '../assets/cases/earlier/aidash.jpg';
+import healthTrackerCover from '../assets/cases/earlier/health.jpg';
+import pintaCover from '../assets/cases/earlier/pinta.jpg';
+import studPointCover from '../assets/cases/earlier/studpoint.jpg';
+import hotmindCover from '../assets/cases/earlier/hotmind.jpg';
+import geekmazeCover from '../assets/cases/earlier/geekmaze.jpg';
 
 // Base path of the site ('/Portfolio'), so links to its own pages work wherever they are used.
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
@@ -44,7 +51,7 @@ export const introVideo = '';
 
 // Tags for the filter on the Work page, in the order the chips show. Each case lists its own in `filters`;
 // a chip shows only if at least one case (selected or earlier) has its tag.
-export const workFilters = ['AI', 'B2B SaaS', 'Mobile', 'Web', 'Landing page', 'HR tech', 'Real estate', 'Healthcare & beauty', 'E-commerce'] as const;
+export const workFilters = ['AI', 'B2B SaaS', 'Mobile', 'Web', 'Dashboards', 'UX audit', 'E-commerce', 'HR tech', 'Real estate', 'Health & beauty'] as const;
 export type WorkFilter = (typeof workFilters)[number];
 
 // Selected work. `slug` = a case page on this site; `href` = the case published elsewhere (Behance).
@@ -55,7 +62,7 @@ export const work = [
     title: 'AI-powered B2B advertising platform',
     summary: 'Users saw separate tools, not a product. I rebuilt the platform around one Project, a guided campaign flow and an AI assistant inside the work.',
     tags: ['Product design lead', 'AI', 'AdTech', 'Web'],
-    filters: ['AI', 'B2B SaaS', 'Web'],
+    filters: ['AI', 'B2B SaaS', 'Dashboards', 'Web'],
     // Cover from Figma (Case · AI ad platform); cards without one show an interface fragment
     cover: aiPlatformCover,
     card: aiPlatformCard,
@@ -78,7 +85,7 @@ export const work = [
     title: 'One B2B platform from freelancer to clinic',
     summary: 'An inconsistent B2B platform for freelancers, salons and clinics. We audited it, and I redesigned it into one clear system that fits each business type.',
     tags: ['Product designer', 'B2B SaaS', 'Beauty & healthcare', 'Web'],
-    filters: ['B2B SaaS', 'Healthcare & beauty', 'Web'],
+    filters: ['B2B SaaS', 'Health & beauty', 'Web'],
     cover: providerPlatformCover,
     card: providerPlatformCard,
     facts: ['Product designer', 'B2B SaaS · Beauty & healthcare', 'Web', '2026'],
@@ -142,7 +149,8 @@ export const work = [
 
 
 // Earlier work: older cases published on Behance, shown under Selected work on the Work page.
-// `image` is a cover in src/assets/cases/earlier/ (4:3 works best); `href` opens the Behance case.
+// `image` is a 16:9 cover in src/assets/cases/earlier/; `href` opens the case on Behance.
+// TODO: until each case's own Behance link is added, the cards open the Behance profile.
 export const earlierWork: {
   title: string;
   summary: string;
@@ -150,7 +158,56 @@ export const earlierWork: {
   filters: WorkFilter[];
   image: ImageMetadata;
   href: string;
-}[] = [];
+}[] = [
+  {
+    title: 'AI Impact Dashboard',
+    summary: 'A one-day design challenge: a dashboard that shows how AI changes sales, costs and customer satisfaction. From research to UI in 15 hours.',
+    year: '2025',
+    filters: ['AI', 'Dashboards', 'Web'],
+    image: aiDashboardCover,
+    href: person.links.behance,
+  },
+  {
+    title: 'Health Tracker Mobile App',
+    summary: 'An iOS and Android app that tracks sleep, mood, activity and food, with an AI assistant for daily tips and reminders.',
+    year: '2025',
+    filters: ['AI', 'Mobile', 'Health & beauty'],
+    image: healthTrackerCover,
+    href: person.links.behance,
+  },
+  {
+    title: 'Pinta Webware website redesign',
+    summary: 'A new website for an IT company: competitor research, a clear structure for services and industries, a UI kit, 3D animations and responsive layouts.',
+    year: '2024',
+    filters: ['Web'],
+    image: pintaCover,
+    href: person.links.behance,
+  },
+  {
+    title: 'Stud Point UX audit',
+    summary: 'I led a team UX audit of a platform for students: interviews, usability tests and a new navigation for jobs, events and articles.',
+    year: '2024',
+    filters: ['UX audit', 'Web'],
+    image: studPointCover,
+    href: person.links.behance,
+  },
+  {
+    title: 'Hotmind',
+    summary: 'B2B SaaS for project execution and financial tracking: three roles with their own dashboards, and a desktop time tracker linked to the web platform.',
+    year: '2023–24',
+    filters: ['B2B SaaS', 'Dashboards', 'Web'],
+    image: hotmindCover,
+    href: person.links.behance,
+  },
+  {
+    title: 'Geekmaze online store',
+    summary: 'An online store for a small chain of geek shops that sold through Instagram: information architecture, a refreshed brand, a UI kit and gift sets.',
+    year: '2022',
+    filters: ['E-commerce', 'Web'],
+    image: geekmazeCover,
+    href: person.links.behance,
+  },
+];
 
 // Playground board. x / y are px on the 1440 × 1203 Figma section (Home — Desktop, Section · Playground),
 // r is the tilt in degrees. `href` opens the project; `skills` opens the skills pop-up instead.
