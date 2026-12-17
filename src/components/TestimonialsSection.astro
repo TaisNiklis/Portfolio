@@ -32,7 +32,7 @@ const initials = (name: string) =>
         <figure
           class:list={['voice', `voice-${t.kind}`, `v-${t.tone}`, { 'has-full': 'full' in t }]}
           style={`--x:${t.x}%;--y:${t.y}px;--w:${t.w}px;--r:${t.r}deg;--i:${i}`}
-          tabindex={'full' in t ? 0 : undefined}
+          tabindex="0"
           data-reveal
         >
           {t.kind === 'message' ? (
@@ -135,7 +135,8 @@ const initials = (name: string) =>
   /* Desktop: quotes pinned around the portrait like notes on a wall */
   .board {
     position: relative;
-    height: 880px;
+    /* fits the portrait and the folded cards; unfolded ones may hang below */
+    height: 730px;
   }
   /* Cut-out portrait standing in the middle of the board */
   .me {
@@ -172,6 +173,25 @@ const initials = (name: string) =>
   }
   .voice blockquote {
     margin: 0;
+  }
+  /* Messages show 4 lines; hover, focus or a tap unfolds the whole text */
+  .voice-message blockquote {
+    max-height: calc(4 * 1.5em);
+    line-height: 1.5;
+    overflow: hidden;
+    mask-image: linear-gradient(180deg, #000 60%, transparent);
+    transition:
+      max-height 0.45s var(--ease),
+      mask-image 0.45s var(--ease);
+  }
+  .voice-message:hover blockquote,
+  .voice-message:focus-within blockquote {
+    max-height: 40em;
+    mask-image: linear-gradient(180deg, #000 100%, transparent);
+  }
+  .voice-message:focus-within {
+    rotate: 0deg;
+    z-index: 10;
   }
   .voice:focus-visible {
     outline: 3px solid var(--accent);
