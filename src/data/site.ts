@@ -23,6 +23,16 @@ import pintaCover from '../assets/cases/earlier/pinta.jpg';
 import studPointCover from '../assets/cases/earlier/studpoint.jpg';
 import hotmindCover from '../assets/cases/earlier/hotmind.jpg';
 import geekmazeCover from '../assets/cases/earlier/geekmaze.jpg';
+// Dribbble shots for the gallery at the bottom of the Work page (1200 × 900)
+import shotOpenGameCases from '../assets/dribbble/open-game-cases.jpg';
+import shotPetSocialNetwork from '../assets/dribbble/pet-social-network.jpg';
+import shotTaskManagerDashboard from '../assets/dribbble/task-manager-dashboard.jpg';
+import shotBankApp from '../assets/dribbble/bank-app.jpg';
+import shotUpjobby from '../assets/dribbble/upjobby.jpg';
+import shotDiaryApp from '../assets/dribbble/diary-app.jpg';
+import shotSecludedIsland from '../assets/dribbble/secluded-island.jpg';
+import shotBitcoin from '../assets/dribbble/bitcoin.jpg';
+import shotAdidasSneakers from '../assets/dribbble/adidas-sneakers.jpg';
 
 // Base path of the site ('/Portfolio'), so links to its own pages work wherever they are used.
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
@@ -207,6 +217,20 @@ export const earlierWork: {
     href: 'https://www.behance.net/gallery/191807097/GeekMaze-UIUX',
   },
 ];
+
+// Dribbble gallery: an endless row of shots at the bottom of the Work page, newest first.
+const dribbbleShot = (path: string) => `https://dribbble.com/shots/${path}`;
+export const dribbbleShots = [
+  { title: 'Open game cases', image: shotOpenGameCases, href: dribbbleShot('26822842-Open-game-cases') },
+  { title: 'Social network for pets and their owners', image: shotPetSocialNetwork, href: dribbbleShot('23762394-Social-networks-for-pets-and-their-owners') },
+  { title: 'Task manager dashboard', image: shotTaskManagerDashboard, href: dribbbleShot('23735717--Task-manager-dashboar') },
+  { title: 'Bank mobile app', image: shotBankApp, href: dribbbleShot('23279868-Bank-mobile-app') },
+  { title: 'Upjobby', image: shotUpjobby, href: dribbbleShot('22701216-Upjobby') },
+  { title: 'Diary app', image: shotDiaryApp, href: dribbbleShot('17197216-Diary-app') },
+  { title: 'Secluded island', image: shotSecludedIsland, href: dribbbleShot('17086627-Secluded-island') },
+  { title: 'Bitcoin', image: shotBitcoin, href: dribbbleShot('17086516-Bitcoin') },
+  { title: 'Adidas sneakers', image: shotAdidasSneakers, href: dribbbleShot('17042200-Adidas-sneakers') },
+] as const;
 
 // Playground board. x / y are px on the 1440 × 1203 Figma section (Home — Desktop, Section · Playground),
 // r is the tilt in degrees. `href` opens the project; `skills` opens the skills pop-up instead.
