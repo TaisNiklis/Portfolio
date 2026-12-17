@@ -58,7 +58,9 @@ const initials = (name: string) =>
                   </button>
                 )}
               </figcaption>
-              <blockquote>{t.quote}</blockquote>
+              <blockquote>
+                {Array.isArray(t.quote) ? t.quote.map((para: string) => <p>{para}</p>) : t.quote}
+              </blockquote>
             </>
           ) : (
             <>
@@ -186,8 +188,14 @@ const initials = (name: string) =>
   }
   .voice-message:hover blockquote,
   .voice-message:focus-within blockquote {
-    max-height: 40em;
+    max-height: 60em;
     mask-image: linear-gradient(180deg, #000 100%, transparent);
+  }
+  .voice-message blockquote p {
+    margin: 0;
+  }
+  .voice-message blockquote p + p {
+    margin-top: 0.6em;
   }
   .voice-message:focus-within {
     rotate: 0deg;
