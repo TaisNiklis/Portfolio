@@ -12,6 +12,7 @@ import ihlasPhoto from '../assets/people/ihlas.jpg';
 import ruslanOriginal from '../assets/reviews/ruslan-original.png';
 import dianaOriginal from '../assets/reviews/diana-original.png';
 import ihlasOriginal from '../assets/reviews/ihlas-original.png';
+import ladaOriginal from '../assets/reviews/lada-original.png';
 import aiPlatformCard from '../assets/cases/cards/ai.png';
 import providerPlatformCard from '../assets/cases/cards/beauty.png';
 import realEstateReferralCard from '../assets/cases/cards/realestate.png';
@@ -270,13 +271,24 @@ export const experience = [
 
 // Kind words, laid out as in Figma (Section · Kind words). x is % of the board width, y is px; r is the CSS rotation.
 // `original` is a screenshot of the message as it was sent; it shows when you hover or tap the card.
-// Diana's note (Design Lead) is still a draft written for her to approve: swap in her own words once she replies, and drop `draft`.
+// A note shows a short `quote`; hover or focus unfolds it to the whole review in `full` (one string per paragraph).
+// Clicking a card with an `original` opens that screenshot full screen.
 // kind: 'message' = a chat or LinkedIn-style card, 'note' = a sticky note.
 export const testimonials = [
   { kind: 'message', tone: 'blue', name: 'Ruslan Haidamashko', meta: 'CEO, Pinta Webware · Telegram', avatar: ruslanPhoto, original: ruslanOriginal, originalLang: 'Ukrainian', quote: 'Taisiia and I have known each other for about five years. She worked as a designer on our team, and during that time we collaborated on Teraz Platform, DentArt, AdSee, Hotmind, and MySiteBoost. I appreciated that I could always just talk to her about a task, find a solution together, and refine the design. I would gladly work with her again.', x: 0, y: 22, w: 500, r: -2.5 },
-  { kind: 'note', tone: 'amber', name: 'Diana', meta: 'Design Lead, ANODA', quote: 'I could hand Taisiia the most tangled project and stop worrying about it.', draft: true, x: 0, y: 309, w: 290, r: -4 },
-  { kind: 'message', tone: 'ink', name: 'Karyna Yeremeieva', meta: 'HR Manager, ANODA · LinkedIn', avatar: karinaPhoto, quote: 'I had the pleasure of working with Taisia at ANODA, where I was the HR manager. Taisia is a designer with a really strong sense of UX: her interfaces are clear, logical and built around how people actually use the product. From the HR side, I valued how easy she is to work with. She communicates openly, takes feedback calmly and is a reliable teammate. I’m happy to recommend Taisia to any team looking for a thoughtful designer with strong UX skills.', x: 12.06, y: 454, w: 480, r: 2.5 },
+  {
+    kind: 'note', tone: 'amber', name: 'Lada Kobyk', meta: 'Product Designer, ANODA · LinkedIn', original: ladaOriginal,
+    quote: 'I learned a lot just by watching how she works!',
+    full: [
+      'I had the pleasure of working with Taisiia at ANODA, and it was a really great experience.',
+      'Taisiia is a strong Product Designer who always focuses on making interfaces easier and more convenient for users. She pays close attention to every detail, which is so important in product design and she always delivers her work at the highest level.',
+      'She gives clear, constructive feedback and often suggests new ideas to improve the product. Thanks to this, working with her is easy and comfortable, and the results she delivers for clients are excellent.',
+      'On every project she was very professional, and I truly admired her design skills. I learned a lot just by watching how she works!',
+    ],
+    x: 7, y: 309, w: 290, r: -4,
+  },
+  { kind: 'message', tone: 'ink', name: 'Karyna Yeremeieva', meta: 'HR Manager, ANODA · LinkedIn', avatar: karinaPhoto, quote: 'I had the pleasure of working with Taisia at ANODA, where I was the HR manager. Taisia is a designer with a really strong sense of UX: her interfaces are clear, logical and built around how people actually use the product. From the HR side, I valued how easy she is to work with. She communicates openly, takes feedback calmly and is a reliable teammate. I’m happy to recommend Taisia to any team looking for a thoughtful designer with strong UX skills.', x: 12.06, y: 540, w: 480, r: 2.5 },
   { kind: 'message', tone: 'amber', name: 'Diana', meta: 'Client, freelance project · Telegram', avatar: dianaPhoto, original: dianaOriginal, originalLang: 'Ukrainian', quote: 'Working with you was a real pleasure! I especially value that you don’t start with the visuals but with planning: the product logic, user scenarios and user flows. You understand not only how a product should look, but how it should work and how developers will build it. […] Your ability to think independently, take initiative and look at the product more broadly than a designer is, in my experience, a rather rare quality.', x: 59.5, y: 0, w: 500, r: 2 },
-  { kind: 'message', tone: 'blue', name: 'Ihlas Ishankulyiev', meta: 'Product Designer, ANODA · LinkedIn', avatar: ihlasPhoto, original: ihlasOriginal, quote: 'I really enjoyed working with Taisiia and having her as part of the team. She’s a skilled designer who combines a thoughtful approach to design with strong attention to detail. What I particularly appreciated about Taisiia was her ability to communicate ideas clearly, provide constructive feedback, and make collaboration feel effortless. She’s reliable, proactive, and genuinely cares about the quality of her work.', x: 46.95, y: 449, w: 470, r: -2 },
-  { kind: 'note', tone: 'paper', name: 'Mike', meta: 'Client, NDA Project', quote: 'We appreciate your flexibility with the changing requirements and working with us!', x: 79.7, y: 325, w: 280, r: 4 },
+  { kind: 'message', tone: 'blue', name: 'Ihlas Ishankulyiev', meta: 'Product Designer, ANODA · LinkedIn', avatar: ihlasPhoto, original: ihlasOriginal, quote: 'I really enjoyed working with Taisiia and having her as part of the team. She’s a skilled designer who combines a thoughtful approach to design with strong attention to detail. What I particularly appreciated about Taisiia was her ability to communicate ideas clearly, provide constructive feedback, and make collaboration feel effortless. She’s reliable, proactive, and genuinely cares about the quality of her work.', x: 45.6, y: 505, w: 470, r: -2 },
+  { kind: 'note', tone: 'paper', name: 'Mike', meta: 'Client, NDA Project', quote: 'We appreciate your flexibility with the changing requirements and working with us!', x: 64.5, y: 200, w: 280, r: 4 },
 ] as const;
