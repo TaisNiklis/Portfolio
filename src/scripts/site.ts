@@ -169,21 +169,3 @@ document.querySelectorAll<HTMLButtonElement>('[data-open-dialog]').forEach((btn)
   dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
 });
 
-// Kind words: a click, tap or Enter on a card with an original message shows the screenshot; a second one,
-// a click elsewhere or Escape closes it. Hover only brings the card to the front (CSS).
-const originals = document.querySelectorAll<HTMLElement>('.voice[data-original]');
-if (originals.length) {
-  const closeAll = (except?: HTMLElement) =>
-    originals.forEach((v) => { if (v !== except) v.classList.remove('is-open'); });
-  originals.forEach((v) => {
-    const toggle = () => { closeAll(v); v.classList.toggle('is-open'); };
-    v.addEventListener('click', toggle);
-    v.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
-    });
-  });
-  document.addEventListener('click', (e) => {
-    if (!(e.target as Element).closest('.voice[data-original]')) closeAll();
-  });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeAll(); });
-}

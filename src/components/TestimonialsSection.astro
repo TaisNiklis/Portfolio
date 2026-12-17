@@ -1,9 +1,14 @@
 ---
-import { Image } from 'astro:assets';
+import { Image, getImage } from 'astro:assets';
 import cutout from '../assets/photos/cutout.png';
 import { testimonials } from '../data/site';
 
 const items = testimonials;
+// Original messages open full screen, at their own size (they are small screenshots), so they stay sharp.
+const originals = await Promise.all(
+  items.map((t) => ('original' in t && t.original ? getImage({ src: t.original, format: 'png' }) : null)),
+);
+const eye = '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 8S4 3.5 8 3.5 14.5 8 14.5 8 12 12.5 8 12.5 1.5 8 1.5 8Z" fill="none" stroke="currentColor" stroke-width="1.4" /><circle cx="8" cy="8" r="2" fill="currentColor" /></svg>';
 const initials = (name: string) =>
   name
     .split(' ')
@@ -25,10 +30,9 @@ const initials = (name: string) =>
       </div>
       {items.map((t, i) => (
         <figure
-          class:list={['voice', `voice-${t.kind}`, `v-${t.tone}`, { draft: 'placeholder' in t && t.placeholder }]}
+          class:list={['voice', `voice-${t.kind}`, `v-${t.tone}`, { 'has-full': 'full' in t }]}
           style={`--x:${t.x}%;--y:${t.y}px;--w:${t.w}px;--r:${t.r}deg;--i:${i}`}
-          tabindex={'original' in t ? 0 : undefined}
-          data-original={'original' in t ? '' : undefined}
+          tabindex={'full' in t ? 0 : undefined}
           data-reveal
         >
           {t.kind === 'message' ? (
@@ -41,21 +45,20 @@ const initials = (name: string) =>
                 )}
                 <span class="name">{t.name}</span>
                 <span class="meta">{t.meta}</span>
-                {'original' in t && t.original && (
-                  <span class="orig-hint" title={`Click to see the original message${'originalLang' in t ? `, in ${t.originalLang}` : ''}`}>
-                    <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 8S4 3.5 8 3.5 14.5 8 14.5 8 12 12.5 8 12.5 1.5 8 1.5 8Z" fill="none" stroke="currentColor" stroke-width="1.4" /><circle cx="8" cy="8" r="2" fill="currentColor" /></svg>
+                {originals[i] && (
+                  <button
+                    type="button"
+                    class="orig-hint"
+                    data-original-src={originals[i]!.src}
+                    data-original-alt={`The original message from ${t.name}${'originalLang' in t ? `, in ${t.originalLang}` : ''}`}
+                    aria-label={`See the original message from ${t.name}`}
+                  >
+                    <Fragment set:html={eye} />
                     Original
-                  </span>
+                  </button>
                 )}
               </figcaption>
               <blockquote>{t.quote}</blockquote>
-              {'original' in t && t.original && (
-                <>
-                  <span class="original">
-                    <Image src={t.original} alt={`The original message from ${t.name}`} widths={[480, 960]} sizes="480px" />
-                  </span>
-                </>
-              )}
             </>
           ) : (
             <>
@@ -63,13 +66,55 @@ const initials = (name: string) =>
               <figcaption class="who-note">
                 {t.name}, {t.meta}
               </figcaption>
+              {'full' in t && (
+                <div class="note-full">
+                  {t.full.map((para) => <p>{para}</p>)}
+                  <p class="note-foot">
+                    <span class="who-note">{t.name}, {t.meta}</span>
+                    {originals[i] && (
+                      <button
+                        type="button"
+                        class="orig-hint"
+                        data-original-src={originals[i]!.src}
+                        data-original-alt={`The original review from ${t.name}`}
+                        aria-label={`See the original review from ${t.name}`}
+                      >
+                        <Fragment set:html={eye} />
+                        Original
+                      </button>
+                    )}
+                  </p>
+                </div>
+              )}
             </>
           )}
         </figure>
       ))}
     </div>
+    <dialog class="lightbox" aria-label="Original message">
+      <button type="button" class="lightbox-close" aria-label="Close">×</button>
+      <img alt="" />
+    </dialog>
   </section>
 )}
+
+<script>
+  // Kind words: "Original" opens the screenshot of the message full screen.
+  // A click anywhere, the × or Escape closes it.
+  const box = document.querySelector<HTMLDialogElement>('.lightbox');
+  if (box) {
+    const img = box.querySelector('img')!;
+    document.querySelectorAll<HTMLButtonElement>('[data-original-src]').forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        img.src = btn.dataset.originalSrc!;
+        img.alt = btn.dataset.originalAlt ?? '';
+        box.showModal();
+      });
+    });
+    box.addEventListener('click', () => box.close());
+  }
+</script>
 
 <style>
   .voices-head {
@@ -132,8 +177,13 @@ const initials = (name: string) =>
     outline: 3px solid var(--accent);
     outline-offset: 4px;
   }
-  /* "Original" badge in the card header, top right */
+  /* "Original" button in the card header, top right: opens the screenshot full screen */
   .orig-hint {
+    appearance: none;
+    border: 0;
+    font: inherit;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
     grid-column: 3;
     grid-row: 1 / span 2;
     align-self: start;
@@ -147,42 +197,115 @@ const initials = (name: string) =>
     font-size: var(--step-small);
     white-space: nowrap;
   }
-  .original {
+  .orig-hint:hover {
+    background: var(--ink);
+    color: var(--bg);
+  }
+
+  /* A note unfolds into the whole review on hover or focus */
+  .note-full {
     position: absolute;
-    left: 50%;
-    top: 50%;
-    width: min(480px, 92vw);
-    translate: -50% -50%;
-    scale: 0.96;
+    left: 0;
+    top: 0;
+    width: max(100%, 460px);
+    min-height: 100%;
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    background: inherit;
+    text-align: left;
+    font-size: var(--step-small);
+    font-weight: 500;
+    line-height: 1.5;
+    box-shadow: 0 18px 48px rgb(14 12 21 / 0.16); /* taste-skill-ignore: unfolded note */
+    transform-origin: 0 0;
+    scale: 0.6;
     opacity: 0;
     visibility: hidden;
-    pointer-events: none;
-    border-radius: 14px;
-    overflow: hidden;
-    box-shadow: 0 24px 64px rgb(14 12 21 / 0.28); /* taste-skill-ignore: lifted screenshot */
     transition:
-      opacity 0.25s var(--ease),
-      scale 0.25s var(--ease),
-      visibility 0s linear 0.25s;
+      opacity 0.3s var(--ease),
+      scale 0.3s var(--ease),
+      visibility 0s linear 0.3s;
   }
-  .original :global(img) {
-    display: block;
-    width: 100%;
-    height: auto;
+  .note-full p {
+    margin: 0;
   }
-  /* The original message: a screenshot shown after a click or tap on the card; a second one closes it (site.ts). */
-  .voice.is-open .original {
-    opacity: 1;
+  .note-foot {
+    margin-top: auto !important;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .note-foot .orig-hint {
+    background: rgb(255 255 255 / 0.6);
+    color: var(--ink);
+  }
+  .note-foot .orig-hint:hover {
+    background: var(--ink);
+    color: var(--bg);
+  }
+  .has-full:hover .note-full,
+  .has-full:focus-within .note-full {
     scale: 1;
+    opacity: 1;
     visibility: visible;
     transition:
-      opacity 0.25s var(--ease),
-      scale 0.25s var(--ease);
+      opacity 0.3s var(--ease),
+      scale 0.3s var(--ease);
   }
-  .voice.is-open {
-    z-index: 11;
+  .has-full {
+    cursor: default;
   }
-  .voice[data-original] {
+  .has-full:focus-within {
+    rotate: 0deg;
+    z-index: 10;
+  }
+
+  /* The original message, full screen */
+  .lightbox {
+    max-width: none;
+    max-height: none;
+    width: 100vw;
+    height: 100dvh;
+    margin: 0;
+    padding: clamp(16px, 4vw, 56px);
+    border: 0;
+    background: transparent;
+    cursor: zoom-out;
+  }
+  .lightbox[open] {
+    display: grid;
+    place-items: center;
+  }
+  .lightbox::backdrop {
+    background: rgb(14 12 21 / 0.92);
+    backdrop-filter: blur(6px);
+  }
+  .lightbox img {
+    /* Screenshots are small: up to twice their size, never past the screen */
+    width: auto;
+    max-width: min(100%, 1200px);
+    max-height: calc(100dvh - 2 * clamp(16px, 4vw, 56px));
+    min-width: min(100%, 720px);
+    object-fit: contain;
+    border-radius: 14px;
+    box-shadow: 0 24px 64px rgb(0 0 0 / 0.4); /* taste-skill-ignore: lifted screenshot */
+  }
+  .lightbox-close {
+    position: fixed;
+    top: 16px;
+    right: 16px;
+    width: 48px;
+    height: 48px;
+    border: 0;
+    border-radius: 50%;
+    background: var(--bg);
+    color: var(--ink);
+    font: inherit;
+    font-size: 28px;
+    line-height: 1;
     cursor: pointer;
   }
   .voice-message {
@@ -251,9 +374,6 @@ const initials = (name: string) =>
     font-weight: 400;
     color: var(--muted);
   }
-  .draft blockquote {
-    font-style: italic;
-  }
 
   @media (max-width: 1000px) {
     .board {
@@ -275,6 +395,10 @@ const initials = (name: string) =>
     }
     .voice-note {
       aspect-ratio: auto;
+    }
+    /* On narrow screens the note unfolds downward, within its own width */
+    .note-full {
+      width: 100%;
     }
   }
   @media (max-width: 760px) {
