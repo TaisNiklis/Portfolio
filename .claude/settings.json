@@ -1,0 +1,14 @@
+{
+  "extraKnownMarketplaces": {
+    "design-skills": {
+      "source": {
+        "source": "github",
+        "repo": "TaisNiklis/design-skills"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "portfolio@design-skills": true,
+    "ux-mapping@design-skills": true
+  }
+}

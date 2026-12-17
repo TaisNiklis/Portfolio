@@ -19,7 +19,8 @@ npm run build    # static site in dist/
 - `src/pages/cv.astro`: the CV page (`/cv/`), with its print (A4) styles; `scripts/cv-pdf.mjs` renders it to
   `cv/Taisiia-Silkina-CV.pdf` on deploy, with clickable links. Locally: `npm run build && npm run cv:pdf`
 - `src/assets/`: logo and portrait
-- `.claude/skills/case-study-writer/`: the Claude skill for writing case studies
+- `.claude/settings.json`: turns on the Claude skills from [design-skills](https://github.com/TaisNiklis/design-skills)
+  (`case-study-writer`, `ui-shots`, `user-flow`, `customer-journey-map`); edit the skills there, not here
 
 ## Add a case study
 
