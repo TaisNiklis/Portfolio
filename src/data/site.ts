@@ -51,7 +51,7 @@ export const person = {
     // The CV is a page of this site; its PDF is rendered from that page on deploy (scripts/cv-pdf.mjs).
     cv: `${base}/cv/`,
     cvPdf: `${base}/cv/Taisiia-Silkina-CV.pdf`,
-    skills: 'https://github.com/TaisNiklis/portfolio/tree/main/.claude/skills/case-study-writer',
+    skills: 'https://github.com/TaisNiklis/design-skills',
   },
 };
 
@@ -243,8 +243,8 @@ export const playground = [
   { title: 'SAM, a recovery app', image: 'recovery', text: 'Getting mobility back after surgery and injuries, one exercise at a time.', tone: 'none', x: 1009, y: 581, r: 1.5, href: 'https://www.figma.com/design/uAls9e7295HRdz5HinqNH3/SAM-app--Copy-?node-id=249-4775', cta: 'Figma' },
 ] as const;
 
-// Claude skills I wrote, shown in the Playground pop-up. Each lives in its own folder on GitHub.
-const skillsRepo = 'https://github.com/TaisNiklis/Portfolio/tree/main/.claude/skills';
+// Claude skills I wrote, shown in the Playground pop-up. They live in the design-skills repository on GitHub.
+const skillsRepo = 'https://github.com/TaisNiklis/design-skills/tree/main/plugins/portfolio/skills';
 export const skills = [
   {
     name: 'Case Study Writer',
