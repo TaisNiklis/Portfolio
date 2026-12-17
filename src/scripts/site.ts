@@ -64,8 +64,9 @@ if (stack.length > 1 && !reduce) {
   const update = () => {
     queued = false;
     stack.forEach((card, i) => {
-      const next = stack[i + 1];
-      if (!next) return;
+      // Cards hidden by the Work page filter take no part in the stack.
+      const next = card.hidden ? undefined : stack.slice(i + 1).find((n) => !n.hidden);
+      if (!next) { card.style.removeProperty('--s'); card.style.removeProperty('--b'); return; }
       const c = card.getBoundingClientRect(), n = next.getBoundingClientRect();
       const p = Math.min(Math.max((c.bottom - n.top) / c.height, 0), 1);
       card.style.setProperty('--s', (1 - p * 0.06).toFixed(3));

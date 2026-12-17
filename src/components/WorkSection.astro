@@ -1,5 +1,6 @@
 ---
 import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
 import ArrowUpRight from './ArrowUpRight.astro';
 import { work, earlierWork, workFilters } from '../data/site';
 
@@ -18,6 +19,33 @@ const chips = workFilters.filter((f) => used.has(f));
 const slugOf = (f: string) => f.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const dataFilters = (fs: readonly string[]) => fs.map(slugOf).join(' ');
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+// Selected and earlier cases share one card. Earlier ones open on Behance in a new tab.
+type Card = { title: string; summary: string; tags: readonly string[]; tagsLabel: string; filters: readonly string[]; image: ImageMetadata; alt: string; href: string | null; external: boolean };
+const selected: Card[] = work.map((w) => ({
+  title: w.title,
+  summary: w.summary,
+  tags: w.tags,
+  tagsLabel: 'Role, domain and platform',
+  filters: w.filters,
+  image: w.card,
+  alt: `${w.title}: key screens`,
+  href: 'slug' in w && w.slug ? `${base}/work/${w.slug}/` : 'href' in w ? (w.href as string) : null,
+  external: false,
+}));
+const earlier: Card[] = filterable
+  ? earlierWork.map((w) => ({
+      title: w.title,
+      summary: w.summary,
+      tags: [w.year, ...w.filters],
+      tagsLabel: 'Year, domain and platform',
+      filters: w.filters,
+      image: w.image,
+      alt: `${w.title}: cover`,
+      href: w.href,
+      external: true,
+    }))
+  : [];
 ---
 
 <section id="work" class="section wrap" aria-labelledby="work-title">
@@ -42,71 +70,65 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       <p class="filters-empty" data-filters-empty hidden>No cases with this tag yet.</p>
     </div>
   )}
-  <ol class="timeline" data-filter-list>
-    {work.map((w, i) => {
-      const href = 'slug' in w && w.slug ? `${base}/work/${w.slug}/` : 'href' in w ? w.href : null;
-      const Tag = href ? 'a' : 'div';
-      return (
-        <li class="item" style={`--i:${i}`} data-stack data-tags={dataFilters(w.filters)}>
-          <Tag class="item-body" href={href ?? undefined}>
-            <div class="info">
-              <h3 class="item-title">{w.title}</h3>
-              <p class="item-text">{w.summary}</p>
-              <ul class="tags" aria-label="Role, domain and platform">
-                {w.tags.map((t) => (
-                  <li>{t}</li>
-                ))}
-              </ul>
-              <p class="item-go">
-                {href ? (
-                  <span class="link-arrow">Read the case study <span aria-hidden="true">→</span></span>
-                ) : (
-                  <span class="soon">Case study in progress</span>
-                )}
-              </p>
-            </div>
-            <div class="visual">
-              <Image
-                src={w.card}
-                alt={`${w.title}: key screens`}
-                widths={[728, 1092, 1456, 2184]}
-                sizes="(max-width: 1000px) 92vw, 728px"
-                quality={90}
-                loading={i === 0 ? 'eager' : 'lazy'}
-              />
-            </div>
-          </Tag>
-        </li>
-      );
-    })}
-  </ol>
-  {filterable && earlierWork.length > 0 && (
-    <section class="earlier" aria-labelledby="earlier-title" data-earlier>
-      <div class="earlier-head">
-        <h2 id="earlier-title" class="earlier-title">Earlier work</h2>
-        <p class="earlier-sub">Older cases, published on Behance.</p>
-      </div>
-      <ul class="earlier-grid" data-filter-list>
-        {earlierWork.map((w) => (
-          <li data-tags={dataFilters(w.filters)}>
-            <a class="ew" href={w.href} target="_blank" rel="noopener">
-              <div class="ew-img">
-                <Image src={w.image} alt={`${w.title}: cover`} quality={90} widths={[440, 660, 880, 1320]} sizes="(max-width: 760px) 92vw, (max-width: 1100px) 46vw, 440px" loading="lazy" />
-              </div>
-              <div class="ew-text">
-                <h3 class="ew-title">{w.title}</h3>
-                <p class="ew-sum">{w.summary}</p>
-                <p class="ew-meta">
-                  <span>{w.year} · {w.filters.join(' · ')}</span>
-                  <span class="ew-go">Behance <ArrowUpRight /></span>
-                </p>
-              </div>
-            </a>
-          </li>
-        ))}
-      </ul>
-    </section>
-  )}
+  {[
+    { list: selected, earlier: false },
+    { list: earlier, earlier: true },
+  ].map(({ list, earlier: isEarlier }) => list.length > 0 && (
+    <Fragment>
+      {isEarlier && (
+        <div class="sec-head earlier-head" data-earlier-head>
+          <h2 id="earlier-title" class="h2">Earlier work</h2>
+          <div class="sec-sub">
+            <p class="lead">Older cases, published on Behance.</p>
+          </div>
+        </div>
+      )}
+      <ol class="timeline" data-filter-list aria-labelledby={isEarlier ? 'earlier-title' : undefined}>
+        {list.map((w, i) => {
+          const Tag = w.href ? 'a' : 'div';
+          return (
+            <li class="item" style={`--i:${i}`} data-stack data-tags={dataFilters(w.filters)}>
+              <Tag
+                class="item-body"
+                href={w.href ?? undefined}
+                target={w.external ? '_blank' : undefined}
+                rel={w.external ? 'noopener' : undefined}
+              >
+                <div class="info">
+                  <h3 class="item-title">{w.title}</h3>
+                  <p class="item-text">{w.summary}</p>
+                  <ul class="tags" aria-label={w.tagsLabel}>
+                    {w.tags.map((t) => (
+                      <li>{t}</li>
+                    ))}
+                  </ul>
+                  <p class="item-go">
+                    {!w.href ? (
+                      <span class="soon">Case study in progress</span>
+                    ) : w.external ? (
+                      <span class="link-arrow">View the case on Behance <span aria-hidden="true">↗</span></span>
+                    ) : (
+                      <span class="link-arrow">Read the case study <span aria-hidden="true">→</span></span>
+                    )}
+                  </p>
+                </div>
+                <div class:list={['visual', { 'visual-fit': isEarlier }]}>
+                  <Image
+                    src={w.image}
+                    alt={w.alt}
+                    widths={[728, 1092, 1456, 2184]}
+                    sizes="(max-width: 1000px) 92vw, 728px"
+                    quality={90}
+                    loading={!isEarlier && i === 0 ? 'eager' : 'lazy'}
+                  />
+                </div>
+              </Tag>
+            </li>
+          );
+        })}
+      </ol>
+    </Fragment>
+  ))}
 </section>
 
 <script>
@@ -115,7 +137,8 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   if (bar) {
     const chips = [...bar.querySelectorAll<HTMLButtonElement>('[data-filter]')];
     const lists = [...document.querySelectorAll<HTMLElement>('[data-filter-list]')];
-    const earlier = document.querySelector<HTMLElement>('[data-earlier]');
+    const earlierHead = document.querySelector<HTMLElement>('[data-earlier-head]');
+    const earlierList = earlierHead?.nextElementSibling as HTMLElement | null;
     const empty = bar.querySelector<HTMLElement>('[data-filters-empty]');
     const apply = (tag: string, push: boolean) => {
       if (!chips.some((c) => c.dataset.filter === tag)) tag = 'all';
@@ -132,7 +155,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         list.hidden = n === 0;
         shown += n;
       }
-      if (earlier) earlier.hidden = !earlier.querySelector('li:not([hidden])');
+      if (earlierHead && earlierList) earlierHead.hidden = earlierList.hidden;
       if (empty) empty.hidden = shown > 0;
       if (push) {
         const url = new URL(location.href);
@@ -183,112 +206,20 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     margin: 16px 0 0;
     color: var(--muted);
   }
-  .item[hidden],
-  .earlier [hidden],
-  .earlier[hidden],
   .timeline[hidden] {
     display: none;
   }
 
-  /* Earlier work: Behance cases in a lighter grid */
-  .earlier {
-    margin-top: clamp(80px, 9vw, 144px);
+  /* Earlier work: the same cards, under their own heading */
+  .earlier-head {
+    margin-top: clamp(112px, 12vw, 200px);
+  }
+  .earlier-head[hidden] {
+    display: none;
   }
   /* The filter hid every selected case: Earlier work moves up under the chips */
-  .timeline[hidden] + .earlier {
+  .timeline[hidden] + .earlier-head {
     margin-top: 0;
-  }
-  .earlier-head {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 8px 24px;
-    margin-bottom: clamp(24px, 3vw, 40px);
-  }
-  .earlier-title {
-    margin: 0;
-    font-size: var(--step-sub);
-    font-weight: 600;
-    letter-spacing: -0.04em;
-    line-height: 1.05;
-  }
-  .earlier-sub {
-    margin: 0;
-    color: var(--muted);
-  }
-  .earlier-grid {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: clamp(24px, 3vw, 40px) clamp(16px, 2vw, 24px);
-  }
-  .ew {
-    display: grid;
-    gap: 16px;
-    text-decoration: none;
-  }
-  .ew-img {
-    aspect-ratio: 16 / 9;
-    border-radius: var(--radius);
-    overflow: hidden;
-    background: var(--surface);
-  }
-  .ew-img :global(img) {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: scale 0.6s var(--ease);
-  }
-  .ew:hover .ew-img :global(img) {
-    scale: 1.03;
-  }
-  .ew-text {
-    display: grid;
-    gap: 6px;
-  }
-  .ew-title {
-    margin: 0;
-    font-size: var(--step-lead);
-    font-weight: 600;
-    letter-spacing: -0.03em;
-    line-height: 1.15;
-  }
-  .ew-sum {
-    margin: 0;
-    color: var(--muted);
-  }
-  .ew-meta {
-    margin: 4px 0 0;
-    display: flex;
-    justify-content: space-between;
-    gap: 16px;
-    font-size: var(--step-small);
-    font-weight: 600;
-    color: var(--muted);
-  }
-  .ew-go {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    color: var(--accent);
-    white-space: nowrap;
-  }
-  .ew-go :global(.arrow-up-right) {
-    width: 0.9em;
-    height: 0.9em;
-  }
-  @media (max-width: 1100px) {
-    .earlier-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
-  @media (max-width: 760px) {
-    .earlier-grid {
-      grid-template-columns: 1fr;
-    }
   }
 
   /* Work cards stack: each card sticks under the header and the next one slides over it.
@@ -379,6 +310,11 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     object-fit: cover;
     transition: scale 0.6s var(--ease);
   }
+  /* Earlier work covers are 16:9 Behance slides with text near the edges: show them whole */
+  .visual-fit {
+    align-self: center;
+    aspect-ratio: 16 / 9;
+  }
   .item-body:hover .visual :global(img) {
     scale: 1.03;
   }
@@ -392,6 +328,9 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     .visual {
       order: -1;
       aspect-ratio: 728 / 460;
+    }
+    .visual-fit {
+      aspect-ratio: 16 / 9;
     }
     .item-text {
       -webkit-line-clamp: unset;
