@@ -25,6 +25,8 @@ const nav = [
 // The current section of the site is marked in the navigation.
 const path = Astro.url.pathname.replace(/\/?$/, '/');
 const isCurrent = (href: string) => href.startsWith(base) && path.startsWith(href);
+// The test version of the site (branch `preview`): hidden from search engines and marked with a badge.
+const preview = import.meta.env.PUBLIC_PREVIEW === 'true';
 ---
 
 <!doctype html>
@@ -52,10 +54,12 @@ const isCurrent = (href: string) => href.startsWith(base) && path.startsWith(hre
     <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
     <link rel="icon" type="image/png" sizes="32x32" href={`${base}/favicon-32.png`} />
     <link rel="apple-touch-icon" href={`${base}/apple-touch-icon.png`} />
+    {preview && <meta name="robots" content="noindex, nofollow" />}
     <slot name="head" />
     <script is:inline>document.documentElement.classList.add('js');</script>
   </head>
   <body>
+    {preview && <p class="preview-badge">Preview · not the live site</p>}
     <a class="skip" href="#main">Skip to content</a>
     <header class="bar">
       <div class="wrap bar-inner">

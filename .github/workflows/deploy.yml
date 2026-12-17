@@ -1,5 +1,11 @@
 name: Deploy to GitHub Pages
 
+# One Pages site, two versions:
+#   main    -> https://taisniklis.github.io/Portfolio/          (the live site)
+#   preview -> https://taisniklis.github.io/Portfolio/preview/  (the test version, noindex)
+# It always runs on main, so Pages accepts the deployment; a push to `preview` starts it
+# through preview.yml. Each run builds both branches and publishes them together.
+
 on:
   push:
     branches: [main]
@@ -28,6 +34,21 @@ jobs:
       # The CV PDF is rendered from the built /cv/ page, so its links stay clickable
       - run: npx playwright install --with-deps --only-shell chromium
       - run: npm run cv:pdf
+      # The test version from the `preview` branch, if there is one, goes into dist/preview/
+      - name: Build the preview branch
+        run: |
+          if ! git ls-remote --exit-code --heads origin preview; then
+            echo "No preview branch: only the live site is published."
+            exit 0
+          fi
+          git fetch --depth=1 origin preview
+          git worktree add "$RUNNER_TEMP/preview" FETCH_HEAD
+          cd "$RUNNER_TEMP/preview"
+          npm ci
+          SITE_BASE=/Portfolio/preview PUBLIC_PREVIEW=true npm run build
+          SITE_BASE=/Portfolio/preview npm run cv:pdf || echo "CV PDF skipped for the preview"
+          rm -rf "$GITHUB_WORKSPACE/dist/preview"
+          cp -r dist "$GITHUB_WORKSPACE/dist/preview"
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
