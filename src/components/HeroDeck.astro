@@ -1,0 +1,460 @@
+---
+// First screen: the title sits on top; under it a pile of cards (case shots, the key numbers and the portrait)
+// drops in on load. Scrolling breaks the pile: the numbers and the portrait settle into a fan, the case shots fly out
+// to the sides. All cards share one size. Without JS or with reduced motion it is a plain fan of four cards.
+import { Image } from 'astro:assets';
+import heroAvatar from '../assets/photos/hero-avatar.jpg';
+import cardPhoto from '../assets/photos/card.jpg';
+import { person, experience, work } from '../data/site';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const firstYear = Math.min(...experience.map((e) => Number(e.years.slice(0, 4))));
+const years = new Date().getFullYear() - firstYear;
+const cases = work.filter((w) => 'slug' in w && w.slug && w.card).slice(0, 4);
+---
+
+<section class="deck" data-deck aria-labelledby="hero-title">
+  <div class="deck-stage" data-deck-stage>
+    <div class="deck-head wrap" data-deck-head>
+      <p class="hello">
+        Hi
+        <Image src={heroAvatar} alt="" width={160} height={160} class="hello-face" loading="eager" />
+        I’m {person.first}
+      </p>
+      <h1 id="hero-title" class="display" data-deck-title>
+        <span class="line"><span>Product designer</span></span>
+        <span class="line"><span>for B2B SaaS & AI</span></span>
+      </h1>
+      <p class="lead hero-sub">
+        I turn messy business logic into products people understand: roles, statuses and AI features.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#work">View work</a>
+        <a class="btn btn-quiet" href={person.links.cvPdf} download>Download CV</a>
+      </div>
+    </div>
+
+    <!-- DOM order = pile order, bottom to top. data-fan = place in the final fan (0–3); shots have data-shot. -->
+    <div class="deck-cards" aria-label="Where to start">
+      <a class="dc dc-shot" href={`${base}/work/${cases[0].slug}/`} data-shot="0" tabindex="-1">
+        <Image src={cases[0].card} alt="" widths={[320, 480, 640]} sizes="300px" loading="eager" />
+        <span class="dc-label">{cases[0].title}</span>
+      </a>
+      <a class="dc card tone-blue" href="#work" data-fan="0">
+        <span class="card-title">In numbers</span>
+        <span class="card-big" data-count="40" data-post="+">40+</span>
+        <span class="card-text">projects in {years}+ years across web, mobile, B2B SaaS and AI.</span>
+        <span class="card-go">Read the cases →</span>
+      </a>
+      <a class="dc dc-shot" href={`${base}/work/${cases[1].slug}/`} data-shot="1" tabindex="-1">
+        <Image src={cases[1].card} alt="" widths={[320, 480, 640]} sizes="300px" loading="eager" />
+        <span class="dc-label">{cases[1].title}</span>
+      </a>
+      <!-- Opens the skills pop-up that the Playground section below renders (id skills-h2). -->
+      <button type="button" class="dc card tone-amber" data-open-dialog="skills-h2" aria-haspopup="dialog" data-fan="2">
+        <span class="card-title">Faster with AI</span>
+        <span class="card-big" data-count="38" data-pre="−" data-post="%">−38%</span>
+        <span class="card-text">UX process and review time with my own pipeline.</span>
+        <span class="card-go">See my Claude skills →</span>
+      </button>
+      <a class="dc dc-shot" href={`${base}/work/${cases[2].slug}/`} data-shot="2" tabindex="-1">
+        <Image src={cases[2].card} alt="" widths={[320, 480, 640]} sizes="300px" loading="eager" />
+        <span class="dc-label">{cases[2].title}</span>
+      </a>
+      <a class="dc card tone-ink" href="#playground" data-fan="3">
+        <span class="card-title">On the side</span>
+        <span class="card-big" data-count="1000" data-post="+">1,000+</span>
+        <span class="card-text">downloads of my quiz app. Plus a pet app, games and drawings.</span>
+        <span class="card-go">Go to the playground →</span>
+      </a>
+      <a class="dc dc-shot" href={`${base}/work/${cases[3].slug}/`} data-shot="3" tabindex="-1">
+        <Image src={cases[3].card} alt="" widths={[320, 480, 640]} sizes="300px" loading="eager" />
+        <span class="dc-label">{cases[3].title}</span>
+      </a>
+      <div class="dc card card-photo" data-fan="1">
+        <Image
+          src={cardPhoto}
+          alt="Taisiia in a pink hoodie, lifting pixel-art sunglasses and smiling"
+          widths={[360, 540, 720]}
+          sizes="300px"
+          loading="eager"
+        />
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .deck {
+    --cw: min(300px, 22vw);
+  }
+  @media (max-width: 760px) {
+    .deck {
+      --cw: 44vw;
+    }
+  }
+  /* Title block (the same look as before; a little smaller on short screens so the cards fit under it) */
+  @media (min-width: 761px) and (max-height: 1000px) {
+    .hello,
+    .display {
+      font-size: min(var(--step-display), 9.4vh);
+    }
+  }
+  .deck-head {
+    position: relative;
+    z-index: 20;
+    padding-top: clamp(24px, 4vh, 72px);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    pointer-events: none;
+  }
+  .deck-head a {
+    pointer-events: auto;
+  }
+  .hello {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.22em;
+    font-size: var(--step-display);
+    font-weight: 700;
+    line-height: 0.92;
+    letter-spacing: -0.05em;
+    margin: 0 0 0.12em;
+    animation: fade 0.8s var(--ease) both;
+  }
+  .hello :global(.hello-face) {
+    width: 0.82em;
+    height: 0.82em;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: 50% 30%;
+  }
+  .display {
+    font-size: var(--step-display);
+    font-weight: 700;
+    line-height: 0.92;
+    letter-spacing: -0.05em;
+    margin: 0;
+  }
+  .line {
+    display: block;
+    overflow: hidden;
+    padding-bottom: 0.06em;
+  }
+  .line > span {
+    display: block;
+    animation: rise 0.9s var(--ease) both;
+  }
+  .line:nth-child(2) > span {
+    animation-delay: 0.11s;
+  }
+  .hero-sub {
+    max-width: 46ch;
+    color: var(--muted);
+    margin: clamp(14px, 2.4vh, 28px) 0 0;
+    animation: fade 0.8s 0.35s var(--ease) both;
+  }
+  .hero-actions {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: clamp(16px, 2.6vh, 32px);
+    animation: fade 0.8s 0.45s var(--ease) both;
+  }
+  @keyframes rise {
+    from {
+      transform: translateY(105%);
+    }
+  }
+  @keyframes fade {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+  }
+
+  /* Cards: one size for all of them */
+  .dc {
+    aspect-ratio: 4 / 5;
+    border-radius: var(--radius);
+    overflow: hidden;
+    text-decoration: none;
+    font: inherit;
+    text-align: left;
+    border: 0;
+    cursor: pointer;
+    transition: translate 0.35s var(--ease), box-shadow 0.35s var(--ease);
+  }
+  .card {
+    padding: calc(var(--cw) * 0.085);
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--cw) * 0.035);
+  }
+  .card-title {
+    font-size: max(15px, calc(var(--cw) * 0.088));
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+  }
+  .card-big {
+    font-size: calc(var(--cw) * 0.2);
+    font-weight: 700;
+    letter-spacing: -0.05em;
+    line-height: 0.95;
+    font-variant-numeric: tabular-nums;
+  }
+  .card-text {
+    font-size: max(12px, calc(var(--cw) * 0.058));
+    line-height: 1.35;
+  }
+  .card-go {
+    margin-top: auto;
+    font-size: max(12px, calc(var(--cw) * 0.056));
+    font-weight: 600;
+  }
+  .card-photo {
+    padding: 0;
+    clip-path: inset(0 round var(--radius));
+  }
+  .card-photo :global(img),
+  .dc-shot :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .card-photo :global(img) {
+    object-position: 50% 30%;
+  }
+  .dc-shot {
+    position: relative;
+    background: var(--surface);
+    color: var(--ink);
+  }
+  .dc-label {
+    position: absolute;
+    left: calc(var(--cw) * 0.05);
+    right: calc(var(--cw) * 0.05);
+    bottom: calc(var(--cw) * 0.05);
+    width: fit-content;
+    font-size: max(12px, calc(var(--cw) * 0.048));
+    font-weight: 600;
+    line-height: 1.25;
+    background: rgb(255 255 255 / 0.94);
+    padding: calc(var(--cw) * 0.024) calc(var(--cw) * 0.04);
+    border-radius: 12px;
+  }
+  .dc:hover,
+  .dc:focus-visible {
+    translate: 0 -10px;
+  }
+
+  /* Static fallback (no JS or reduced motion): the four cards as a fan, shots hidden */
+  .deck-cards {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    max-width: calc(var(--max) + 2 * var(--margin));
+    margin: clamp(48px, 6vw, 96px) auto calc(var(--gap-section) / 2);
+    padding-inline: var(--margin);
+  }
+  .deck:not(.is-live) .dc-shot {
+    display: none;
+  }
+  .deck:not(.is-live) .dc[data-fan='0'] { order: 0; rotate: -6deg; }
+  .deck:not(.is-live) .dc[data-fan='1'] { order: 1; rotate: 3deg; }
+  .deck:not(.is-live) .dc[data-fan='2'] { order: 2; rotate: -3deg; }
+  .deck:not(.is-live) .dc[data-fan='3'] { order: 3; rotate: 5deg; }
+  .deck:not(.is-live) .dc {
+    margin-inline: -12px;
+  }
+  @media (max-width: 760px) {
+    .deck-cards {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .deck:not(.is-live) .dc {
+      margin-inline: 0;
+    }
+  }
+
+  /* Live: the stage stays pinned while the pile breaks apart */
+  .deck.is-live {
+    height: calc(100svh + 120vh);
+  }
+  .is-live .deck-stage {
+    position: sticky;
+    top: var(--bar, 76px);
+    height: calc(100svh - var(--bar, 76px));
+    overflow: hidden;
+  }
+  .is-live .deck-cards {
+    position: absolute;
+    inset: 0;
+    display: block;
+    margin: 0;
+    padding: 0;
+    max-width: none;
+  }
+  .is-live .dc {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    width: var(--cw, 260px);
+    opacity: 0;
+    will-change: transform;
+    box-shadow:
+      0 1px 2px rgb(14 12 21 / 0.08),
+      0 22px 44px -18px rgb(14 12 21 / 0.35);
+  }
+  .is-live .dc-shot {
+    z-index: 1;
+  }
+</style>
+
+<script>
+  const deck = document.querySelector<HTMLElement>('[data-deck]');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (deck && !reduce) {
+    deck.classList.add('is-live');
+    const stage = deck.querySelector<HTMLElement>('[data-deck-stage]')!;
+    const head = deck.querySelector<HTMLElement>('[data-deck-head]')!;
+    const title = deck.querySelector<HTMLElement>('[data-deck-title]')!;
+    const cards = [...deck.querySelectorAll<HTMLElement>('.dc')];
+    const bar = document.querySelector<HTMLElement>('.bar');
+
+    const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+    const easeOut = (t: number) => 1 - (1 - t) ** 3;
+    const easeIO = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
+    const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
+    const rnd = (s: number) => { const x = Math.sin(s * 999) * 10000; return x - Math.floor(x); };
+
+    type C = {
+      el: HTMLElement; k: number; fan: number; shot: number;
+      px: number; py: number; pr: number;
+      ex: number; ey: number; er: number; es: number; delay: number;
+      count?: { el: HTMLElement; to: number; pre: string; post: string };
+    };
+    const fanRot = [-6, 3, -3, 5];
+    const items: C[] = cards.map((el, k) => {
+      const fan = el.dataset.fan ? Number(el.dataset.fan) : -1;
+      const shot = el.dataset.shot ? Number(el.dataset.shot) : -1;
+      const big = el.querySelector<HTMLElement>('[data-count]');
+      return {
+        el, k, fan, shot,
+        px: fan === 1 ? 0 : (rnd(k + 1) - 0.5) * 30,
+        py: fan === 1 ? 0 : (rnd(k + 7) - 0.5) * 24,
+        pr: fan === 1 ? -2 : (rnd(k + 3) - 0.5) * 18,
+        ex: 0, ey: 0, er: 0, es: 1,
+        delay: shot >= 0 ? shot * 0.04 : fan === 1 ? 0.12 : 0.06 + fan * 0.05,
+        count: big ? { el: big, to: Number(big.dataset.count), pre: big.dataset.pre ?? '', post: big.dataset.post ?? '' } : undefined,
+      };
+    });
+
+    let W = 0, H = 0, cw = 0, ch = 0, pileY = 0, vh = 0, stickTop = 0, run = 0;
+    function layout() {
+      const barH = bar?.offsetHeight ?? 76;
+      vh = window.innerHeight;
+      const view = vh - barH;
+      W = stage.clientWidth;
+      const tall = W < 760;
+      const headBottom = head.offsetTop + head.offsetHeight;
+      const pad = tall ? 20 : 32;
+      const gap = 16;
+      const margin = parseFloat(getComputedStyle(head).paddingLeft) || 16;
+
+      if (tall) {
+        cw = Math.min((W - margin * 2 - gap) / 2, 200);
+      } else {
+        cw = Math.max(200, Math.min((Math.min(W, 1440) - margin * 2) / 4 + 24, (view - headBottom - pad * 2) * 0.74, 330));
+      }
+      ch = cw * 1.25;
+      deck!.style.setProperty('--cw', `${cw.toFixed(1)}px`);
+
+      // The stage is at least one screen tall; if the cards need more (phones), it pins once its bottom is in view
+      const gridH = tall ? ch * 2 + gap : ch;
+      H = Math.max(view, headBottom + pad + gridH + pad);
+      stickTop = Math.min(barH, vh - H);
+      run = Math.max(420, vh * 1.1);
+      stage.style.height = `${H}px`;
+      stage.style.top = `${stickTop}px`;
+      deck!.style.height = `${H + run}px`;
+
+      const top = headBottom + pad;
+      const titleHalf = title.offsetWidth / 2;
+
+      if (tall) {
+        const y0 = top;
+        pileY = y0;
+        const cols = [-(cw + gap) / 2, (cw + gap) / 2];
+        // Fan on a phone: a 2 × 2 grid
+        const spots = [[cols[0], y0], [cols[1], y0], [cols[0], y0 + ch + gap], [cols[1], y0 + ch + gap]];
+        const shotSpots = [[-0.7 * W, headBottom * 0.3, -9], [0.7 * W, headBottom * 0.5, 8], [-0.72 * W, y0 + ch * 1.6, 7], [0.72 * W, y0 + ch * 1.8, -7]];
+        for (const it of items) {
+          if (it.fan >= 0) { [it.ex, it.ey] = spots[it.fan]; it.er = fanRot[it.fan] * 0.35; it.es = 1; }
+          if (it.shot >= 0) { const sp = shotSpots[it.shot]; it.ex = sp[0]; it.ey = sp[1] - ch / 2; it.er = sp[2]; it.es = 0.7; }
+        }
+      } else {
+        const y = top + Math.max(0, (view - top - pad - ch) / 2);
+        pileY = y;
+        const step = cw - 24;
+        const fanOuter = 1.5 * step + cw / 2;
+        const sw = cw * 0.72;
+        const xTop = Math.max(0.41 * W, titleHalf + sw / 2 + 24);
+        const xBot = Math.max(0.47 * W, fanOuter + sw / 2 - 10);
+        const headMid = head.offsetTop + head.offsetHeight * 0.42;
+        const shotSpots = [[-xTop, headMid, -8], [xTop, headMid + 16, 7], [-xBot, y + ch * 0.45, 6], [xBot, y + ch * 0.55, -6]];
+        for (const it of items) {
+          if (it.fan >= 0) { it.ex = (it.fan - 1.5) * step; it.ey = y; it.er = fanRot[it.fan]; it.es = 1; }
+          if (it.shot >= 0) { const sp = shotSpots[it.shot]; it.ex = sp[0]; it.ey = sp[1] - ch / 2; it.er = sp[2]; it.es = 0.72; }
+        }
+      }
+    }
+
+    const introStart = performance.now();
+    const INTRO = 1500;
+
+    function frame(now: number) {
+      const r = deck!.getBoundingClientRect();
+      const p = clamp((stickTop - r.top) / run);
+      const it = clamp((now - introStart) / INTRO);
+      const n = items.length;
+
+      for (const c of items) {
+        const slot = (c.k / (n - 1)) * 0.6;
+        const li = easeOut(clamp((it - slot) / 0.4));
+        const dropY = (1 - li) * (vh - pileY + 120);
+        const dropR = (1 - li) * (c.k % 2 ? 16 : -16);
+
+        const ls = easeIO(clamp((p - 0.04 - c.delay) / 0.55));
+        const spin = Math.sin(Math.PI * ls) * (c.fan === 1 ? 0 : c.k % 2 ? 10 : -10);
+        const x = lerp(c.px, c.ex, ls);
+        const y = lerp(pileY + c.py, c.ey, ls) + dropY;
+        const rot = lerp(c.pr, c.er, ls) + dropR + spin;
+        const sc = lerp(c.shot >= 0 ? 0.94 : 1, c.es, ls);
+        c.el.style.transform = `translate(-50%, 0) translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) rotate(${rot.toFixed(2)}deg) scale(${sc.toFixed(3)})`;
+        c.el.style.opacity = String(clamp(li * 3));
+        // The fan comes above the flying shots once it is on its way
+        c.el.style.zIndex = String(c.fan >= 0 ? (ls > 0.3 ? 10 + c.fan : 2 + c.k) : 1);
+
+        if (c.count) {
+          // Full value while in the pile; counts up from zero on the way to the fan
+          const v = ls <= 0.001 ? c.count.to : Math.round(c.count.to * easeOut(clamp((ls - 0.2) / 0.8)));
+          const t = c.count.pre + v.toLocaleString('en-US') + c.count.post;
+          if (c.count.el.textContent !== t) c.count.el.textContent = t;
+        }
+      }
+      requestAnimationFrame(frame);
+    }
+
+    layout();
+    window.addEventListener('resize', layout);
+    document.fonts?.ready.then(layout);
+    requestAnimationFrame(frame);
+  }
+</script>
