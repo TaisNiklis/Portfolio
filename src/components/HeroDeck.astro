@@ -1,7 +1,8 @@
 ---
-// First screen: the title sits on top; under it a pile of cards (case shots, the key numbers and the portrait)
-// drops in on load. Scrolling breaks the pile: the numbers and the portrait settle into a fan, the case shots fly out
-// to the sides. All cards share one size. Without JS or with reduced motion it is a plain fan of four cards.
+// First screen: the title on the left, a pile of cards on the right (case shots, the key numbers and the portrait),
+// dropped in on load. Scrolling moves the title to the centre and lays the cards out around it: the portrait and the
+// numbers beside it, the case shots in the corners. Phones: title on top, cards in a 2 × 2 grid under it.
+// All cards share one size. Without JS or with reduced motion it is a centred title over a plain fan of four cards.
 import { Image } from 'astro:assets';
 import heroAvatar from '../assets/photos/hero-avatar.jpg';
 import cardPhoto from '../assets/photos/card.jpg';
@@ -16,19 +17,21 @@ const cases = work.filter((w) => 'slug' in w && w.slug && w.card).slice(0, 4);
 <section class="deck" data-deck aria-labelledby="hero-title">
   <div class="deck-stage" data-deck-stage>
     <div class="deck-head wrap" data-deck-head>
-      <p class="hello">
+      <p class="hello" data-line>
         Hi
         <Image src={heroAvatar} alt="" width={160} height={160} class="hello-face" loading="eager" />
         I’m {person.first}
       </p>
       <h1 id="hero-title" class="display" data-deck-title>
-        <span class="line"><span>Product designer</span></span>
-        <span class="line"><span>for B2B SaaS & AI</span></span>
+        <span class="line" data-line><span>Product designer</span></span>
+        <span class="line" data-line><span>for B2B SaaS & AI</span></span>
       </h1>
       <p class="lead hero-sub">
-        I turn messy business logic into products people understand: roles, statuses and AI features.
+        <span data-line>I turn messy business logic</span>
+        <span data-line>into products people understand:</span>
+        <span data-line>roles, statuses and AI features.</span>
       </p>
-      <div class="hero-actions">
+      <div class="hero-actions" data-line>
         <a class="btn btn-primary" href="#work">View work</a>
         <a class="btn btn-quiet" href={person.links.cvPdf} download>Download CV</a>
       </div>
@@ -314,6 +317,44 @@ const cases = work.filter((w) => 'slug' in w && w.slug && w.card).slice(0, 4);
   .is-live .dc-shot {
     z-index: 1;
   }
+
+  /* Live: the title block is placed by the script; each line slides from left-aligned to centred */
+  .is-live .deck-head {
+    z-index: 60;
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: max-content;
+    max-width: calc(100vw - 2 * var(--margin));
+    padding: 0;
+    margin: 0;
+    align-items: flex-start;
+    text-align: left;
+    transform-origin: 0 0;
+    will-change: transform;
+  }
+  .is-live [data-line] {
+    width: fit-content;
+    max-width: 100%;
+  }
+  .is-live .hello {
+    justify-content: flex-start;
+  }
+  .is-live .hero-sub {
+    max-width: none;
+  }
+  .is-live .hero-sub > span {
+    display: block;
+  }
+  .is-live .hero-actions {
+    justify-content: flex-start;
+  }
+  @media (min-width: 1001px) {
+    .is-live .hello,
+    .is-live .display {
+      font-size: min(var(--step-display), 9.4vh, 6.2vw);
+    }
+  }
 </style>
 
 <script>
@@ -324,7 +365,7 @@ const cases = work.filter((w) => 'slug' in w && w.slug && w.card).slice(0, 4);
     deck.classList.add('is-live');
     const stage = deck.querySelector<HTMLElement>('[data-deck-stage]')!;
     const head = deck.querySelector<HTMLElement>('[data-deck-head]')!;
-    const title = deck.querySelector<HTMLElement>('[data-deck-title]')!;
+    const lines = [...head.querySelectorAll<HTMLElement>('[data-line]')];
     const cards = [...deck.querySelectorAll<HTMLElement>('.dc')];
     const bar = document.querySelector<HTMLElement>('.bar');
 
@@ -340,80 +381,104 @@ const cases = work.filter((w) => 'slug' in w && w.slug && w.card).slice(0, 4);
       ex: number; ey: number; er: number; es: number; delay: number;
       count?: { el: HTMLElement; to: number; pre: string; post: string };
     };
-    const fanRot = [-6, 3, -3, 5];
     const items: C[] = cards.map((el, k) => {
       const fan = el.dataset.fan ? Number(el.dataset.fan) : -1;
       const shot = el.dataset.shot ? Number(el.dataset.shot) : -1;
       const big = el.querySelector<HTMLElement>('[data-count]');
       return {
         el, k, fan, shot,
-        px: fan === 1 ? 0 : (rnd(k + 1) - 0.5) * 30,
-        py: fan === 1 ? 0 : (rnd(k + 7) - 0.5) * 24,
-        pr: fan === 1 ? -2 : (rnd(k + 3) - 0.5) * 18,
+        px: fan === 1 ? 0 : (rnd(k + 1) - 0.5) * 34,
+        py: fan === 1 ? 0 : (rnd(k + 7) - 0.5) * 26,
+        pr: fan === 1 ? -3 : (rnd(k + 3) - 0.5) * 20,
         ex: 0, ey: 0, er: 0, es: 1,
-        delay: shot >= 0 ? shot * 0.04 : fan === 1 ? 0.12 : 0.06 + fan * 0.05,
+        delay: shot >= 0 ? shot * 0.04 : fan === 1 ? 0.1 : 0.05 + fan * 0.05,
         count: big ? { el: big, to: Number(big.dataset.count), pre: big.dataset.pre ?? '', post: big.dataset.post ?? '' } : undefined,
       };
     });
 
-    let W = 0, H = 0, cw = 0, ch = 0, pileY = 0, vh = 0, stickTop = 0, run = 0;
+    // Head: start (left) and end (centre) positions, scale at the end, and each line's width
+    const hd = { ax: 0, ay: 0, bx: 0, by: 0, bs: 1, w: 0, lw: [] as number[] };
+    let W = 0, H = 0, cw = 0, ch = 0, pileX = 0, pileY = 0, vh = 0, stickTop = 0, run = 0;
+
     function layout() {
       const barH = bar?.offsetHeight ?? 76;
       vh = window.innerHeight;
       const view = vh - barH;
       W = stage.clientWidth;
-      const tall = W < 760;
-      const headBottom = head.offsetTop + head.offsetHeight;
-      const pad = tall ? 20 : 32;
+      const tall = W <= 1000;
+      const margin = clamp(W * 0.022, 16, 32); // = --margin
+      const contentL = Math.max(margin, (W - 1376) / 2);
       const gap = 16;
-      const margin = parseFloat(getComputedStyle(head).paddingLeft) || 16;
+
+      hd.w = head.offsetWidth;
+      const hh = head.offsetHeight;
+      hd.lw = lines.map((l) => l.offsetWidth);
 
       if (tall) {
-        cw = Math.min((W - margin * 2 - gap) / 2, 200);
+        const pad = 20;
+        cw = Math.min((W - margin * 2 - gap) / 2, 220);
+        ch = cw * 1.25;
+        deck!.style.setProperty('--cw', `${cw.toFixed(1)}px`);
+        const top = Math.min(48, view * 0.05);
+        hd.ax = margin; hd.ay = top; hd.bs = 1;
+        hd.bx = (W - hd.w) / 2; hd.by = top;
+        const headBottom = top + hh;
+        const gridH = ch * 2 + gap;
+        H = Math.max(view, headBottom + pad + gridH + pad);
+        const y0 = headBottom + pad;
+        pileX = W * 0.12; pileY = y0;
+        const cols = [-(cw + gap) / 2, (cw + gap) / 2];
+        const spots = [[cols[0], y0], [cols[1], y0], [cols[0], y0 + ch + gap], [cols[1], y0 + ch + gap]];
+        const rot = [-2, 1.5, -1.5, 2];
+        const shotSpots = [[-0.7 * W, top + hh * 0.2, -9], [0.7 * W, top + hh * 0.5, 8], [-0.72 * W, y0 + ch * 1.6, 7], [0.72 * W, y0 + ch * 1.8, -7]];
+        for (const it of items) {
+          if (it.fan >= 0) { [it.ex, it.ey] = spots[it.fan]; it.er = rot[it.fan]; it.es = 1; }
+          if (it.shot >= 0) { const sp = shotSpots[it.shot]; it.ex = sp[0]; it.ey = sp[1] - ch / 2; it.er = sp[2]; it.es = 0.7; }
+        }
       } else {
-        cw = Math.max(200, Math.min((Math.min(W, 1440) - margin * 2) / 4 + 24, (view - headBottom - pad * 2) * 0.74, 330));
-      }
-      ch = cw * 1.25;
-      deck!.style.setProperty('--cw', `${cw.toFixed(1)}px`);
+        H = view;
+        // Start: title on the left, the pile in the space to its right
+        hd.ax = contentL; hd.ay = Math.max(24, (H - hh) / 2);
+        const rightL = contentL + hd.w + 48, rightR = W - contentL;
+        cw = clamp((rightR - rightL) * 0.72, 200, Math.min(320, (H * 0.62) / 1.25));
+        ch = cw * 1.25;
+        deck!.style.setProperty('--cw', `${cw.toFixed(1)}px`);
+        pileX = (rightL + rightR) / 2 - W / 2;
+        pileY = H / 2 - ch / 2;
 
-      // The stage is at least one screen tall; if the cards need more (phones), it pins once its bottom is in view
-      const gridH = tall ? ch * 2 + gap : ch;
-      H = Math.max(view, headBottom + pad + gridH + pad);
+        // End: title in the centre, the portrait and numbers in two columns beside it, case shots in the corners
+        const es = Math.min(0.8, (H - 48) / (2 * ch + 24));
+        const w2 = cw * es, h2 = ch * es;
+        hd.bs = clamp((W - 2 * (w2 + 64 + margin)) / hd.w, 0.6, 1);
+        hd.bx = (W - hd.w * hd.bs) / 2;
+        hd.by = (H - hh * hd.bs) / 2;
+        const colX = (hd.w * hd.bs) / 2 + 52 + w2 / 2;
+        const rowY = h2 / 2 + 12;
+        // fan index: 0 = 40+, 1 = portrait, 2 = −38%, 3 = 1,000+
+        const spots: [number, number, number][] = [
+          [-colX - 14, rowY, 4],
+          [-colX + 10, -rowY, -5],
+          [colX - 10, -rowY, 4],
+          [colX + 14, rowY, -4],
+        ];
+        const cs = 0.62;
+        const shotSpots = [
+          [-(W / 2 - cw * cs * 0.18), -(H / 2 - ch * cs * 0.12), -10],
+          [W / 2 - cw * cs * 0.18, -(H / 2 - ch * cs * 0.2), 9],
+          [-(W / 2 - cw * cs * 0.12), H / 2 - ch * cs * 0.18, 8],
+          [W / 2 - cw * cs * 0.15, H / 2 - ch * cs * 0.12, -8],
+        ];
+        for (const it of items) {
+          if (it.fan >= 0) { const sp = spots[it.fan]; it.ex = sp[0]; it.ey = H / 2 + sp[1] - ch / 2; it.er = sp[2]; it.es = es; }
+          if (it.shot >= 0) { const sp = shotSpots[it.shot]; it.ex = sp[0]; it.ey = H / 2 + sp[1] - ch / 2; it.er = sp[2]; it.es = cs; }
+        }
+      }
+
       stickTop = Math.min(barH, vh - H);
       run = Math.max(420, vh * 1.1);
       stage.style.height = `${H}px`;
       stage.style.top = `${stickTop}px`;
       deck!.style.height = `${H + run}px`;
-
-      const top = headBottom + pad;
-      const titleHalf = title.offsetWidth / 2;
-
-      if (tall) {
-        const y0 = top;
-        pileY = y0;
-        const cols = [-(cw + gap) / 2, (cw + gap) / 2];
-        // Fan on a phone: a 2 × 2 grid
-        const spots = [[cols[0], y0], [cols[1], y0], [cols[0], y0 + ch + gap], [cols[1], y0 + ch + gap]];
-        const shotSpots = [[-0.7 * W, headBottom * 0.3, -9], [0.7 * W, headBottom * 0.5, 8], [-0.72 * W, y0 + ch * 1.6, 7], [0.72 * W, y0 + ch * 1.8, -7]];
-        for (const it of items) {
-          if (it.fan >= 0) { [it.ex, it.ey] = spots[it.fan]; it.er = fanRot[it.fan] * 0.35; it.es = 1; }
-          if (it.shot >= 0) { const sp = shotSpots[it.shot]; it.ex = sp[0]; it.ey = sp[1] - ch / 2; it.er = sp[2]; it.es = 0.7; }
-        }
-      } else {
-        const y = top + Math.max(0, (view - top - pad - ch) / 2);
-        pileY = y;
-        const step = cw - 24;
-        const fanOuter = 1.5 * step + cw / 2;
-        const sw = cw * 0.72;
-        const xTop = Math.max(0.41 * W, titleHalf + sw / 2 + 24);
-        const xBot = Math.max(0.47 * W, fanOuter + sw / 2 - 10);
-        const headMid = head.offsetTop + head.offsetHeight * 0.42;
-        const shotSpots = [[-xTop, headMid, -8], [xTop, headMid + 16, 7], [-xBot, y + ch * 0.45, 6], [xBot, y + ch * 0.55, -6]];
-        for (const it of items) {
-          if (it.fan >= 0) { it.ex = (it.fan - 1.5) * step; it.ey = y; it.er = fanRot[it.fan]; it.es = 1; }
-          if (it.shot >= 0) { const sp = shotSpots[it.shot]; it.ex = sp[0]; it.ey = sp[1] - ch / 2; it.er = sp[2]; it.es = 0.72; }
-        }
-      }
     }
 
     const introStart = performance.now();
@@ -425,6 +490,13 @@ const cases = work.filter((w) => 'slug' in w && w.slug && w.card).slice(0, 4);
       const it = clamp((now - introStart) / INTRO);
       const n = items.length;
 
+      // Title: from the left to the centre, each line from left-aligned to centred
+      const tp = easeIO(clamp(p / 0.6));
+      const hs = lerp(1, hd.bs, tp);
+      head.style.transform = `translate(${lerp(hd.ax, hd.bx, tp).toFixed(1)}px, ${lerp(hd.ay, hd.by, tp).toFixed(1)}px) scale(${hs.toFixed(4)})`;
+      // `translate`, not `transform`: the entrance animations on these lines use transform
+      lines.forEach((l, i) => { l.style.translate = `${(((hd.w - hd.lw[i]) / 2) * tp).toFixed(1)}px 0`; });
+
       for (const c of items) {
         const slot = (c.k / (n - 1)) * 0.6;
         const li = easeOut(clamp((it - slot) / 0.4));
@@ -433,17 +505,16 @@ const cases = work.filter((w) => 'slug' in w && w.slug && w.card).slice(0, 4);
 
         const ls = easeIO(clamp((p - 0.04 - c.delay) / 0.55));
         const spin = Math.sin(Math.PI * ls) * (c.fan === 1 ? 0 : c.k % 2 ? 10 : -10);
-        const x = lerp(c.px, c.ex, ls);
+        const x = lerp(pileX + c.px, c.ex, ls);
         const y = lerp(pileY + c.py, c.ey, ls) + dropY;
         const rot = lerp(c.pr, c.er, ls) + dropR + spin;
         const sc = lerp(c.shot >= 0 ? 0.94 : 1, c.es, ls);
         c.el.style.transform = `translate(-50%, 0) translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) rotate(${rot.toFixed(2)}deg) scale(${sc.toFixed(3)})`;
         c.el.style.opacity = String(clamp(li * 3));
-        // The fan comes above the flying shots once it is on its way
-        c.el.style.zIndex = String(c.fan >= 0 ? (ls > 0.3 ? 10 + c.fan : 2 + c.k) : 1);
+        c.el.style.zIndex = String(c.fan >= 0 ? (ls > 0.3 ? 30 + c.fan : 2 + c.k) : 1);
 
         if (c.count) {
-          // Full value while in the pile; counts up from zero on the way to the fan
+          // Full value while in the pile; counts up from zero on the way out
           const v = ls <= 0.001 ? c.count.to : Math.round(c.count.to * easeOut(clamp((ls - 0.2) / 0.8)));
           const t = c.count.pre + v.toLocaleString('en-US') + c.count.post;
           if (c.count.el.textContent !== t) c.count.el.textContent = t;
